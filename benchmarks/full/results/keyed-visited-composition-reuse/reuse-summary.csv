@@ -1,0 +1,5 @@
+case,closures,images,distinct_left,distinct_right,distinct_pairs,repeat_inside_closure,repeat_from_earlier_closure,repeat_across_check,lru_4_hits,lru_8_hits,lru_16_hits,lru_32_hits
+upstream-cycle-delete-dup,2,32,13,7,22,0,10,10,0,0,10,10
+upstream-e4-vs-e5,6,32,8,7,13,0,19,19,0,6,19,19
+upstream-e4-vs-e6,6,44,8,7,13,12,19,31,12,18,31,31
+upstream-small-commute-after-star,8,42,4,7,16,0,26,26,0,16,26,26

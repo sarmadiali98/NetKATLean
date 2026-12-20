@@ -62,8 +62,10 @@
    It requires no timing data.
 6. **Share invariant work.** Extract each control's labeled edges once
    per operand during silent setup. Instruction collection, graph-row
-   compilation, and closure selection use those same certified rows. Prepare either the matrix
-   closure or the frontier control list and bound once per operand.
+   compilation, and closure selection use those same certified rows.
+   Prepare either the matrix closure or the frontier control list and
+   bound once per operand. Return prepared closures in structures to
+   keep setup outside the compiled residual search.
    Reuse each residual pair's transition partition and
    final-packet relations in one plan. The successor partition is computed
    on demand and memoized. The
@@ -71,7 +73,12 @@
    uses equality-certified cache lookups and checks final-packet agreement
    on the current frontier before forcing its successors.
    `RegionSearch.checkCached_eq` equates this check with checking every
-   obligation of the exhaustive region search.
+   obligation of the exhaustive region search. The composition memo
+   threads 16 direct-mapped slots across frontier closures within one
+   check. A mixed fingerprint selects the slot.
+   A hit requires exact equality of the ordered SPP operands.
+   `RegionSearch.exploreMemo_eq` certifies the frontier result
+   independently of memo state.
 
 The proof chain ends in `Full.regionCheck_eq_check` and
 `Full.check_correct`. Verified relation intersection and left difference

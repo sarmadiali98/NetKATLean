@@ -1,0 +1,39 @@
+{
+  "lean_executable_sha256": "6b0f3bb1abddde90fb1420ba6de21773d5456798648cc8c138683e17d6c6c84d",
+  "cpu": 4,
+  "gdb": "GNU gdb (Ubuntu 17.1-2ubuntu1) 17.1",
+  "lean": "leanprover/lean4:v4.19.0",
+  "runs_per_case": 2,
+  "workload": [
+    {
+      "case": "upstream-e4-vs-e5",
+      "source": "KATch e4.nk and e5.nk",
+      "sha256": "0fc77b016b872fb42b16a4d65063c81034f6d3f658f1585d2798d97ddcc1a1ed",
+      "expected": true
+    },
+    {
+      "case": "upstream-e4-vs-e6",
+      "source": "KATch e4.nk and e6.nk",
+      "sha256": "fe3d139e1d7bd406cc50667d67e8d2487ef61524f06b52b2a82a1de97a29a85b",
+      "expected": true
+    },
+    {
+      "case": "upstream-cycle-delete-dup",
+      "source": "KATch e4.nk, generated right operand",
+      "sha256": "e3647b34c7237d52579a665bdff667e03f6a37fd6e5cbae70fc560606cd10f4d",
+      "expected": false
+    },
+    {
+      "case": "upstream-small-commute-after-star",
+      "source": "nkpl/tests/small.nkpl:18",
+      "sha256": "990a7446cce7b82437debf03ce92ad2414f58d172b0c519207f46289e612228d",
+      "expected": true
+    }
+  ],
+  "lru_capacities": [
+    4,
+    8,
+    16,
+    32
+  ]
+}

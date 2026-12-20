@@ -270,27 +270,29 @@ private def buildPlan (p q : Ctrl d n) (key : Key d n) : Plan d n :=
   ⟨⟨fun _ => partitionTransitions (dupRelations left) (dupRelations right)⟩,
     acceptingRelation left, acceptingRelation right⟩
 
-private def preparePlan (p q : Ctrl d n) : {f : Key d n → Plan d n // f = buildPlan p q} :=
+private structure PreparedPlan (p q : Ctrl d n) where
+  run : (key : Key d n) → RegionSearch.CompositionMemo d n →
+    {plan : Plan d n // plan = buildPlan p q key} × RegionSearch.CompositionMemo d n
+
+@[noinline] private def preparePlan (p q : Ctrl d n) : PreparedPlan p q :=
   let left := prepareSilentRelations p
   let right := prepareSilentRelations q
-  ⟨fun key =>
-    let l := left.val key.1
-    let r := right.val key.2
-    ⟨⟨fun _ => partitionTransitions (dupRelations l) (dupRelations r)⟩,
-      acceptingRelation l, acceptingRelation r⟩,
-    by rw [left.property, right.property]; rfl⟩
-
-private def checkPlan (p q : Ctrl d n) (anchor : Pkt d n) (build : Key d n → Plan d n) : Bool :=
-  RegionSearch.checkCached build (fun seed plan => agreesAt anchor seed plan.left plan.right)
-    (fun plan => plan.next.get) (bound p q) [] (starts p q) []
+  ⟨fun key memo =>
+    let (l,memo) := left.run key.1 memo
+    let (r,memo) := right.run key.2 memo
+    (⟨⟨⟨fun _ => partitionTransitions (dupRelations l.val) (dupRelations r.val)⟩,
+      acceptingRelation l.val, acceptingRelation r.val⟩,
+      by rw [l.property, r.property]; rfl⟩, memo)⟩
 
 private def regionControlCheck (p q : Ctrl d n) (anchor : Pkt d n) : Bool :=
-  checkPlan p q anchor (preparePlan p q).val
+  RegionSearch.checkCached (buildPlan p q) (preparePlan p q).run
+    (fun seed plan => agreesAt anchor seed plan.left plan.right)
+    (fun plan => plan.next.get) (bound p q) [] (starts p q) [] RegionSearch.emptyCompositionMemo
 
 private theorem regionControlCheck_eq (p q : Ctrl d n) (anchor : Pkt d n) :
     regionControlCheck p q anchor =
       (search p q).all fun (key,seed) => agreesAt anchor seed (endings p key.1) (endings q key.2) := by
-  rw [regionControlCheck, (preparePlan p q).property, checkPlan, RegionSearch.checkCached_eq]
+  rw [regionControlCheck, RegionSearch.checkCached_eq]
   rfl
 
 private theorem regionObligations_correct (p q : Ctrl d n) (anchor : Pkt d n) (xs : Obligations d n) :

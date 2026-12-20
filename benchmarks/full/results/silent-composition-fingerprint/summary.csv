@@ -1,0 +1,21 @@
+case,source,equivalent,reference_median_ns,symbolic_median_ns,katch_median_ns,regions_median_ns,baseline_regions_median_ns
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,True,2303612,6963887,405178,657723,682767
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,True,3195147,10514664,565954,817291,883289
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",False,2090990,4252630,132006,490818,489746
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,True,4078672,7122069,2091250,1095001,1145819
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,False,525866,1287263,161116,256925,271951
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,False,216683,455256,69111,141060,157404
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,False,1426642,2805816,1404536,431133,436781
+snapshot-before-vs-after,generated,False,266923,679242,283558,237272,224356
+same-final-different-order,generated,False,675680,1572979,231307,279045,290342
+guard-blocks-snapshot,generated,True,215616,508524,114948,182622,184071
+dup-star-unfold,generated,True,217091,550363,238551,214794,229965
+dup-star-vs-12,generated,False,10467783,11563383,1288353,879267,865427
+silent-chain-4,generated,True,1787056,4635347,220121,146519,146265
+silent-chain-missing-4,generated,False,1686635,3863903,241136,142895,145244
+silent-chain-8,generated,True,10768838,23997163,326350,292514,302842
+silent-chain-missing-8,generated,False,9962405,20331414,331935,283165,293677
+silent-chain-16,generated,True,86307167,150055711,747377,779430,753364
+silent-chain-missing-16,generated,False,82920791,129403115,696719,746791,831095
+snapshot-branch-2,generated,True,4717419,7074794,256477,132387,136275
+snapshot-branch-3,generated,True,46698792,48447943,475877,256137,266110

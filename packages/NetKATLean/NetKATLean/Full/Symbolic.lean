@@ -528,6 +528,15 @@ private def applyFrontier (controls : List (Control (FieldDD.schema d n))) (fuel
   RegionSearch.exploreGroupedWith graph groupRelations lookupVisited mergeSuccessors fuel
     (groupRelations seeds) seeds
 
+private def applyFrontierMemo (controls : List (Control (FieldDD.schema d n))) (fuel : Nat)
+    (graph : Control (FieldDD.schema d n) → Store d n)
+    (cs : Finset (Control (FieldDD.schema d n))) (memo : RegionSearch.CompositionMemo d n) :
+    {xs : Store d n // xs = applyFrontier controls fuel graph cs} × RegionSearch.CompositionMemo d n :=
+  let seeds := (controls.filter fun c => decide (c ∈ cs)).map (·, SPP.unitD (n := n) d)
+  let result := RegionSearch.exploreMemo graph groupRelations lookupVisited mergeSuccessors fuel
+    (groupRelations seeds) seeds memo
+  (⟨result.1, RegionSearch.exploreMemo_eq ..⟩, result.2)
+
 private def frontierRelationsUsing (e : Control (FieldDD.schema d n))
     (graph : Control (FieldDD.schema d n) → Store d n)
     (cs : Finset (Control (FieldDD.schema d n))) : Store d n :=
@@ -539,10 +548,15 @@ def silentRelations (e : Control (FieldDD.schema d n))
   if prefersSilentSquaring e then squareRelationsUsing e (silentGraph compileInstruction) cs
   else frontierRelationsUsing e (silentGraph compileInstruction) cs
 
+structure PreparedSilentRelations (e : Control (FieldDD.schema d n)) where
+  run : (cs : Finset (Control (FieldDD.schema d n))) → RegionSearch.CompositionMemo d n →
+    {xs : Store d n // xs = silentRelations e cs} × RegionSearch.CompositionMemo d n
+
 /-- Share control edges across instruction collection, row compilation, and
-closure selection. Share the compiled graph across initial control sets. -/
-def prepareSilentRelations (e : Control (FieldDD.schema d n)) :
-    {f : Finset (Control (FieldDD.schema d n)) → Store d n // f = silentRelations e} :=
+closure selection. Return a prepared closure so compiling the graph takes
+place once, before the closure receives any initial control sets. -/
+@[noinline] def prepareSilentRelations (e : Control (FieldDD.schema d n)) :
+    PreparedSilentRelations e :=
   let controls := silentControls e
   let edges := collectControlEdges controls
   let ops := (edges.flatMap fun entry => entry.2.val.map Prod.fst).dedup
@@ -567,22 +581,20 @@ def prepareSilentRelations (e : Control (FieldDD.schema d n)) :
   if h : prefersSquaringFrom edges then
     let closure := SilentSquare.power groupRelations (squaringRounds e)
       (baseMatrix controls row)
-    ⟨applyClosed controls closure, by
+    ⟨fun cs memo => (⟨applyClosed controls closure cs, by
       change prefersSilentSquaring e = true at h
       unfold closure
       rw [row_eq]
-      funext cs
       simp only [silentRelations, h, if_true]
-      rfl⟩
+      rfl⟩, memo)⟩
   else
     let fuel := (support e).card * n ^ d + 1
-    ⟨applyFrontier controls fuel row, by
-      change ¬ prefersSilentSquaring e = true at h
-      rw [row_eq]
-      funext cs
-      unfold silentRelations
-      rw [if_neg h]
-      rfl⟩
+    ⟨fun cs memo =>
+      let (xs,memo) := applyFrontierMemo controls fuel row cs memo
+      (⟨xs.val, by
+        change ¬ prefersSilentSquaring e = true at h
+        rw [xs.property, row_eq, silentRelations, if_neg h]
+        rfl⟩, memo)⟩
 
 private theorem apply_base (e : Control (FieldDD.schema d n))
     (s : States (FieldDD.schema d n)) (hs : s ⊆ carrier e) :

@@ -1,0 +1,701 @@
+case,source,engine,sample,verdict,parse_ns,check_ns
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,reference,1,true,26378,5522816
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,symbolic,1,true,21825,16106397
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,katch,1,true,58023,599033
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,regions,1,true,21855,1647695
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,baseline_regions,1,true,28446,706572
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,symbolic,2,true,21788,15760481
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,katch,2,true,57849,369948
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,regions,2,true,21953,2718685
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,baseline_regions,2,true,21814,3656934
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,reference,2,true,23771,2288944
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,katch,3,true,57205,405178
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,regions,3,true,24199,682141
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,baseline_regions,3,true,20980,626519
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,reference,3,true,20864,2232776
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,symbolic,3,true,20883,6566984
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,regions,4,true,22189,647613
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,baseline_regions,4,true,22714,682767
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,reference,4,true,24889,2303612
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,symbolic,4,true,22102,6963887
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,katch,4,true,169571,8730872
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,baseline_regions,5,true,21851,663727
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,reference,5,true,24202,2351196
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,symbolic,5,true,21732,6862947
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,katch,5,true,51083,307489
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,regions,5,true,21897,647956
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,reference,6,true,26899,2390930
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,symbolic,6,true,22962,6661352
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,katch,6,true,49460,280330
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,regions,6,true,23514,657723
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,baseline_regions,6,true,39745,633214
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,symbolic,7,true,21726,7192358
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,katch,7,true,52208,2605388
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,regions,7,true,22058,652354
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,baseline_regions,7,true,28004,725967
+upstream-e4-vs-e5,KATch e4.nk and e5.nk,reference,7,true,21121,2287818
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,reference,1,true,25491,3320376
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,symbolic,1,true,28978,10241824
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,katch,1,true,57128,2892043
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,regions,1,true,25195,817291
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,baseline_regions,1,true,27402,895494
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,symbolic,2,true,24823,10099570
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,katch,2,true,53303,302591
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,regions,2,true,25556,810155
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,baseline_regions,2,true,25051,824282
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,reference,2,true,24445,3104198
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,katch,3,true,53681,242119
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,regions,3,true,32001,810371
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,baseline_regions,3,true,28024,883289
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,reference,3,true,24855,3105781
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,symbolic,3,true,28192,10517198
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,regions,4,true,25411,837299
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,baseline_regions,4,true,34393,1056287
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,reference,4,true,31785,4156160
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,symbolic,4,true,30185,10514664
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,katch,4,true,58029,565954
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,baseline_regions,5,true,33910,868862
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,reference,5,true,26383,3610860
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,symbolic,5,true,26174,11195685
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,katch,5,true,1127030,292725
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,regions,5,true,28251,903773
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,reference,6,true,26535,3195147
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,symbolic,6,true,26152,10719459
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,katch,6,true,57117,788378
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,regions,6,true,25037,801781
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,baseline_regions,6,true,25662,871504
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,symbolic,7,true,26591,10160259
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,katch,7,true,53355,662642
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,regions,7,true,25085,843549
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,baseline_regions,7,true,27623,925352
+upstream-e4-vs-e6,KATch e4.nk and e6.nk,reference,7,true,25959,3101669
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",reference,1,false,20106,2085062
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",symbolic,1,false,20618,4799768
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",katch,1,false,69773,155222
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",regions,1,false,19704,481992
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",baseline_regions,1,false,19836,489746
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",symbolic,2,false,20189,4345849
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",katch,2,false,61217,132006
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",regions,2,false,20807,494586
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",baseline_regions,2,false,21091,491319
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",reference,2,false,19857,2089707
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",katch,3,false,48860,403165
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",regions,3,false,19633,480467
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",baseline_regions,3,false,21970,527710
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",reference,3,false,19736,2090990
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",symbolic,3,false,19673,4058449
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",regions,4,false,19711,479870
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",baseline_regions,4,false,20133,481497
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",reference,4,false,19924,2085406
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",symbolic,4,false,21058,4252630
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",katch,4,false,48921,142416
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",baseline_regions,5,false,22714,546822
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",reference,5,false,20634,2141399
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",symbolic,5,false,21176,4538619
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",katch,5,false,49336,85135
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",regions,5,false,21083,515251
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",reference,6,false,21607,2170259
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",symbolic,6,false,19719,4071871
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",katch,6,false,47969,89295
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",regions,6,false,20661,490818
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",baseline_regions,6,false,19700,484985
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",symbolic,7,false,20086,4210571
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",katch,7,false,52956,102621
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",regions,7,false,21555,527913
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",baseline_regions,7,false,19833,479223
+upstream-cycle-delete-dup,"KATch e4.nk, generated right operand",reference,7,false,19555,2103033
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,reference,1,true,19140,2976754
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,symbolic,1,true,18762,7122069
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,katch,1,true,143084,1215210
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,regions,1,true,20738,1235494
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,baseline_regions,1,true,19184,1144189
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,symbolic,2,true,20995,7088301
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,katch,2,true,64451,2887963
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,regions,2,true,20374,1086990
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,baseline_regions,2,true,20097,4308374
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,reference,2,true,20578,6232612
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,katch,3,true,60177,789736
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,regions,3,true,20763,4219363
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,baseline_regions,3,true,18769,4186599
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,reference,3,true,21979,4078672
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,symbolic,3,true,18118,7225063
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,regions,4,true,18488,1104389
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,baseline_regions,4,true,19398,1152619
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,reference,4,true,20229,3560731
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,symbolic,4,true,18858,6901815
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,katch,4,true,62213,3267549
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,baseline_regions,5,true,19618,1145819
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,reference,5,true,18513,6380364
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,symbolic,5,true,18694,13011428
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,katch,5,true,59084,2846171
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,regions,5,true,18171,1063569
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,reference,6,true,46447,6353907
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,symbolic,6,true,18130,13312173
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,katch,6,true,59567,908324
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,regions,6,true,18553,1069340
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,baseline_regions,6,true,19139,1142928
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,symbolic,7,true,18676,6708028
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,katch,7,true,52530,2091250
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,regions,7,true,19293,1095001
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,baseline_regions,7,true,18417,1112021
+upstream-small-commute-after-star,nkpl/tests/small.nkpl:18,reference,7,true,18547,2913181
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,reference,1,false,14604,557854
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,symbolic,1,false,13369,1287263
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,katch,1,false,51752,161116
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,regions,1,false,12978,251763
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,baseline_regions,1,false,12812,264920
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,symbolic,2,false,12719,1266978
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,katch,2,false,44146,1805244
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,regions,2,false,14648,265852
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,baseline_regions,2,false,14315,293171
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,reference,2,false,12932,529021
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,katch,3,false,39267,167634
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,regions,3,false,12794,262647
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,baseline_regions,3,false,13475,263155
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,reference,3,false,12814,520251
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,symbolic,3,false,12546,1275602
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,regions,4,false,13363,256925
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,baseline_regions,4,false,14157,286641
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,reference,4,false,12798,519167
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,symbolic,4,false,12908,1302772
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,katch,4,false,2389306,154293
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,baseline_regions,5,false,15375,271951
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,reference,5,false,13071,525866
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,symbolic,5,false,13398,1304369
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,katch,5,false,63555,438100
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,regions,5,false,13575,274660
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,reference,6,false,12724,521073
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,symbolic,6,false,12714,1272366
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,katch,6,false,47867,130904
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,regions,6,false,12998,252827
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,baseline_regions,6,false,13646,272548
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,symbolic,7,false,14428,1388702
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,katch,7,false,36624,136290
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,regions,7,false,13309,254065
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,baseline_regions,7,false,12924,262013
+upstream-small-nonempty-history,nkpl/tests/small.nkpl:21,reference,7,false,13722,534772
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,reference,1,false,9183,216683
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,symbolic,1,false,8910,455256
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,katch,1,false,36950,73818
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,regions,1,false,11340,162367
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,baseline_regions,1,false,9694,143160
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,symbolic,2,false,8982,444310
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,katch,2,false,24198,269061
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,regions,2,false,9826,146581
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,baseline_regions,2,false,10134,173100
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,reference,2,false,9198,216028
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,katch,3,false,35982,143338
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,regions,3,false,8443,135438
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,baseline_regions,3,false,11594,194424
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,reference,3,false,8737,212293
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,symbolic,3,false,12121,525621
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,regions,4,false,9478,140487
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,baseline_regions,4,false,9225,141967
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,reference,4,false,9767,231571
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,symbolic,4,false,9508,512472
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,katch,4,false,24060,64337
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,baseline_regions,5,false,11611,182364
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,reference,5,false,9254,209679
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,symbolic,5,false,9824,474566
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,katch,5,false,23089,65117
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,regions,5,false,9069,141060
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,reference,6,false,8957,217434
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,symbolic,6,false,9140,441447
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,katch,6,false,22561,61242
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,regions,6,false,8381,132268
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,baseline_regions,6,false,8690,157404
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,symbolic,7,false,8620,441211
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,katch,7,false,29034,69111
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,regions,7,false,9327,153975
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,baseline_regions,7,false,8597,139723
+upstream-small-dup-vs-same-output,nkpl/tests/small.nkpl:108,reference,7,false,8308,217236
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,reference,1,false,16217,1481119
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,symbolic,1,false,18658,2805816
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,katch,1,false,60106,2742106
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,regions,1,false,17121,438879
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,baseline_regions,1,false,16555,428665
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,symbolic,2,false,16150,2751985
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,katch,2,false,42778,3028027
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,regions,2,false,23048,533877
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,baseline_regions,2,false,16346,436781
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,reference,2,false,16634,1352641
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,katch,3,false,38916,1404536
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,regions,3,false,15862,432852
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,baseline_regions,3,false,16475,436686
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,reference,3,false,16704,1447300
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,symbolic,3,false,16410,3028311
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,regions,4,false,15886,421503
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,baseline_regions,4,false,16096,432104
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,reference,4,false,16193,1359076
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,symbolic,4,false,16572,3054401
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,katch,4,false,43401,255547
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,baseline_regions,5,false,17512,449414
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,reference,5,false,16981,1426642
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,symbolic,5,false,16268,2763281
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,katch,5,false,40452,197675
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,regions,5,false,15917,418928
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,reference,6,false,17611,1563958
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,symbolic,6,false,18331,2804299
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,katch,6,false,42066,3159308
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,regions,6,false,16680,423413
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,baseline_regions,6,false,17730,466505
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,symbolic,7,false,16405,2834936
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,katch,7,false,38506,232095
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,regions,7,false,15836,431133
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,baseline_regions,7,false,17809,440788
+upstream-test-reachable-history,nkpl/tests/test.nkpl:1,reference,7,false,16599,1372687
+snapshot-before-vs-after,generated,reference,1,false,8981,252966
+snapshot-before-vs-after,generated,symbolic,1,false,8927,655503
+snapshot-before-vs-after,generated,katch,1,false,26726,182521
+snapshot-before-vs-after,generated,regions,1,false,11406,241797
+snapshot-before-vs-after,generated,baseline_regions,1,false,9578,215491
+snapshot-before-vs-after,generated,symbolic,2,false,9125,647541
+snapshot-before-vs-after,generated,katch,2,false,24583,166801
+snapshot-before-vs-after,generated,regions,2,false,8957,214885
+snapshot-before-vs-after,generated,baseline_regions,2,false,9010,218883
+snapshot-before-vs-after,generated,reference,2,false,11892,269420
+snapshot-before-vs-after,generated,katch,3,false,24405,1871913
+snapshot-before-vs-after,generated,regions,3,false,11680,247428
+snapshot-before-vs-after,generated,baseline_regions,3,false,9050,215497
+snapshot-before-vs-after,generated,reference,3,false,9456,270375
+snapshot-before-vs-after,generated,symbolic,3,false,10319,699358
+snapshot-before-vs-after,generated,regions,4,false,9103,218877
+snapshot-before-vs-after,generated,baseline_regions,4,false,10248,248207
+snapshot-before-vs-after,generated,reference,4,false,9179,260633
+snapshot-before-vs-after,generated,symbolic,4,false,9825,679242
+snapshot-before-vs-after,generated,katch,4,false,34651,283558
+snapshot-before-vs-after,generated,baseline_regions,5,false,10313,224487
+snapshot-before-vs-after,generated,reference,5,false,10754,273606
+snapshot-before-vs-after,generated,symbolic,5,false,10526,726071
+snapshot-before-vs-after,generated,katch,5,false,2389198,1759496
+snapshot-before-vs-after,generated,regions,5,false,9508,237272
+snapshot-before-vs-after,generated,reference,6,false,11041,262022
+snapshot-before-vs-after,generated,symbolic,6,false,9398,676339
+snapshot-before-vs-after,generated,katch,6,false,31941,248424
+snapshot-before-vs-after,generated,regions,6,false,16244,301228
+snapshot-before-vs-after,generated,baseline_regions,6,false,9613,256192
+snapshot-before-vs-after,generated,symbolic,7,false,9701,700495
+snapshot-before-vs-after,generated,katch,7,false,24718,2213968
+snapshot-before-vs-after,generated,regions,7,false,9700,207051
+snapshot-before-vs-after,generated,baseline_regions,7,false,9351,224356
+snapshot-before-vs-after,generated,reference,7,false,9640,266923
+same-final-different-order,generated,reference,1,false,12412,726692
+same-final-different-order,generated,symbolic,1,false,12800,1633986
+same-final-different-order,generated,katch,1,false,46715,233541
+same-final-different-order,generated,regions,1,false,12641,279650
+same-final-different-order,generated,baseline_regions,1,false,12894,290342
+same-final-different-order,generated,symbolic,2,false,15086,1798821
+same-final-different-order,generated,katch,2,false,51049,1149948
+same-final-different-order,generated,regions,2,false,12737,282848
+same-final-different-order,generated,baseline_regions,2,false,13792,300952
+same-final-different-order,generated,reference,2,false,14611,712167
+same-final-different-order,generated,katch,3,false,29806,199994
+same-final-different-order,generated,regions,3,false,12173,269828
+same-final-different-order,generated,baseline_regions,3,false,12081,275063
+same-final-different-order,generated,reference,3,false,12176,680527
+same-final-different-order,generated,symbolic,3,false,12439,1572979
+same-final-different-order,generated,regions,4,false,11821,274357
+same-final-different-order,generated,baseline_regions,4,false,12181,283089
+same-final-different-order,generated,reference,4,false,12277,673840
+same-final-different-order,generated,symbolic,4,false,13068,1749345
+same-final-different-order,generated,katch,4,false,29902,202844
+same-final-different-order,generated,baseline_regions,5,false,13614,310005
+same-final-different-order,generated,reference,5,false,12231,674920
+same-final-different-order,generated,symbolic,5,false,12262,1555998
+same-final-different-order,generated,katch,5,false,31154,231307
+same-final-different-order,generated,regions,5,false,12443,278882
+same-final-different-order,generated,reference,6,false,12413,673973
+same-final-different-order,generated,symbolic,6,false,11936,1557739
+same-final-different-order,generated,katch,6,false,31955,206509
+same-final-different-order,generated,regions,6,false,12181,321281
+same-final-different-order,generated,baseline_regions,6,false,12933,309538
+same-final-different-order,generated,symbolic,7,false,12036,1572822
+same-final-different-order,generated,katch,7,false,28127,2881823
+same-final-different-order,generated,regions,7,false,12794,279045
+same-final-different-order,generated,baseline_regions,7,false,12157,279822
+same-final-different-order,generated,reference,7,false,11919,675680
+guard-blocks-snapshot,generated,reference,1,true,8901,215606
+guard-blocks-snapshot,generated,symbolic,1,true,8761,502903
+guard-blocks-snapshot,generated,katch,1,true,22190,154663
+guard-blocks-snapshot,generated,regions,1,true,9072,181581
+guard-blocks-snapshot,generated,baseline_regions,1,true,9388,182198
+guard-blocks-snapshot,generated,symbolic,2,true,8828,512263
+guard-blocks-snapshot,generated,katch,2,true,25787,2695054
+guard-blocks-snapshot,generated,regions,2,true,10201,193058
+guard-blocks-snapshot,generated,baseline_regions,2,true,10822,185300
+guard-blocks-snapshot,generated,reference,2,true,9044,215616
+guard-blocks-snapshot,generated,katch,3,true,38079,114948
+guard-blocks-snapshot,generated,regions,3,true,9530,182622
+guard-blocks-snapshot,generated,baseline_regions,3,true,9419,181698
+guard-blocks-snapshot,generated,reference,3,true,10066,303141
+guard-blocks-snapshot,generated,symbolic,3,true,9082,502686
+guard-blocks-snapshot,generated,regions,4,true,9265,175728
+guard-blocks-snapshot,generated,baseline_regions,4,true,9724,184553
+guard-blocks-snapshot,generated,reference,4,true,9174,213626
+guard-blocks-snapshot,generated,symbolic,4,true,10324,523626
+guard-blocks-snapshot,generated,katch,4,true,30505,151157
+guard-blocks-snapshot,generated,baseline_regions,5,true,9492,185462
+guard-blocks-snapshot,generated,reference,5,true,9253,210367
+guard-blocks-snapshot,generated,symbolic,5,true,9168,509636
+guard-blocks-snapshot,generated,katch,5,true,26168,96620
+guard-blocks-snapshot,generated,regions,5,true,10937,231018
+guard-blocks-snapshot,generated,reference,6,true,9627,216931
+guard-blocks-snapshot,generated,symbolic,6,true,8954,506937
+guard-blocks-snapshot,generated,katch,6,true,22637,87693
+guard-blocks-snapshot,generated,regions,6,true,9150,179566
+guard-blocks-snapshot,generated,baseline_regions,6,true,9390,184071
+guard-blocks-snapshot,generated,symbolic,7,true,9785,508524
+guard-blocks-snapshot,generated,katch,7,true,32296,104870
+guard-blocks-snapshot,generated,regions,7,true,15311,313992
+guard-blocks-snapshot,generated,baseline_regions,7,true,9627,183896
+guard-blocks-snapshot,generated,reference,7,true,9535,221577
+dup-star-unfold,generated,reference,1,true,13855,215450
+dup-star-unfold,generated,symbolic,1,true,9225,558309
+dup-star-unfold,generated,katch,1,true,62583,238551
+dup-star-unfold,generated,regions,1,true,8744,207704
+dup-star-unfold,generated,baseline_regions,1,true,14274,290542
+dup-star-unfold,generated,symbolic,2,true,9471,556255
+dup-star-unfold,generated,katch,2,true,42690,1194815
+dup-star-unfold,generated,regions,2,true,9313,212448
+dup-star-unfold,generated,baseline_regions,2,true,8486,215098
+dup-star-unfold,generated,reference,2,true,9126,215185
+dup-star-unfold,generated,katch,3,true,26159,211051
+dup-star-unfold,generated,regions,3,true,8728,214794
+dup-star-unfold,generated,baseline_regions,3,true,9444,225917
+dup-star-unfold,generated,reference,3,true,9298,220805
+dup-star-unfold,generated,symbolic,3,true,9525,613998
+dup-star-unfold,generated,regions,4,true,8898,209524
+dup-star-unfold,generated,baseline_regions,4,true,9664,238582
+dup-star-unfold,generated,reference,4,true,8861,217091
+dup-star-unfold,generated,symbolic,4,true,9222,541766
+dup-star-unfold,generated,katch,4,true,23544,152436
+dup-star-unfold,generated,baseline_regions,5,true,9347,221471
+dup-star-unfold,generated,reference,5,true,9778,219074
+dup-star-unfold,generated,symbolic,5,true,9130,532558
+dup-star-unfold,generated,katch,5,true,25157,2984582
+dup-star-unfold,generated,regions,5,true,11901,268926
+dup-star-unfold,generated,reference,6,true,8480,211627
+dup-star-unfold,generated,symbolic,6,true,8617,535743
+dup-star-unfold,generated,katch,6,true,24150,153891
+dup-star-unfold,generated,regions,6,true,9036,291273
+dup-star-unfold,generated,baseline_regions,6,true,8877,230807
+dup-star-unfold,generated,symbolic,7,true,9599,550363
+dup-star-unfold,generated,katch,7,true,31596,1265611
+dup-star-unfold,generated,regions,7,true,10719,251038
+dup-star-unfold,generated,baseline_regions,7,true,9723,229965
+dup-star-unfold,generated,reference,7,true,9918,220803
+dup-star-vs-12,generated,reference,1,false,15473,10409374
+dup-star-vs-12,generated,symbolic,1,false,17503,11676562
+dup-star-vs-12,generated,katch,1,false,2667586,361029
+dup-star-vs-12,generated,regions,1,false,15822,884313
+dup-star-vs-12,generated,baseline_regions,1,false,15337,920216
+dup-star-vs-12,generated,symbolic,2,false,15320,11313236
+dup-star-vs-12,generated,katch,2,false,63148,2129973
+dup-star-vs-12,generated,regions,2,false,15347,879267
+dup-star-vs-12,generated,baseline_regions,2,false,15367,863692
+dup-star-vs-12,generated,reference,2,false,15112,10467783
+dup-star-vs-12,generated,katch,3,false,41691,2477656
+dup-star-vs-12,generated,regions,3,false,16125,885702
+dup-star-vs-12,generated,baseline_regions,3,false,15194,860986
+dup-star-vs-12,generated,reference,3,false,15233,10283884
+dup-star-vs-12,generated,symbolic,3,false,17435,11563383
+dup-star-vs-12,generated,regions,4,false,15379,865684
+dup-star-vs-12,generated,baseline_regions,4,false,15225,866922
+dup-star-vs-12,generated,reference,4,false,15527,10641873
+dup-star-vs-12,generated,symbolic,4,false,15421,11385900
+dup-star-vs-12,generated,katch,4,false,62325,460862
+dup-star-vs-12,generated,baseline_regions,5,false,15842,865427
+dup-star-vs-12,generated,reference,5,false,15035,9877857
+dup-star-vs-12,generated,symbolic,5,false,15729,12186917
+dup-star-vs-12,generated,katch,5,false,38476,1527587
+dup-star-vs-12,generated,regions,5,false,15837,853372
+dup-star-vs-12,generated,reference,6,false,15051,10639260
+dup-star-vs-12,generated,symbolic,6,false,15125,11347612
+dup-star-vs-12,generated,katch,6,false,81324,1288353
+dup-star-vs-12,generated,regions,6,false,16582,931096
+dup-star-vs-12,generated,baseline_regions,6,false,15511,851426
+dup-star-vs-12,generated,symbolic,7,false,15352,12372498
+dup-star-vs-12,generated,katch,7,false,46113,1174428
+dup-star-vs-12,generated,regions,7,false,15608,878253
+dup-star-vs-12,generated,baseline_regions,7,false,15553,882349
+dup-star-vs-12,generated,reference,7,false,16047,10543011
+silent-chain-4,generated,reference,1,true,20181,1713824
+silent-chain-4,generated,symbolic,1,true,20611,4321503
+silent-chain-4,generated,katch,1,true,98784,178028
+silent-chain-4,generated,regions,1,true,20501,142938
+silent-chain-4,generated,baseline_regions,1,true,20507,146265
+silent-chain-4,generated,symbolic,2,true,23336,4635347
+silent-chain-4,generated,katch,2,true,46625,220121
+silent-chain-4,generated,regions,2,true,47393,177929
+silent-chain-4,generated,baseline_regions,2,true,20313,143697
+silent-chain-4,generated,reference,2,true,20105,1714810
+silent-chain-4,generated,katch,3,true,47376,3021288
+silent-chain-4,generated,regions,3,true,21133,144675
+silent-chain-4,generated,baseline_regions,3,true,21419,163088
+silent-chain-4,generated,reference,3,true,24112,1783921
+silent-chain-4,generated,symbolic,3,true,22297,4738693
+silent-chain-4,generated,regions,4,true,20666,148360
+silent-chain-4,generated,baseline_regions,4,true,21862,161076
+silent-chain-4,generated,reference,4,true,21472,1888053
+silent-chain-4,generated,symbolic,4,true,20996,4849585
+silent-chain-4,generated,katch,4,true,45311,204384
+silent-chain-4,generated,baseline_regions,5,true,21157,149824
+silent-chain-4,generated,reference,5,true,22702,1787056
+silent-chain-4,generated,symbolic,5,true,21300,4410854
+silent-chain-4,generated,katch,5,true,47857,156723
+silent-chain-4,generated,regions,5,true,33485,146519
+silent-chain-4,generated,reference,6,true,21047,1791131
+silent-chain-4,generated,symbolic,6,true,20534,4588093
+silent-chain-4,generated,katch,6,true,50835,2139759
+silent-chain-4,generated,regions,6,true,20812,147001
+silent-chain-4,generated,baseline_regions,6,true,20345,145592
+silent-chain-4,generated,symbolic,7,true,20648,4742506
+silent-chain-4,generated,katch,7,true,48318,1946918
+silent-chain-4,generated,regions,7,true,20502,145534
+silent-chain-4,generated,baseline_regions,7,true,19435,143096
+silent-chain-4,generated,reference,7,true,20624,1999381
+silent-chain-missing-4,generated,reference,1,false,25308,1684885
+silent-chain-missing-4,generated,symbolic,1,false,19345,4196028
+silent-chain-missing-4,generated,katch,1,false,48156,197964
+silent-chain-missing-4,generated,regions,1,false,28219,150385
+silent-chain-missing-4,generated,baseline_regions,1,false,19476,149074
+silent-chain-missing-4,generated,symbolic,2,false,19470,3746067
+silent-chain-missing-4,generated,katch,2,false,45557,241136
+silent-chain-missing-4,generated,regions,2,false,20643,142944
+silent-chain-missing-4,generated,baseline_regions,2,false,21783,172190
+silent-chain-missing-4,generated,reference,2,false,19424,1647665
+silent-chain-missing-4,generated,katch,3,false,45067,1061241
+silent-chain-missing-4,generated,regions,3,false,19674,143962
+silent-chain-missing-4,generated,baseline_regions,3,false,19984,143325
+silent-chain-missing-4,generated,reference,3,false,19814,1686635
+silent-chain-missing-4,generated,symbolic,3,false,20045,4047043
+silent-chain-missing-4,generated,regions,4,false,19047,140134
+silent-chain-missing-4,generated,baseline_regions,4,false,19339,141122
+silent-chain-missing-4,generated,reference,4,false,21733,1740916
+silent-chain-missing-4,generated,symbolic,4,false,19555,3863903
+silent-chain-missing-4,generated,katch,4,false,45449,189776
+silent-chain-missing-4,generated,baseline_regions,5,false,19201,149006
+silent-chain-missing-4,generated,reference,5,false,43814,1705461
+silent-chain-missing-4,generated,symbolic,5,false,20033,3716474
+silent-chain-missing-4,generated,katch,5,false,46652,203499
+silent-chain-missing-4,generated,regions,5,false,19493,142895
+silent-chain-missing-4,generated,reference,6,false,19889,1768867
+silent-chain-missing-4,generated,symbolic,6,false,19525,3717076
+silent-chain-missing-4,generated,katch,6,false,49593,796460
+silent-chain-missing-4,generated,regions,6,false,19812,141490
+silent-chain-missing-4,generated,baseline_regions,6,false,19139,145061
+silent-chain-missing-4,generated,symbolic,7,false,21374,3954998
+silent-chain-missing-4,generated,katch,7,false,57601,249886
+silent-chain-missing-4,generated,regions,7,false,19413,140438
+silent-chain-missing-4,generated,baseline_regions,7,false,19540,145244
+silent-chain-missing-4,generated,reference,7,false,20064,1653994
+silent-chain-8,generated,reference,1,true,33032,10472934
+silent-chain-8,generated,symbolic,1,true,34769,23303690
+silent-chain-8,generated,katch,1,true,129956,326350
+silent-chain-8,generated,regions,1,true,33694,292514
+silent-chain-8,generated,baseline_regions,1,true,32525,284535
+silent-chain-8,generated,symbolic,2,true,33855,22835699
+silent-chain-8,generated,katch,2,true,86674,908252
+silent-chain-8,generated,regions,2,true,76141,297130
+silent-chain-8,generated,baseline_regions,2,true,35567,305335
+silent-chain-8,generated,reference,2,true,33331,9893659
+silent-chain-8,generated,katch,3,true,91097,277728
+silent-chain-8,generated,regions,3,true,33711,289073
+silent-chain-8,generated,baseline_regions,3,true,38893,325263
+silent-chain-8,generated,reference,3,true,32748,9920894
+silent-chain-8,generated,symbolic,3,true,33442,22411357
+silent-chain-8,generated,regions,4,true,32895,292429
+silent-chain-8,generated,baseline_regions,4,true,34839,312021
+silent-chain-8,generated,reference,4,true,33349,11066754
+silent-chain-8,generated,symbolic,4,true,33887,24320913
+silent-chain-8,generated,katch,4,true,2559587,335819
+silent-chain-8,generated,baseline_regions,5,true,33630,296532
+silent-chain-8,generated,reference,5,true,34397,11108283
+silent-chain-8,generated,symbolic,5,true,35736,23997163
+silent-chain-8,generated,katch,5,true,99841,266004
+silent-chain-8,generated,regions,5,true,36648,308837
+silent-chain-8,generated,reference,6,true,33852,10768838
+silent-chain-8,generated,symbolic,6,true,33716,24936500
+silent-chain-8,generated,katch,6,true,136832,289444
+silent-chain-8,generated,regions,6,true,33696,296911
+silent-chain-8,generated,baseline_regions,6,true,33921,301118
+silent-chain-8,generated,symbolic,7,true,35994,24731740
+silent-chain-8,generated,katch,7,true,110849,2611307
+silent-chain-8,generated,regions,7,true,34101,291158
+silent-chain-8,generated,baseline_regions,7,true,34138,302842
+silent-chain-8,generated,reference,7,true,39631,10801928
+silent-chain-missing-8,generated,reference,1,false,34114,10599382
+silent-chain-missing-8,generated,symbolic,1,false,33354,20957549
+silent-chain-missing-8,generated,katch,1,false,86336,331935
+silent-chain-missing-8,generated,regions,1,false,33810,296715
+silent-chain-missing-8,generated,baseline_regions,1,false,38430,361614
+silent-chain-missing-8,generated,symbolic,2,false,32199,20333072
+silent-chain-missing-8,generated,katch,2,false,108808,472964
+silent-chain-missing-8,generated,regions,2,false,32161,283121
+silent-chain-missing-8,generated,baseline_regions,2,false,32439,281730
+silent-chain-missing-8,generated,reference,2,false,32651,10210137
+silent-chain-missing-8,generated,katch,3,false,85165,307184
+silent-chain-missing-8,generated,regions,3,false,32880,280896
+silent-chain-missing-8,generated,baseline_regions,3,false,33200,359011
+silent-chain-missing-8,generated,reference,3,false,34154,9962405
+silent-chain-missing-8,generated,symbolic,3,false,32071,20366148
+silent-chain-missing-8,generated,regions,4,false,32850,283165
+silent-chain-missing-8,generated,baseline_regions,4,false,33211,293677
+silent-chain-missing-8,generated,reference,4,false,33920,10304282
+silent-chain-missing-8,generated,symbolic,4,false,34930,19541365
+silent-chain-missing-8,generated,katch,4,false,101706,302340
+silent-chain-missing-8,generated,baseline_regions,5,false,32865,293588
+silent-chain-missing-8,generated,reference,5,false,32601,9788983
+silent-chain-missing-8,generated,symbolic,5,false,33288,20331414
+silent-chain-missing-8,generated,katch,5,false,87231,1183479
+silent-chain-missing-8,generated,regions,5,false,34958,299979
+silent-chain-missing-8,generated,reference,6,false,32218,9730150
+silent-chain-missing-8,generated,symbolic,6,false,32655,19605356
+silent-chain-missing-8,generated,katch,6,false,83942,311150
+silent-chain-missing-8,generated,regions,6,false,33535,286909
+silent-chain-missing-8,generated,baseline_regions,6,false,35039,305399
+silent-chain-missing-8,generated,symbolic,7,false,32569,19798579
+silent-chain-missing-8,generated,katch,7,false,107510,1215361
+silent-chain-missing-8,generated,regions,7,false,32692,279884
+silent-chain-missing-8,generated,baseline_regions,7,false,32724,287542
+silent-chain-missing-8,generated,reference,7,false,32634,9728962
+silent-chain-16,generated,reference,1,true,76235,83147338
+silent-chain-16,generated,symbolic,1,true,61868,150467437
+silent-chain-16,generated,katch,1,true,158958,1541173
+silent-chain-16,generated,regions,1,true,61518,735697
+silent-chain-16,generated,baseline_regions,1,true,61348,759471
+silent-chain-16,generated,symbolic,2,true,67811,147831950
+silent-chain-16,generated,katch,2,true,2802999,587824
+silent-chain-16,generated,regions,2,true,62190,779430
+silent-chain-16,generated,baseline_regions,2,true,63531,753364
+silent-chain-16,generated,reference,2,true,62195,88249076
+silent-chain-16,generated,katch,3,true,242392,6278044
+silent-chain-16,generated,regions,3,true,66572,846790
+silent-chain-16,generated,baseline_regions,3,true,65174,804330
+silent-chain-16,generated,reference,3,true,63539,90193740
+silent-chain-16,generated,symbolic,3,true,62900,157250629
+silent-chain-16,generated,regions,4,true,61162,757324
+silent-chain-16,generated,baseline_regions,4,true,62042,788687
+silent-chain-16,generated,reference,4,true,63850,86307167
+silent-chain-16,generated,symbolic,4,true,61069,153220535
+silent-chain-16,generated,katch,4,true,3111350,644758
+silent-chain-16,generated,baseline_regions,5,true,65673,748800
+silent-chain-16,generated,reference,5,true,63463,86611170
+silent-chain-16,generated,symbolic,5,true,62337,148739510
+silent-chain-16,generated,katch,5,true,3330187,747377
+silent-chain-16,generated,regions,5,true,61613,718516
+silent-chain-16,generated,reference,6,true,61029,83631635
+silent-chain-16,generated,symbolic,6,true,61206,150055711
+silent-chain-16,generated,katch,6,true,161184,2979370
+silent-chain-16,generated,regions,6,true,64080,812528
+silent-chain-16,generated,baseline_regions,6,true,61881,717345
+silent-chain-16,generated,symbolic,7,true,61296,148576057
+silent-chain-16,generated,katch,7,true,3498322,601416
+silent-chain-16,generated,regions,7,true,61638,800286
+silent-chain-16,generated,baseline_regions,7,true,72024,739528
+silent-chain-16,generated,reference,7,true,61402,82805101
+silent-chain-missing-16,generated,reference,1,false,65896,82920791
+silent-chain-missing-16,generated,symbolic,1,false,60171,129385164
+silent-chain-missing-16,generated,katch,1,false,180459,646053
+silent-chain-missing-16,generated,regions,1,false,62170,746791
+silent-chain-missing-16,generated,baseline_regions,1,false,100461,875563
+silent-chain-missing-16,generated,symbolic,2,false,67657,129010418
+silent-chain-missing-16,generated,katch,2,false,131118,635604
+silent-chain-missing-16,generated,regions,2,false,61346,724166
+silent-chain-missing-16,generated,baseline_regions,2,false,60559,713703
+silent-chain-missing-16,generated,reference,2,false,61951,82515083
+silent-chain-missing-16,generated,katch,3,false,136974,621962
+silent-chain-missing-16,generated,regions,3,false,61337,726722
+silent-chain-missing-16,generated,baseline_regions,3,false,60547,722572
+silent-chain-missing-16,generated,reference,3,false,61000,86084668
+silent-chain-missing-16,generated,symbolic,3,false,60557,131773985
+silent-chain-missing-16,generated,regions,4,false,62514,767318
+silent-chain-missing-16,generated,baseline_regions,4,false,66297,877200
+silent-chain-missing-16,generated,reference,4,false,61945,85801033
+silent-chain-missing-16,generated,symbolic,4,false,61382,134059856
+silent-chain-missing-16,generated,katch,4,false,147553,6678350
+silent-chain-missing-16,generated,baseline_regions,5,false,64321,833301
+silent-chain-missing-16,generated,reference,5,false,63297,86366844
+silent-chain-missing-16,generated,symbolic,5,false,61427,131779167
+silent-chain-missing-16,generated,katch,5,false,131119,6506177
+silent-chain-missing-16,generated,regions,5,false,61408,722061
+silent-chain-missing-16,generated,reference,6,false,60736,82809370
+silent-chain-missing-16,generated,symbolic,6,false,61226,129403115
+silent-chain-missing-16,generated,katch,6,false,164302,3161985
+silent-chain-missing-16,generated,regions,6,false,63314,794097
+silent-chain-missing-16,generated,baseline_regions,6,false,63560,831095
+silent-chain-missing-16,generated,symbolic,7,false,63630,127948289
+silent-chain-missing-16,generated,katch,7,false,129909,696719
+silent-chain-missing-16,generated,regions,7,false,65935,831568
+silent-chain-missing-16,generated,baseline_regions,7,false,60373,720492
+silent-chain-missing-16,generated,reference,7,false,60958,82902930
+snapshot-branch-2,generated,reference,1,true,19950,4533731
+snapshot-branch-2,generated,symbolic,1,true,20851,7492090
+snapshot-branch-2,generated,katch,1,true,77563,552180
+snapshot-branch-2,generated,regions,1,true,20367,129161
+snapshot-branch-2,generated,baseline_regions,1,true,20042,132230
+snapshot-branch-2,generated,symbolic,2,true,20058,7308559
+snapshot-branch-2,generated,katch,2,true,75926,256477
+snapshot-branch-2,generated,regions,2,true,20476,131955
+snapshot-branch-2,generated,baseline_regions,2,true,21449,136275
+snapshot-branch-2,generated,reference,2,true,21984,5008894
+snapshot-branch-2,generated,katch,3,true,43427,241700
+snapshot-branch-2,generated,regions,3,true,20831,132387
+snapshot-branch-2,generated,baseline_regions,3,true,19567,136844
+snapshot-branch-2,generated,reference,3,true,20059,4570138
+snapshot-branch-2,generated,symbolic,3,true,20092,7191017
+snapshot-branch-2,generated,regions,4,true,23708,173122
+snapshot-branch-2,generated,baseline_regions,4,true,19998,135354
+snapshot-branch-2,generated,reference,4,true,20127,5092914
+snapshot-branch-2,generated,symbolic,4,true,20074,7074794
+snapshot-branch-2,generated,katch,4,true,42642,2668983
+snapshot-branch-2,generated,baseline_regions,5,true,19918,143125
+snapshot-branch-2,generated,reference,5,true,20595,4928226
+snapshot-branch-2,generated,symbolic,5,true,20054,6983090
+snapshot-branch-2,generated,katch,5,true,41037,353404
+snapshot-branch-2,generated,regions,5,true,21348,141988
+snapshot-branch-2,generated,reference,6,true,21993,4643056
+snapshot-branch-2,generated,symbolic,6,true,19969,6905691
+snapshot-branch-2,generated,katch,6,true,45028,215012
+snapshot-branch-2,generated,regions,6,true,20220,131805
+snapshot-branch-2,generated,baseline_regions,6,true,19845,133487
+snapshot-branch-2,generated,symbolic,7,true,20025,6925445
+snapshot-branch-2,generated,katch,7,true,49344,228275
+snapshot-branch-2,generated,regions,7,true,19839,133318
+snapshot-branch-2,generated,baseline_regions,7,true,24799,136837
+snapshot-branch-2,generated,reference,7,true,20094,4717419
+snapshot-branch-3,generated,reference,1,true,37221,46714421
+snapshot-branch-3,generated,symbolic,1,true,35949,51405867
+snapshot-branch-3,generated,katch,1,true,76253,380644
+snapshot-branch-3,generated,regions,1,true,37724,285514
+snapshot-branch-3,generated,baseline_regions,1,true,36319,266110
+snapshot-branch-3,generated,symbolic,2,true,35890,50238376
+snapshot-branch-3,generated,katch,2,true,67461,475877
+snapshot-branch-3,generated,regions,2,true,34940,256137
+snapshot-branch-3,generated,baseline_regions,2,true,35525,336524
+snapshot-branch-3,generated,reference,2,true,34769,47460874
+snapshot-branch-3,generated,katch,3,true,76489,3815907
+snapshot-branch-3,generated,regions,3,true,35976,275088
+snapshot-branch-3,generated,baseline_regions,3,true,37330,271024
+snapshot-branch-3,generated,reference,3,true,37897,47270222
+snapshot-branch-3,generated,symbolic,3,true,36640,50347134
+snapshot-branch-3,generated,regions,4,true,35967,250865
+snapshot-branch-3,generated,baseline_regions,4,true,35814,258568
+snapshot-branch-3,generated,reference,4,true,36420,46698792
+snapshot-branch-3,generated,symbolic,4,true,37837,48447943
+snapshot-branch-3,generated,katch,4,true,64925,2610997
+snapshot-branch-3,generated,baseline_regions,5,true,35072,255711
+snapshot-branch-3,generated,reference,5,true,36506,46029831
+snapshot-branch-3,generated,symbolic,5,true,34908,48036677
+snapshot-branch-3,generated,katch,5,true,126930,2218341
+snapshot-branch-3,generated,regions,5,true,35407,245711
+snapshot-branch-3,generated,reference,6,true,34727,46014917
+snapshot-branch-3,generated,symbolic,6,true,35118,48126542
+snapshot-branch-3,generated,katch,6,true,67554,423804
+snapshot-branch-3,generated,regions,6,true,35338,253152
+snapshot-branch-3,generated,baseline_regions,6,true,35865,262903
+snapshot-branch-3,generated,symbolic,7,true,37574,48020105
+snapshot-branch-3,generated,katch,7,true,108230,322707
+snapshot-branch-3,generated,regions,7,true,35954,299400
+snapshot-branch-3,generated,baseline_regions,7,true,37988,294315
+snapshot-branch-3,generated,reference,7,true,35071,45506396

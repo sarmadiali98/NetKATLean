@@ -8,10 +8,9 @@ the checked-out files and this handoff.
 - The full-history release was pushed as `aa4e14b`. All four jobs in its
   Verify workflow passed. Fetch before checking the current remote state
   or preparing a push.
-- The follow-up profiling evidence, guarded-ingress closure, early
-  mismatch detection, shared control edges, keyed visited store,
-  regressions, and paired results are local worktree changes. Preserve
-  the unrelated untracked `tmp/` material.
+- The verified checker follow-up was pushed as `ced670e`. All four jobs
+  in its Verify workflow passed. The keyed-visited composition profile
+  and replay are local. Preserve the unrelated untracked `tmp/` material.
 - The frozen dup-free release covers 384 cases and 2,616 timed observations.
   All verdicts matched. Its recorded Lean win count is 258. Keep this as
   the dup-free baseline. [Frozen release](benchmarks/dup-free/FROZEN.md)
@@ -107,18 +106,49 @@ more novelty than merge samples. The CPU 4 replay matched 560 verdicts
 using the unchanged binary and warmed KATch.
 [Frontier profile and raw evidence](benchmarks/full/SHARED-EDGES-FRONTIER-PROFILE.md)
 
+On the keyed-visited binary, the cycle without `dup` made 32 silent
+successor compositions and two final-restriction compositions.
+Successor composition appeared on 41 of 305 checker stacks, and final
+comparison appeared on one. Star commutation had 12 final-comparison
+stacks, including 10 in diagonal construction. All 560 warmed-KATch
+replay verdicts matched. [Composition profile and raw evidence](benchmarks/full/KEYED-VISITED-COMPOSITION-PROFILE.md)
+
+Exact structural operand traces on CPU 4 found 10, 19, 31, and 26 repeat
+compositions across an entire region check for the cycle without `dup`,
+the two equivalent cycles, and star commutation, respectively. A memo
+scoped to one silent closure would capture only the 12 within-closure
+repeats on `e4` versus `e6`. A 16-entry least-recently-used simulation
+captured all observed repeats within each check. [Reuse traces and counts](benchmarks/full/KEYED-VISITED-COMPOSITION-REUSE.md)
+
+The local 16-entry composition LRU preserves `Full.regionCheck_eq_check`.
+It improved seven of 20 paired case medians, with a 6.4% median slowdown.
+The cycle without `dup` improved by 2.6%. Both equivalent cycles,
+star commutation, and the 12-step `dup` comparison regressed. All 700
+verdicts matched. Keyed-visited remains the performance baseline.
+[Experiment and paired results](benchmarks/full/SILENT-COMPOSITION-LRU.md)
+
+The fingerprint follow-up uses 16 direct-mapped slots and exact operand
+equality on hits. Generated C from the first fingerprint build showed
+that the LRU interface recomputed silent setup on plan misses. Explicit
+prepared closures restored setup sharing. The corrected CPU 4 replay
+preserved all 700 verdicts and improved 15 of 20 case medians against
+keyed-visited, with a 3.5% median speedup. The cycle without `dup` was
+flat and both equivalent cycles and star commutation improved.
+[Fingerprint experiment and paired results](benchmarks/full/SILENT-COMPOSITION-FINGERPRINT.md)
+
+A repeat with the same binaries improved 13 of 20 case medians and
+was 1.5% faster at the median. Star commutation retained a 3.1% gain.
+The equivalent cycles remained faster by 0.5% and 1.5%. All 700
+verdicts matched. [Confirmation replay](benchmarks/full/SILENT-COMPOSITION-FINGERPRINT.md#confirmation-replay)
+
 ## Open work and next steps
 
-1. The local follow-up diff passed release verification. Stage and
-   publish the intended files, and monitor GitHub Actions, when
-   authorized.
-2. If continuing performance work, profile the remaining successor
-   composition and final-packet setup on the cycle without `dup`. It is
-   still the largest measured loss to KATch, at 0.491 ms versus 0.106 ms.
-   Local regressions cover the current correctness scope. The goal of
-   matching KATch across this suite would still leave nine slower
-   queries, and this workload has limited coverage of matrix closure.
-3. Keep the full-history benchmark claims scoped to direct equivalence.
+1. The fingerprint memo was retained after review of both paired runs.
+   Local release verification passed for all three packages and their
+   consumers, 15 Lean integration files, 35 Python tests, and package
+   independence. Keep keyed-visited for performance comparisons.
+   The current workload has limited coverage of matrix closure.
+2. Keep the full-history benchmark claims scoped to direct equivalence.
    The 20 cases combine upstream KATch examples and test assertions with
    local cases and one upstream/generated pair. Larger KATch NKPL workloads
    that use projection or `forward` have not been reproduced by this

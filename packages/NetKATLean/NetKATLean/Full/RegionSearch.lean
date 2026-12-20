@@ -227,31 +227,144 @@ def fetch {Value : Type} (build : Key → Value) (key : Key) (cache : Cache buil
       let value : {v : Value // v = build key} := ⟨build key,rfl⟩
       (value,⟨key,value⟩ :: cache)
 
-private def cachedStep {Value : Type} (build : Key → Value)
+private structure CompositionEntry (d n : Nat) where
+  tag : UInt64
+  operands : SPP.D n d × SPP.D n d
+  result : {v : SPP.D n d // v = image operands.1 operands.2}
+
+/-- A per-check direct-mapped memo. A fingerprint selects the slot, and only
+an exact equality proof permits reusing its result. -/
+abbrev CompositionMemo (d n : Nat) := Array (Option (CompositionEntry d n))
+
+def emptyCompositionMemo : CompositionMemo d n := Array.replicate 16 none
+
+private def memoImage (a b : SPP.D n d) (memo : CompositionMemo d n) :
+    {v : SPP.D n d // v = image a b} × CompositionMemo d n :=
+  let key := (a,b)
+  let tag := mixHash (SPP.fingerprint a) (SPP.fingerprint b)
+  let slot := (tag % 16).toNat
+  let miss := fun _ : Unit =>
+    let value : {v : SPP.D n d // v = image a b} := ⟨image a b, rfl⟩
+    (value, memo.setIfInBounds slot (some ⟨tag,key,value⟩))
+  match memo[slot]? with
+  | some (some entry) =>
+    if entry.tag == tag then
+      if h : entry.operands = key then
+        let resultEq := congrArg (fun pair => image pair.1 pair.2) h
+        (⟨entry.result.val, entry.result.property.trans resultEq⟩, memo)
+      else miss ()
+    else miss ()
+  | _ => miss ()
+
+private def memoSuccessors (seed : SPP.D n d) :
+    Store Key d n → CompositionMemo d n → Store Key d n × CompositionMemo d n
+  | [], memo => ([], memo)
+  | (key,t) :: rest, memo =>
+    let (value,memo) := memoImage seed t memo
+    let (next,memo) := memoSuccessors seed rest memo
+    ((key,value.val) :: next, memo)
+
+omit [DecidableEq Key] in
+private theorem memoSuccessors_eq (seed : SPP.D n d) (xs : Store Key d n)
+    (memo : CompositionMemo d n) :
+    (memoSuccessors seed xs memo).1 = xs.map (fun (key,t) => (key,image seed t)) := by
+  induction xs generalizing memo with
+  | nil => rfl
+  | cons entry rest ih =>
+    obtain ⟨key,t⟩ := entry
+    change (key,(memoImage seed t memo).1.val) ::
+      (memoSuccessors seed rest (memoImage seed t memo).2).1 = _
+    rw [(memoImage seed t memo).1.property, ih]
+    rfl
+
+private def memoStep (transitions : Key → Store Key d n) :
+    Store Key d n → CompositionMemo d n → Store Key d n × CompositionMemo d n
+  | [], memo => ([], memo)
+  | (key,t) :: rest, memo =>
+    let (next,memo) := memoSuccessors t (transitions key) memo
+    let (others,memo) := memoStep transitions rest memo
+    (next ++ others,memo)
+
+omit [DecidableEq Key] in
+private theorem memoStep_eq (transitions : Key → Store Key d n) (xs : Store Key d n)
+    (memo : CompositionMemo d n) : (memoStep transitions xs memo).1 = step transitions xs := by
+  induction xs generalizing memo with
+  | nil => rfl
+  | cons entry rest ih =>
+    obtain ⟨key,t⟩ := entry
+    change (memoSuccessors t (transitions key) memo).1 ++
+      (memoStep transitions rest (memoSuccessors t (transitions key) memo).2).1 = _
+    rw [memoSuccessors_eq, ih]
+    rfl
+
+def exploreMemo (transitions : Key → Store Key d n)
+    (group : Store Key d n → Store Key d n)
+    (lookup : Store Key d n → Key → SPP.D n d)
+    (merge : Store Key d n → Store Key d n → Store Key d n) :
+    Nat → Store Key d n → Store Key d n → CompositionMemo d n →
+      Store Key d n × CompositionMemo d n
+  | 0, seen, _, memo => (seen, memo)
+  | fuel+1, seen, frontier, memo =>
+    let (next,memo) := memoStep transitions frontier memo
+    let fresh := noveltyUsing (lookup seen) (group next)
+    if fresh.isEmpty then (seen,memo)
+    else exploreMemo transitions group lookup merge fuel (merge seen fresh) fresh memo
+
+omit [DecidableEq Key] in
+theorem exploreMemo_eq (transitions : Key → Store Key d n)
+    (group : Store Key d n → Store Key d n)
+    (lookup : Store Key d n → Key → SPP.D n d)
+    (merge : Store Key d n → Store Key d n → Store Key d n)
+    (fuel : Nat) (seen frontier : Store Key d n) (memo : CompositionMemo d n) :
+    (exploreMemo transitions group lookup merge fuel seen frontier memo).1 =
+      exploreGroupedWith transitions group lookup merge fuel seen frontier := by
+  induction fuel generalizing seen frontier memo with
+  | zero => rfl
+  | succ fuel ih =>
+    simp only [exploreMemo, exploreGroupedWith, memoStep_eq]
+    split
+    · rfl
+    · exact ih _ _ _
+
+/-- State is threaded only on a miss. The plan cache still carries the
+equation to the specified plan for every key. -/
+def fetchPreparing {Value State : Type} (build : Key → Value)
+    (prepare : (key : Key) → State → {v : Value // v = build key} × State)
+    (key : Key) (cache : Cache build) (state : State) :
+    {v : Value // v = build key} × Cache build × State :=
+  match findCached key cache with
+  | some hit => (hit, cache, state)
+  | none =>
+    let (value,state) := prepare key state
+    (value, ⟨key,value⟩ :: cache, state)
+
+private def cachedStep {Value State : Type} (build : Key → Value)
+    (prepare : (key : Key) → State → {v : Value // v = build key} × State)
     (accept : SPP.D n d → Value → Bool) (edges : Value → Store Key d n) :
-    Store Key d n → Cache build → Option (Store Key d n × Cache build)
-  | [], cache => some ([],cache)
-  | (key,r) :: rest, cache => do
-      let (value,cache) := fetch build key cache
+    Store Key d n → Cache build → State → Option (Store Key d n × Cache build × State)
+  | [], cache, state => some ([],cache,state)
+  | (key,r) :: rest, cache, state => do
+      let (value,cache,state) := fetchPreparing build prepare key cache state
       if accept r value.val then do
-        let (others,cache) ← cachedStep build accept edges rest cache
+        let (others,cache,state) ← cachedStep build prepare accept edges rest cache state
         let next := (edges value.val).map fun (target,t) => (target,image r t)
-        return (next ++ others,cache)
+        return (next ++ others,cache,state)
       else none
 
-private theorem cachedStep_eq {Value : Type} (build : Key → Value)
+private theorem cachedStep_eq {Value State : Type} (build : Key → Value)
+    (prepare : (key : Key) → State → {v : Value // v = build key} × State)
     (accept : SPP.D n d → Value → Bool) (edges : Value → Store Key d n)
-    (xs : Store Key d n) (cache : Cache build) :
-    (cachedStep build accept edges xs cache).map Prod.fst =
+    (xs : Store Key d n) (cache : Cache build) (state : State) :
+    (cachedStep build prepare accept edges xs cache state).map Prod.fst =
       if xs.all (fun (key,r) => accept r (build key)) then
         some (step (fun key => edges (build key)) xs) else none := by
-  induction xs generalizing cache with
+  induction xs generalizing cache state with
   | nil => rfl
   | cons entry rest ih =>
     obtain ⟨key,r⟩ := entry
-    let hit := fetch build key cache
-    have value := (fetch build key cache).1.property
-    have rec := ih hit.2
+    let hit := fetchPreparing build prepare key cache state
+    have value := (fetchPreparing build prepare key cache state).1.property
+    have rec := ih hit.2.1 hit.2.2
     simp only [cachedStep, List.all_cons]
     rw [value]
     by_cases h : accept r (build key) = true
@@ -259,25 +372,26 @@ private theorem cachedStep_eq {Value : Type} (build : Key → Value)
       change _ = (if rest.all (fun (key,r) => accept r (build key)) then
         some (step (fun key => edges (build key)) ((key,r) :: rest)) else none)
       by_cases accepted : rest.all (fun (key,r) => accept r (build key)) = true <;>
-        cases result : cachedStep build accept edges rest hit.2 <;>
+        cases result : cachedStep build prepare accept edges rest hit.2.1 hit.2.2 <;>
         simp [result, accepted] at rec ⊢
       simp [step, rec]
     · simp [h]
 
 /-- Check each frontier before demanding its successors. The seen store
 contains only the earlier frontiers. -/
-def checkCached {Value : Type} (build : Key → Value)
+def checkCached {Value State : Type} (build : Key → Value)
+    (prepare : (key : Key) → State → {v : Value // v = build key} × State)
     (accept : SPP.D n d → Value → Bool) (edges : Value → Store Key d n) :
-    Nat → Store Key d n → Store Key d n → Cache build → Bool
-  | 0, _, frontier, cache =>
-      frontier.all fun (key,r) => accept r (fetch build key cache).1.val
-  | fuel+1, seen, frontier, cache =>
-      match cachedStep build accept edges frontier cache with
+    Nat → Store Key d n → Store Key d n → Cache build → State → Bool
+  | 0, _, frontier, cache, state =>
+      (cachedStep build prepare accept (fun _ => []) frontier cache state).isSome
+  | fuel+1, seen, frontier, cache, state =>
+      match cachedStep build prepare accept edges frontier cache state with
       | none => false
-      | some (next,cache) =>
+      | some (next,cache,state) =>
         let visited := seen ++ frontier
         let fresh := novelty visited next
-        fresh.isEmpty || checkCached build accept edges fuel visited fresh cache
+        fresh.isEmpty || checkCached build prepare accept edges fuel visited fresh cache state
 
 private theorem subset_explore (edges : Key → Store Key d n) (fuel : Nat)
     (seen frontier : Store Key d n) : seen ⊆ explore edges fuel seen frontier := by
@@ -290,25 +404,28 @@ private theorem subset_explore (edges : Key → Store Key d n) (fuel : Nat)
     · exact List.Subset.refl _
     · exact fun _ h => ih _ _ (List.mem_append_left _ h)
 
-private theorem checkCached_all {Value : Type} (build : Key → Value)
+private theorem checkCached_all {Value State : Type} (build : Key → Value)
+    (prepare : (key : Key) → State → {v : Value // v = build key} × State)
     (accept : SPP.D n d → Value → Bool) (edges : Value → Store Key d n)
-    (fuel : Nat) (seen frontier : Store Key d n) (cache : Cache build) :
+    (fuel : Nat) (seen frontier : Store Key d n) (cache : Cache build) (state : State) :
     let good := fun (key,r) => accept r (build key)
-    (seen.all good && checkCached build accept edges fuel seen frontier cache) =
+    (seen.all good && checkCached build prepare accept edges fuel seen frontier cache state) =
       (explore (fun key => edges (build key)) fuel (seen ++ frontier) frontier).all good := by
   let good : Key × SPP.D n d → Bool := fun (key,r) => accept r (build key)
-  change (seen.all good && checkCached build accept edges fuel seen frontier cache) = _
-  induction fuel generalizing seen frontier cache with
+  change (seen.all good && checkCached build prepare accept edges fuel seen frontier cache state) = _
+  induction fuel generalizing seen frontier cache state with
   | zero =>
     simp only [checkCached, explore, exploreGrouped, exploreGroupedWith, List.all_append]
     congr 1
-    apply congrArg frontier.all
-    funext entry
-    exact congrArg (accept entry.2) (fetch build entry.1 cache).1.property
-  | succ fuel ih =>
-    have spec := cachedStep_eq build accept edges frontier cache
+    have spec := cachedStep_eq build prepare accept (fun _ => []) frontier cache state
     change _ = (if frontier.all good then some _ else none) at spec
-    cases result : cachedStep build accept edges frontier cache with
+    by_cases ok : frontier.all good = true <;>
+      cases result : cachedStep build prepare accept (fun _ => []) frontier cache state <;>
+      simp_all [good]
+  | succ fuel ih =>
+    have spec := cachedStep_eq build prepare accept edges frontier cache state
+    change _ = (if frontier.all good then some _ else none) at spec
+    cases result : cachedStep build prepare accept edges frontier cache state with
     | none =>
       rw [result] at spec
       have bad : frontier.all good = false := by
@@ -323,7 +440,7 @@ private theorem checkCached_all {Value : Type} (build : Key → Value)
           ok entry (subset_explore _ _ _ _ (List.mem_append_right _ he))
         simp [bad] at front
     | some pair =>
-      obtain ⟨next,cache'⟩ := pair
+      obtain ⟨next,cache',state'⟩ := pair
       rw [result] at spec
       have ok : frontier.all good = true := by
         cases h : frontier.all good <;> simp_all
@@ -332,21 +449,22 @@ private theorem checkCached_all {Value : Type} (build : Key → Value)
       simp only [checkCached, result, nextEq, explore, exploreGrouped, exploreGroupedWith, id_eq]
       let fresh := novelty (seen ++ frontier) (step (fun key => edges (build key)) frontier)
       change (seen.all good && (fresh.isEmpty ||
-        checkCached build accept edges fuel (seen ++ frontier) fresh cache')) =
+        checkCached build prepare accept edges fuel (seen ++ frontier) fresh cache' state')) =
         (if fresh.isEmpty then seen ++ frontier else
           explore (fun key => edges (build key)) fuel ((seen ++ frontier) ++ fresh) fresh).all good
       cases done : fresh.isEmpty
-      · have tail := ih (seen ++ frontier) fresh cache'
+      · have tail := ih (seen ++ frontier) fresh cache' state'
         simp only [List.all_append, ok, Bool.and_true] at tail
         simpa [done] using tail
       · simp [done, List.all_append, ok]
 
-theorem checkCached_eq {Value : Type} (build : Key → Value)
+theorem checkCached_eq {Value State : Type} (build : Key → Value)
+    (prepare : (key : Key) → State → {v : Value // v = build key} × State)
     (accept : SPP.D n d → Value → Bool) (edges : Value → Store Key d n)
-    (fuel : Nat) (frontier : Store Key d n) :
-    checkCached build accept edges fuel [] frontier [] =
+    (fuel : Nat) (frontier : Store Key d n) (state : State) :
+    checkCached build prepare accept edges fuel [] frontier [] state =
       (explore (fun key => edges (build key)) fuel frontier frontier).all
         (fun (key,r) => accept r (build key)) := by
-  simpa using checkCached_all build accept edges fuel [] frontier []
+  simpa using checkCached_all build prepare accept edges fuel [] frontier [] state
 
 end DyNetKAT.NetKAT.Full.RegionSearch
