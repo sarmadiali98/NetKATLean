@@ -27,13 +27,30 @@ case "${1:-all}" in
             cd lean
             # Compile the optional Lean modules exercised by regression tests.
             # No external KATch executable is used.
-            lake build DyNetKAT dynetkat netkat-full-bench +DyNetKAT.Experimental +DyNetKAT.NetKAT.Legacy
+            lake build DyNetKAT dynetkat dynet-prefix-bench netkat-full-bench \
+                stackat-bench stackat-heldout-bench stackat-scoped-bench \
+                temporal-native-bench temporal-native-heldout-bench temporal-multifield-bench netkat-temporal-scaling-bench \
+                +DyNetKAT.Experimental +DyNetKAT.NetKAT.Legacy
             for test in test_*.lean; do
                 printf '\n=== Integration Lean test: %s ===\n' "$test"
                 lake env lean "$test"
             done
         )
         scripts/verify.sh
+        python3 scripts/audit-extensions-axioms.py
+        python3 benchmarks/dynetkat-native/audit.py
+        python3 benchmarks/stackat/audit.py --check-sources
+        python3 benchmarks/stackat-scoped/audit.py --check-sources
+        python3 benchmarks/dynet-prefix/audit.py --check-sources
+        python3 benchmarks/temporal-native/audit.py --check-sources
+        python3 benchmarks/temporal-multifield/audit.py --check-sources
+        python3 benchmarks/temporal-adversarial/audit.py
+        python3 benchmarks/temporal-adversarial/audit_experiment.py
+        python3 benchmarks/temporal-scaling/audit.py
+        python3 benchmarks/temporal-review/audit.py
+        python3 -m unittest discover -s benchmarks/temporal-review -p 'test_*.py'
+        python3 -m unittest discover -s benchmarks/temporal-native -p 'test_*.py'
+        python3 -m unittest discover -s benchmarks/temporal-multifield -p 'test_*.py'
         python3 scripts/verify-package-independence.py
         printf '\n=== Release verification passed ===\n'
         ;;

@@ -34,9 +34,11 @@ def source_manifest():
         elif owner == "NetKATLean":
             allowed = (module == owner or module in {
                 "NetKATLean.PacketAdapter." + name for name in ("Packet", "Guard", "Symbolic", "Closure", "Product")
-            } or (module.startswith("NetKATLean.Core.")))
+            } or module.startswith("NetKATLean.Core.") or any(
+                module == prefix or module.startswith(prefix + ".")
+                for prefix in ("NetKATLean.Full", "NetKATLean.Temporal", "NetKATLean.StacKAT")))
         else:
-            allowed = module == owner or module.startswith("DyNetKATLean.Core.")
+            allowed = module in (owner, "DyNetKATLean.PacketPrefixCheck") or module.startswith("DyNetKATLean.Core.")
         if not allowed:
             raise ValueError(f"{owner} has an unaudited or upward import: {module}")
         path = Path(*module.split(".")).with_suffix(".lean")
@@ -56,8 +58,11 @@ def source_manifest():
     visit("KATLean.Native", "KATLean")
     for path in sorted((KAT / "KATLean/Native").glob("*.lean")):
         visit("KATLean.Native." + path.stem, "KATLean")
-    for owner in LAYERS[1:]:
-        visit(owner, owner)
+    visit("NetKATLean", "NetKATLean")
+    for module in ("NetKATLean.Full", "NetKATLean.Temporal", "NetKATLean.StacKAT"):
+        visit(module, "NetKATLean")
+    visit("DyNetKATLean", "DyNetKATLean")
+    visit("DyNetKATLean.PacketPrefixCheck", "DyNetKATLean")
     return entries
 
 
@@ -65,16 +70,14 @@ def run(cwd, args, env, label):
     with (cwd / f"{label}.log").open("w") as log:
         result = subprocess.run(args, cwd=cwd, env=env, stdout=log, stderr=subprocess.STDOUT)
     if result.returncode:
-        raise RuntimeError(f"{args} failed in {cwd}; see {log.name}")
+        lines = Path(log.name).read_text(errors="replace").splitlines()
+        detail = "\n".join(lines[-60:])
+        raise RuntimeError(f"{args} failed in {cwd}; log tail:\n{detail}")
     print(f"{cwd.name}: {label} passed", flush=True)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cache", type=Path, default=SOURCE / ".lake/packages",
-                        help="directory containing the pinned external Lake dependency checkouts")
-    args = parser.parse_args()
-    root = Path(tempfile.mkdtemp(prefix="dynetkat-package-prototypes-")).resolve()
+def verify(root, args):
+    root = root.resolve()
     if root.is_relative_to(REPO):
         raise ValueError("prototype root must be outside the checkout")
     print(f"Prototype workspace: {root}", flush=True)
@@ -188,12 +191,39 @@ def main():
                                                 + '\n[[lean_lib]]\nname = "Consumer"\n'))
         test = ({"KATLean": KAT, "NetKATLean": NET, "DyNetKATLean": DYN}.get(name, SOURCE)) / f"test_{name.lower()}_import.lean"
         source = test.read_text()
+        if name == "NetKATLean":
+            source = ("import NetKATLean.Full\nimport NetKATLean.Temporal\n"
+                      "import NetKATLean.StacKAT\n" + source +
+                      "\n#check StacKAT.Scoped.check_correct\n"
+                      "#check TemporalNetKAT.temporalCheckAt_correct\n")
+        elif name == "DyNetKATLean":
+            source = ("import DyNetKATLean.PacketPrefixCheck\n" + source +
+                      "\n#check DyNetKAT.DyNetKAT.PacketPrefixCheck.check_correct\n")
         if name == "KATLean":
             source += "\n#guard KATLean.Native.decideEquiv (T := Fin 1) (A := Fin 1) (.plus .one .one) .one\n"
         (consumer / "Consumer.lean").write_text(source)
         lock(consumer, LAYERS[:index + 1], consumer=True)
         check_resolution(consumer, LAYERS[:index + 1])
         run(consumer, ["lake", "build"], env, "build")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cache", type=Path, default=SOURCE / ".lake/packages",
+                        help="directory containing the pinned external Lake dependency checkouts")
+    parser.add_argument("--work-dir", type=Path,
+                        help="existing external directory for temporary build files")
+    parser.add_argument("--keep", action="store_true",
+                        help="retain the generated workspace for inspection")
+    args = parser.parse_args()
+    if args.work_dir and args.work_dir.resolve().is_relative_to(REPO):
+        parser.error("--work-dir must be outside the checkout")
+    if args.keep:
+        root = Path(tempfile.mkdtemp(prefix="dynetkat-package-prototypes-", dir=args.work_dir))
+        verify(root, args)
+    else:
+        with tempfile.TemporaryDirectory(prefix="dynetkat-package-prototypes-", dir=args.work_dir) as root:
+            verify(Path(root), args)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-FROM python:3.12.10-slim-bookworm AS base
+FROM python:3.12.10-slim-bookworm@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db AS base
 RUN apt-get update \
     && apt-get install -y --no-install-recommends build-essential ca-certificates curl elan git \
     && rm -rf /var/lib/apt/lists/*
@@ -32,9 +32,11 @@ CMD ["bash", "scripts/verify-release.sh", "DyNetKATLean"]
 FROM dynetkatlean AS integration
 COPY docker/requirements-test.txt docker/requirements-test.txt
 RUN python3 -m pip install --no-cache-dir --no-deps -r docker/requirements-test.txt
-COPY lean/ lean/
-COPY python/ python/
-COPY scripts/verify.sh scripts/verify-package-independence.py scripts/katch_replay.py scripts/
+# Include the source and evidence required by the offline audits and consumers.
+COPY . .
 RUN python3 docker/link-locked-dependencies.py lean \
-    && lake -d lean build DyNetKAT dynetkat netkat-spp-bench netkat-full-bench +DyNetKAT.Experimental +DyNetKAT.NetKAT.Legacy
+    && lake -d lean build DyNetKAT dynetkat dynet-prefix-bench netkat-spp-bench netkat-full-bench \
+       stackat-bench stackat-heldout-bench stackat-scoped-bench temporal-native-bench \
+       temporal-native-heldout-bench temporal-multifield-bench netkat-temporal-scaling-bench \
+       dynet-evaluation-bench phase-evaluation-bench +DyNetKAT.Experimental +DyNetKAT.NetKAT.Legacy
 CMD ["bash", "scripts/verify-release.sh"]

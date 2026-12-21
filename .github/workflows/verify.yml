@@ -20,13 +20,53 @@ jobs:
         target: [katlean, netkatlean, dynetkatlean, integration]
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Audit source inventory and documentation links
+        if: matrix.target == 'integration'
+        run: |
+          python3 -B scripts/artifact-inventory.py --check
+          python3 -B scripts/audit-doc-links.py
       - name: Check tracked text
         if: matrix.target == 'integration'
         run: bash scripts/check-em-dashes.sh
       - name: Audit frozen dup-free benchmark evidence
         if: matrix.target == 'integration'
         run: python3 benchmarks/dup-free/audit_frozen.py
+      - name: Audit StacKAT comparison evidence
+        if: matrix.target == 'integration'
+        run: python3 benchmarks/stackat/audit.py
+      - name: Audit DyNetKAT prefix evidence
+        if: matrix.target == 'integration'
+        run: python3 benchmarks/dynet-prefix/audit.py --check-sources
+      - name: Audit scoped StacKAT evidence
+        if: matrix.target == 'integration'
+        run: python3 benchmarks/stackat-scoped/audit.py --check-sources
+      - name: Audit native Temporal evidence
+        if: matrix.target == 'integration'
+        run: |
+          python3 benchmarks/temporal-native/audit.py --check-sources
+          python3 -m unittest discover -s benchmarks/temporal-native -p 'test_*.py'
+      - name: Audit native DyNetiKAT evidence
+        if: matrix.target == 'integration'
+        run: python3 benchmarks/dynetkat-native/audit.py
+      - name: Audit multi-field Temporal evidence
+        if: matrix.target == 'integration'
+        run: |
+          python3 benchmarks/temporal-multifield/audit.py --check-sources
+          python3 -m unittest discover -s benchmarks/temporal-multifield -p 'test_*.py'
+      - name: Audit Temporal differential diagnostics
+        if: matrix.target == 'integration'
+        run: |
+          python3 benchmarks/temporal-adversarial/audit.py
+          python3 benchmarks/temporal-adversarial/audit_experiment.py
+          python3 benchmarks/temporal-scaling/audit.py
+          python3 benchmarks/temporal-review/audit.py
+          python3 -m unittest discover -s benchmarks/temporal-review -p 'test_*.py'
       - name: Build locked image
-        run: docker build -f docker/Dockerfile --target "${{ matrix.target }}" -t "verify:${{ matrix.target }}" .
+        run: |
+          if [ "${{ matrix.target }}" = integration ]; then
+            docker build --no-cache -f docker/Dockerfile --target integration -t verify:integration .
+          else
+            docker build -f docker/Dockerfile --target "${{ matrix.target }}" -t "verify:${{ matrix.target }}" .
+          fi
       - name: Run verification without network
         run: docker run --rm --network none "verify:${{ matrix.target }}"
