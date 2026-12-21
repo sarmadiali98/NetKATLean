@@ -1,5 +1,8 @@
 # DyNetKATLean roadmap
 
+For current work follow the [active checklist](docs/EXTENSION_ROADMAP.md#active-checklist)
+and [handoff](PROGRESS.md). The milestones below describe the original formalization.
+
 The final [arXiv v4 conformance audit](docs/PAPER_CONFORMANCE.md)
 closes mathematical formalization under the documented typed scope.
 The [DyNetiKAT v1.1 parity ledger](docs/DYNETIKAT_PARITY.md) tracks the
@@ -324,7 +327,7 @@ of development-only comparisons belong to this deferred phase.
    are explicit in the release ledger. The build and proof audit contain no
    proof holes or unchecked assumptions replacing required theorems.
 
-## Next implementation milestone
+## Historical implementation milestone
 
 Paper-facing analysis starts with `Program`, which checks the paper
 source grammar and guarded reachable declarations. Its `Residual` type

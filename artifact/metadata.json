@@ -1,0 +1,23 @@
+{
+  "base_revision": "2183e776bb08b08af50c6c38c8ae952bcaaffae1",
+  "external_pins": {
+    "dynetikat": "1c6bd422377853378c7516a7875009fcfb5ba881",
+    "katch": "c47e7419c5b78f48361faeeaadfbe56b430eb224",
+    "stackat_html_sha256": "8b1b64e088b799d6bcca4191687e06c988c4c0afa295334c08b18bf873ee34be",
+    "stackat_zenodo": "10.5281/zenodo.15464342",
+    "temporal_netkat": "829d1847c18d77f40501fe4d988eec6e7867c94d"
+  },
+  "frozen_artifact": "benchmarks/dup-free/FROZEN.md",
+  "inventory": "artifact/inventory.sha256",
+  "inventory_policy": "scripts/artifact-inventory.py",
+  "lake_manifest": "lean/lake-manifest.json",
+  "lean_toolchain": "leanprover/lean4:v4.19.0",
+  "license": "NOASSERTION",
+  "license_reason": "Project license and rights-holder approval have not been established.",
+  "project": "NetKATLean",
+  "release_plan": "docs/ARTIFACT_RELEASE_PLAN.md",
+  "snapshot": "Working-tree source candidate; identify exact contents by inventory and Git revision",
+  "status": "Internal candidate only. Redistribution review open.",
+  "third_party_notices": "artifact/THIRD_PARTY_NOTICES.md",
+  "version": "0.1.0-dev.2183e77"
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "license": "Apache-2.0",
+    "name": "mathlib",
+    "observed_license_sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+    "revision": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+    "url": "https://github.com/leanprover-community/mathlib4"
+  },
+  {
+    "license": "Apache-2.0",
+    "name": "plausible",
+    "observed_license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "revision": "77e08eddc486491d7b9e470926b3dbe50319451a",
+    "url": "https://github.com/leanprover-community/plausible"
+  },
+  {
+    "license": "Apache-2.0",
+    "name": "LeanSearchClient",
+    "observed_license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "revision": "25078369972d295301f5a1e53c3e5850cf6d9d4c",
+    "url": "https://github.com/leanprover-community/LeanSearchClient"
+  },
+  {
+    "license": "Apache-2.0",
+    "name": "importGraph",
+    "observed_license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "revision": "e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b",
+    "url": "https://github.com/leanprover-community/import-graph"
+  },
+  {
+    "license": "Apache-2.0",
+    "name": "proofwidgets",
+    "observed_license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "revision": "c4919189477c3221e6a204008998b0d724f49904",
+    "url": "https://github.com/leanprover-community/ProofWidgets4"
+  },
+  {
+    "license": "Apache-2.0",
+    "name": "aesop",
+    "observed_license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "revision": "5d50b08dedd7d69b3d9b3176e0d58a23af228884",
+    "url": "https://github.com/leanprover-community/aesop"
+  },
+  {
+    "license": "Apache-2.0",
+    "name": "Qq",
+    "observed_license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "revision": "fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02",
+    "url": "https://github.com/leanprover-community/quote4"
+  },
+  {
+    "license": "Apache-2.0",
+    "name": "batteries",
+    "observed_license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "revision": "f5d04a9c4973d401c8c92500711518f7c656f034",
+    "url": "https://github.com/leanprover-community/batteries"
+  },
+  {
+    "license": "MIT",
+    "name": "Cli",
+    "observed_license_sha256": "f7e95706807e931782b6efd9a9d2789508a52423ad67b56ee7e5e324362d4aac",
+    "revision": "02dbd02bc00ec4916e99b04b2245b30200e200d0",
+    "url": "https://github.com/leanprover/lean4-cli"
+  }
+]

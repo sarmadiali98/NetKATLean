@@ -167,7 +167,7 @@ The current compiler preserves all raw step constructors, including
 arbitrary guarded parallel and both synchronization orientations, given
 `FiniteSupport`. It does not check Definition 7 and does not ensure that
 one can build a finite derivative table. In
-[`test_infinite_derivatives.lean`](../lean/test_infinite_derivatives.lean),
+[`test_infinite_derivatives.lean`](../packages/DyNetKATLean/test_infinite_derivatives.lean),
 `spawn_no_finite_derivatives` proves infinite syntactic derivative
 closure for `X ≜ rcfg(a,id);(X ∥ rcfg(b,id);⊥)` under the current graph SOS,
 and `spawn_rejects_every_candidate` proves that all Boolean normalization

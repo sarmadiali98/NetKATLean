@@ -1,4 +1,14 @@
-# DyNetKATLean
+# NetKATLean
+
+A verified Lean 4 NetKAT foundation with dup-free and full-history checking,
+plus opt-in DyNetKAT, Temporal NetKAT and scoped StacKAT applications.
+Start with [architecture and proof boundaries](ARCHITECTURE.md),
+[the extension roadmap](docs/EXTENSION_ROADMAP.md), or the
+[standalone Route tutorial](packages/NetKATLean/examples/route/README.md).
+The repository name covers the whole project. The separate
+`DyNetKATLean` package retains its name and import paths.
+
+## Getting started
 
 The mathematical formalization of [DyNetKAT arXiv v4](https://arxiv.org/abs/2102.10035v4)
 is complete under the [documented typed scope](docs/PAPER_CONFORMANCE.md),
@@ -10,18 +20,18 @@ See the [Campaign D results](docs/DYNETIKAT_V11_CAMPAIGN_D.md).
 ## Clone the repository
 
 ```sh
-git clone https://github.com/sarmadiali98/DyNetKATLean.git
-cd DyNetKATLean
+git clone https://github.com/sarmadiali98/NetKATLean.git
+cd NetKATLean
 ```
 
 ## Verify the release
 
 The mathematical packages are in `packages/`. Their Lake dependency chain is
 Mathlib → KATLean → NetKATLean → DyNetKATLean. The `lean/` workspace adds the
-compatibility library, CLI, frontend, and examples. Extraction and the
-repository rename are complete. Hosted CI verifies all four Docker targets.
+compatibility library, CLI, frontend, and examples. Hosted CI verifies all
+four Docker targets, including an uncached integration build and offline checks.
 
-With Elan and Python 3.9 or later installed, run the following from the
+With Elan and Python 3.12 to 3.14 installed, run the following from the
 repository root. Install pytest in your Python environment for the full run.
 
 ```sh
@@ -170,7 +180,7 @@ layer.
 ## Structure
 
 ```
-DyNetKATLean/
+NetKATLean/
 ├── packages/      # KATLean, NetKATLean, and DyNetKATLean
 ├── lean/          # Compatibility library, frontend, CLI, and examples
 ├── python/        # Auxiliary scripts & golden tests (untrusted adapter)
@@ -326,9 +336,9 @@ Packet labels retain their entire policy relation and use the symbolic zero
 check for feasibility. The executable renderer consumes the supplied table
 and its proof.
 
-The [graph safety regressions](lean/test_graph_safety.lean) include the
+The [graph safety regressions](packages/DyNetKATLean/test_graph_safety.lean) include the
 original parallel firewall and its two-state certificate. The
-[admissibility regressions](lean/test_normalization_admissibility.lean)
+[admissibility regressions](packages/DyNetKATLean/test_normalization_admissibility.lean)
 cover silent and productive cycles and nested restriction sets.
 
 ## Optional / experimental tooling
@@ -362,3 +372,5 @@ Core-only verification uses `lake build DyNetKAT`. Python replay integration
 tests skip when the optional Lean target has not been built. The full suite
 with that target built exercises the preserved replay infrastructure using
 subprocess doubles and needs no KATch installation.
+
+For documentation review and known limitations, see the [review checklist](docs/DOCUMENTATION_REVIEW.md).

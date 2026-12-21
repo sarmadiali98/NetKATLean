@@ -185,7 +185,7 @@ maintained trust and paper API checks through the release verifier.
 ## Coordinated naming and prose migration
 
 The repository migrated from `DyNetKAT-Lean` to
-[`sarmadiali98/DyNetKATLean`](https://github.com/sarmadiali98/DyNetKATLean),
+[`sarmadiali98/DyNetKATLean`](https://github.com/sarmadiali98/NetKATLean),
 and the Ubuntu checkout moved to `~/Desktop/DyNetKATLean`. The canonical
 package names are `KATLean`, `NetKATLean`, and `DyNetKATLean`.
 The clean Docker and hosted CI runs verified the pinned dependency chain.

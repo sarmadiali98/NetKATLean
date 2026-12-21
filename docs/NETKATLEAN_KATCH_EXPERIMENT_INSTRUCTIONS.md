@@ -79,8 +79,8 @@ source "$HOME/.elan/env"
 
 mkdir -p "$HOME/netkat-comparison"
 cd "$HOME/netkat-comparison"
-git clone https://github.com/sarmadiali98/DyNetKATLean.git
-cd DyNetKATLean
+git clone https://github.com/sarmadiali98/NetKATLean.git
+cd NetKATLean
 git checkout --detach a26d504cd126a5be9124e8c7ac7dd78dc9e0ae3e
 export DNK_REPO="$PWD"
 
@@ -138,7 +138,7 @@ python3 benchmarks/dup-free/run.py "$BENCH_OUT" \
 
 The output directory must not already exist. Keep the machine otherwise idle. This uses one pinned CPU for both engines, serially.
 
-If the harness fails reading `scaling_governor` on a VM or a Linux host without CPU-frequency metadata, contact Ali with the traceback. That field is metadata, but any adaptation must be recorded.
+On WSL or a VM, the CPU frequency interface may be absent or unreadable. The runner records `governor: "unavailable"` in the manifest and keeps `taskset` affinity and the timing protocol unchanged. Record the virtualization environment when reporting results.
 
 ## 6B. Run the existing corpus on macOS
 
@@ -152,8 +152,7 @@ src = Path('benchmarks/dup-free/run.py')
 s = src.read_text()
 changes = [
     ('cpu = ["taskset", "-c", str(args.cpu)]', 'cpu = []'),
-    ('lscpu=capture(["lscpu"]), governor=pathlib.Path(\n'
-     '            f"/sys/devices/system/cpu/cpu{args.cpu}/cpufreq/scaling_governor").read_text().strip(),',
+    ('lscpu=capture(["lscpu"]), governor=read_cpu_governor(args.cpu),',
      'lscpu=capture(["sysctl", "-a"]), governor="not applicable: macOS; CPU affinity not set",'),
 ]
 for old, new in changes:
@@ -292,9 +291,9 @@ Ali is available by email for setup questions, translation questions, or unexpec
 
 ## References
 
-- [Our harness documentation](https://github.com/sarmadiali98/DyNetKATLean/blob/a26d504cd126a5be9124e8c7ac7dd78dc9e0ae3e/benchmarks/dup-free/README.md)
-- [Existing results](https://github.com/sarmadiali98/DyNetKATLean/blob/a26d504cd126a5be9124e8c7ac7dd78dc9e0ae3e/benchmarks/dup-free/RESULTS.md)
-- [No-deadline grid evidence](https://github.com/sarmadiali98/DyNetKATLean/tree/a26d504cd126a5be9124e8c7ac7dd78dc9e0ae3e/benchmarks/dup-free/results/no-deadline-grids)
+- [Our harness documentation](https://github.com/sarmadiali98/NetKATLean/blob/a26d504cd126a5be9124e8c7ac7dd78dc9e0ae3e/benchmarks/dup-free/README.md)
+- [Existing results](https://github.com/sarmadiali98/NetKATLean/blob/a26d504cd126a5be9124e8c7ac7dd78dc9e0ae3e/benchmarks/dup-free/RESULTS.md)
+- [No-deadline grid evidence](https://github.com/sarmadiali98/NetKATLean/tree/a26d504cd126a5be9124e8c7ac7dd78dc9e0ae3e/benchmarks/dup-free/results/no-deadline-grids)
 - [Pinned KATch README](https://github.com/cornell-netlab/KATch/blob/c47e7419c5b78f48361faeeaadfbe56b430eb224/README.md)
 - [Official Lean installation](https://lean-lang.org/install/manual/)
 - [Official sbt installation](https://www.scala-sbt.org/download/)

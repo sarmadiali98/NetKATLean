@@ -1,0 +1,13 @@
+{
+  "platform": "linux/amd64",
+  "image_tag": "dynetkat-a2:clean-local",
+  "image_id": "sha256:2e0ba391e3480a2ddad71bd5efb91c620bc4135e4327631c6ea6927f5427742f",
+  "archive": "dynetkat-a2-linux-amd64.tar",
+  "archive_sha256": "1f81bd303e49e71ab8de72baace0a88c710a27e9201d3e6c3a5320e6c91b4cd6",
+  "build_inventory_sha256": "a5519e4fe3f318d6a67cf3fd5e3f78a3380c41db0ef7f77ca8da7fe1b44ef4f1",
+  "uncached_local_build_passed": true,
+  "offline_release_verification_passed": true,
+  "archive_load_passed": true,
+  "independent_machine_verified": false,
+  "public_distribution_authorized": false
+}

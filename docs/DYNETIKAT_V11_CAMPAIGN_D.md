@@ -1,5 +1,9 @@
 # Campaign D · six logical CPUs
 
+The [portable ledger and audit](../benchmarks/dynetkat-native/README.md)
+preserve the original manifest and observations. The full raw logs remain
+in the historical archive.
+
 Campaign D completed 960 observations in 300 execution blocks. All 24
 configurations have ten matched pairs per timing mode and matching verdicts.
 All 110 tool invocations exceeding 300 seconds completed successfully.
