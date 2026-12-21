@@ -9,5 +9,8 @@
   "offline_release_verification_passed": true,
   "archive_load_passed": true,
   "independent_machine_verified": false,
-  "public_distribution_authorized": false
+  "public_distribution_authorized": false,
+  "hosted_uncached_build_verified": true,
+  "hosted_offline_verification_run": "https://github.com/sarmadiali98/NetKATLean/actions/runs/50837762766",
+  "independent_archive_load_verified": false
 }

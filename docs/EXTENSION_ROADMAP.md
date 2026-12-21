@@ -108,14 +108,15 @@ protocol and exact workload, and independent case counts accompany repeats.
   [Review and release plan](ARTIFACT_RELEASE_PLAN.md) records the internal
   candidate inventory and unresolved redistribution blockers. Public release
   remains blocked pending rights-holder and upstream review.
-- [ ] **A2** Align Python requirements with tested versions. Check an
+- [x] **A2** Align Python requirements with tested versions. Check an
   uncached build on an independent machine or hosted CI runner. Supply a prebuilt offline
   image and verify it without network or developer caches.
   The [local clean-build report](A2_CLEAN_BUILD.md) records the completed
   version checks, uncached build, exported image and offline verification.
-  Hosted CI runs the uncached integration build and network-disabled
-  verification. Record its successful run before checking off A2.
-  Archive distribution remains subject to the licensing review.
+  [Hosted CI](https://github.com/sarmadiali98/NetKATLean/actions/runs/50837762766)
+  passed the uncached integration build and network-disabled verification.
+  The local archive was loaded and checked locally. Archive distribution
+  remains subject to the licensing review.
 - [ ] **A3** Provide smoke, proof, audit, examples, quick and full replay
   commands with measured resources. Include frozen, full, extended and
   adversarial evidence in offline audits and CI. Distinguish evidence

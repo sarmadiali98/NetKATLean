@@ -6,7 +6,7 @@ on the development host, Linux amd64. The build fetched dependencies and
 compiled Lean 4.19.0 from the checked-in package manifests inside Docker.
 No host Lake directories were mounted. The base image was already present
 on that host. This was an uncached build on the same machine, and the
-independent-machine build required by A2 remains outstanding.
+independent-machine build was subsequently performed in hosted CI.
 
 The image contains the candidate source inventory with SHA-256
 `a5519e4fe3f318d6a67cf3fd5e3f78a3380c41db0ef7f77ca8da7fe1b44ef4f1`.
@@ -35,8 +35,10 @@ The network-disabled release verification passed, including all three
 standalone package consumers, Lean integration checks, evidence audits
 and 47 Python tests. The image has no host mounts or Git checkout. This
 verifies saved evidence and local builds, not a fresh replay of external
-native tools. The independent host should repeat the uncached build and
-offline run and record platform, commands, results and any deviations.
+native tools. The hosted runner independently rebuilt the integration image without cache
+and verified it with networking disabled. See [the successful run](https://github.com/sarmadiali98/NetKATLean/actions/runs/50837762766).
+This checks a fresh hosted build, and does not test loading the local archive
+on a second machine.
 
 Python support is declared as 3.12 through 3.14. The container used
 Python 3.12.10 and pytest 8.3.5. A separate fresh Python 3.14 environment

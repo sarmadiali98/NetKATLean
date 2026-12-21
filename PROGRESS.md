@@ -3,7 +3,7 @@
 ## Current handoff, December 21, 2026
 
 Phase 1 T1 to T5 and Phase 2 I1 to I4 are complete within the documented
-scope. **E1 through E3** are complete. The next open task is **A2** in the [active checklist](docs/EXTENSION_ROADMAP.md#active-checklist).
+scope. **E1 through E3** and **A1 through A2** are complete within their documented scope. The next open task is **A3** in the [active checklist](docs/EXTENSION_ROADMAP.md#active-checklist).
 Paper writing remains on hold. The repository is being renamed to NetKATLean
 and documentation reviewed. Hosted CI is the independent build check. Preserve `tmp/`, frozen
 dup-free evidence and historical suites.
@@ -619,7 +619,11 @@ stalled. This was not a fully uncached build.
 
 The [A2 clean-build report](docs/A2_CLEAN_BUILD.md) records a successful
 uncached local Docker build, exported image and network-disabled release
-verification. Independent-machine verification is still required.
+verification. [Hosted CI](https://github.com/sarmadiali98/NetKATLean/actions/runs/50837762766)
+passed the independent uncached integration build and offline verification.
+The locally exported archive has not been tested on a second machine.
 
 [Documentation review](docs/DOCUMENTATION_REVIEW.md) tracks the review scope,
 known limitations and the remaining independent review.
+
+The repository was renamed to NetKATLean. The [documentation review](docs/DOCUMENTATION_REVIEW.md) records automated checks and open manual review questions. Paper writing remains on hold.

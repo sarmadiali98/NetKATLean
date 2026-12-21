@@ -19,7 +19,7 @@ Use [the README](../README.md) for entry points and
   project license remain unresolved.
 - [ ] Independently review the documents below. Record specific findings,
   proposed corrections and evidence before marking a section complete.
-- [ ] After hosted CI completes, record its run URL and outcome in the handoff.
+- [x] Record [hosted CI](https://github.com/sarmadiali98/NetKATLean/actions/runs/50837762766): all four jobs passed.
 
 ## Independent review scope
 
