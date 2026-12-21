@@ -35,10 +35,48 @@ private def regions : List (Label d n × Diagram d n) → Diagram d n → Key d 
   | [], r, key => [(key,r)]
   | (label,t) :: rest, r, key =>
     let matching := combine false r t
-    let other := combine true r t
-    let yes := if SPP.sparseEmpty d matching then [] else regions rest matching (tag key label)
-    let no := if SPP.sparseEmpty d other then [] else regions rest other key
-    yes ++ no
+    if SPP.sparseEmpty d matching then
+      regions rest r key
+    else if matching = r then
+      regions rest r (tag key label)
+    else
+      let other := combine true r t
+      let yes := regions rest matching (tag key label)
+      let no := if SPP.sparseEmpty d other then [] else regions rest other key
+      yes ++ no
+
+private abbrev IntersectionMemo (d n : Nat) :=
+  RegionSearch.DiagramMemo (combine (d := d) (n := n) false)
+
+private def regionsMemo : List (Label d n × Diagram d n) → Diagram d n → Key d n →
+    IntersectionMemo d n → Obligations d n × IntersectionMemo d n
+  | [], r, key, memo => ([(key,r)], memo)
+  | (label,t) :: rest, r, key, memo =>
+    let (matching,memo) := RegionSearch.memoDiagram (combine false) r t memo
+    if SPP.sparseEmpty d matching.val then
+      regionsMemo rest r key memo
+    else if matching.val = r then
+      regionsMemo rest r (tag key label) memo
+    else
+      let other := combine true r t
+      let (yes,memo) := regionsMemo rest matching.val (tag key label) memo
+      let (no,memo) :=
+        if SPP.sparseEmpty d other then ([],memo) else regionsMemo rest other key memo
+      (yes ++ no, memo)
+
+private theorem regionsMemo_eq (es : List (Label d n × Diagram d n))
+    (r : Diagram d n) (key : Key d n) (memo : IntersectionMemo d n) :
+    (regionsMemo es r key memo).1 = regions es r key := by
+  induction es generalizing r key memo with
+  | nil => rfl
+  | cons entry rest ih =>
+    obtain ⟨label,t⟩ := entry
+    simp only [regionsMemo, regions, (RegionSearch.memoDiagram (combine false) r t memo).1.property]
+    split
+    · exact ih _ _ _
+    · split
+      · exact ih _ _ _
+      · split <;> simp_all only [if_true, if_false, ih]
 
 private noncomputable def chooseKey (x y : Pkt d n) :
     List (Label d n × Diagram d n) → Key d n → Key d n
@@ -57,17 +95,37 @@ private theorem mem_regions (x y : Pkt d n) (es : List (Label d n × Diagram d n
     simp [regions, RegionSearch.mem_decode, chooseKey, and_comm]
   | cons entry rest ih =>
     obtain ⟨label,t⟩ := entry
-    rw [regions, RegionSearch.decode_append, Finset.mem_union]
-    have cut (r : Diagram d n) (k : Key d n) :
-        (key,y) ∈ RegionSearch.decode x (if SPP.sparseEmpty d r then [] else regions rest r k) ↔
-          SPP.eval d r x y ∧ key = chooseKey x y rest k := by
-      split
-      · rename_i h
-        have no := (SPP.sparseEmpty_eq_true _).mp h x y
-        simp [RegionSearch.mem_decode,no]
-      · exact ih r k
-    rw [cut, cut, eval_combine, eval_combine]
-    by_cases h : SPP.eval d t x y <;> simp [chooseKey,h]
+    rw [regions]
+    split
+    · rename_i empty
+      have disjoint := (SPP.sparseEmpty_eq_true _).mp empty x y
+      rw [eval_combine] at disjoint
+      rw [ih]
+      by_cases h : SPP.eval d t x y
+      · have no : ¬ SPP.eval d r x y := fun hr => disjoint ⟨hr, h⟩
+        simp [no]
+      · simp [chooseKey, h]
+    · split
+      · rename_i same
+        have covered : SPP.eval d r x y → SPP.eval d t x y := by
+          intro hr
+          exact ((eval_combine false r t x y).mp (same.symm ▸ hr)).2
+        rw [ih]
+        by_cases h : SPP.eval d t x y
+        · simp [chooseKey, h]
+        · have no : ¬ SPP.eval d r x y := fun hr => h (covered hr)
+          simp [no]
+      · rw [RegionSearch.decode_append, Finset.mem_union, ih]
+        have cut (r : Diagram d n) (k : Key d n) :
+            (key,y) ∈ RegionSearch.decode x (if SPP.sparseEmpty d r then [] else regions rest r k) ↔
+              SPP.eval d r x y ∧ key = chooseKey x y rest k := by
+          split
+          · rename_i h
+            have no := (SPP.sparseEmpty_eq_true _).mp h x y
+            simp [RegionSearch.mem_decode,no]
+          · exact ih r k
+        rw [cut, eval_combine, eval_combine]
+        by_cases h : SPP.eval d t x y <;> simp [chooseKey,h]
 
 private theorem mem_chooseKey (x y : Pkt d n) (es : List (Label d n × Diagram d n))
     (key : Key d n) (c : Ctrl d n) :
@@ -132,8 +190,8 @@ private theorem mem_dupRelations (e : Ctrl d n) (cs : Finset (Ctrl d n))
     exact ⟨t,List.mem_flatMap.mpr ⟨(r,t),ht,List.mem_filterMap.mpr ⟨(.dup,c),ho,rfl⟩⟩,ev⟩
 
 private def partitionTransitions (left right : RelStore d n) : Obligations d n :=
-  regions ((left.map fun (c,t) => (Sum.inl c,t)) ++
-    (right.map fun (c,t) => (Sum.inr c,t))) whole (∅,∅)
+  (regionsMemo ((left.map fun (c,t) => (Sum.inl c,t)) ++
+    (right.map fun (c,t) => (Sum.inr c,t))) whole (∅,∅) (RegionSearch.emptyDiagramMemo (combine false))).1
 
 private def transitions (p q : Ctrl d n) (key : Key d n) : Obligations d n :=
   partitionTransitions (dupRelations (silentRelations p key.1))
@@ -180,7 +238,7 @@ private theorem transitions_correct (p q : Ctrl d n) (key k : Key d n)
     (hp : key.1 ⊆ support p) (hq : key.2 ⊆ support q) (x y : Pkt d n) :
     (k,y) ∈ RegionSearch.decode x (transitions p q key) ↔ k = nextKey p q key x y := by
   unfold transitions partitionTransitions
-  rw [mem_regions]
+  rw [regionsMemo_eq, mem_regions]
   simp only [eval_whole, true_and]
   let es : List (Label d n × Diagram d n) :=
     ((dupRelations (silentRelations p key.1)).map fun (c,t) => (Sum.inl c,t)) ++

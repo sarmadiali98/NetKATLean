@@ -2,7 +2,7 @@
 name = "dynetkatlean-py"
 version = "0.1.0"
 description = "Auxiliary Python scripts for DyNetKAT Lean formalization"
-requires-python = ">=3.9"
+requires-python = ">=3.12,<3.15"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

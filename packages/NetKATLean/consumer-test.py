@@ -21,10 +21,14 @@ def verify_consumer():
         root = Path(scratch)
         (root / "lean-toolchain").write_bytes((package / "lean-toolchain").read_bytes())
         (root / "lakefile.toml").write_text(
-            'name = "Consumer"\ndefaultTargets = ["Consumer", "FullConsumer"]\n'
+            'name = "Consumer"\ndefaultTargets = ["Consumer", "FullConsumer", "WaypointConsumer", "TemporalConsumer", "RouteConsumer", "ScopedConsumer"]\n'
             f'[[require]]\nname = "NetKATLean"\npath = {json.dumps(str(package))}\n'
             '[[lean_lib]]\nname = "Consumer"\n'
             '[[lean_lib]]\nname = "FullConsumer"\n'
+            '[[lean_lib]]\nname = "WaypointConsumer"\n'
+            '[[lean_lib]]\nname = "TemporalConsumer"\n'
+            '[[lean_lib]]\nname = "RouteConsumer"\n'
+            '[[lean_lib]]\nname = "ScopedConsumer"\n'
         )
         lock.update(name="Consumer", packages=[
             dict(type="path", name="NetKATLean", scope="", dir=str(package),
@@ -35,6 +39,18 @@ def verify_consumer():
         (root / "lake-manifest.json").write_text(json.dumps(lock))
         (root / ".lake").mkdir()
         (root / lock["packagesDir"]).symlink_to(cache, target_is_directory=True)
+        (root / "WaypointConsumer.lean").write_bytes(
+            (package / "examples/waypoint/Waypoint.lean").read_bytes()
+        )
+        (root / "TemporalConsumer.lean").write_bytes(
+            (package / "examples/temporal/TemporalWaypoint.lean").read_bytes()
+        )
+        (root / "RouteConsumer.lean").write_bytes(
+            (package / "examples/route/Route.lean").read_bytes()
+        )
+        (root / "ScopedConsumer.lean").write_bytes(
+            (package / "examples/stackat/ScopedSave.lean").read_bytes()
+        )
         (root / "Consumer.lean").write_bytes((package / "test_netkatlean_import.lean").read_bytes())
         (root / "FullConsumer.lean").write_text(
             'import NetKATLean.Full\n\n'

@@ -8,7 +8,8 @@ smoke() {
 }
 
 test_all() {
-    lake build +NetKATLean.Full
+    lake build +NetKATLean.Full +NetKATLean.Temporal +NetKATLean.StacKAT +NetKATLean.Core.PacketProjection +NetKATLean.Core.SingletonProduct +NetKATLean.Core.FieldProgram
+    python3 audit-temporal-axioms.py
     printf '\n=== NetKATLean full-history regressions ===\n'
     lake env lean test_full_netkat.lean
     for test in test_*.lean; do
@@ -36,6 +37,6 @@ case "${1:-verify}" in
         lake build
         test_all
         ;;
-    consumer-test) lake build; python3 consumer-test.py ;;
+    consumer-test) lake build; python3 consumer-test.py; python3 verify-route-consumer.py ;;
     *) echo "Usage: $0 [build|smoke|test-all|verify|consumer-test]" >&2; exit 2 ;;
 esac

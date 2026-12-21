@@ -439,18 +439,141 @@ private def collectControlEdges (controls : List (Control (FieldDD.schema d n)))
     RegionSearch.Cache (controlEdges (schema := FieldDD.schema d n)) :=
   controls.map fun c => ⟨c, ⟨controlEdges c, rfl⟩⟩
 
-private def prefersSquaringFrom
-    (rows : RegionSearch.Cache (controlEdges (schema := FieldDD.schema d n))) : Bool :=
-  let adjacency := rows.map fun ⟨c, row⟩ =>
+private def silentAdjacency
+    (rows : RegionSearch.Cache (controlEdges (schema := FieldDD.schema d n))) :
+    List (Control (FieldDD.schema d n) × List (Control (FieldDD.schema d n))) :=
+  rows.map fun ⟨c, row⟩ =>
     (c, row.val.filterMap fun (op, next) =>
       match op with
       | .dup => none
       | _ => some next)
-  let outgoing := fun c => ((adjacency.find? fun row => decide (row.1 = c)).map Prod.snd).getD []
+
+private def adjacencyClosed [DecidableEq α] (adjacency : List (α × List α))
+    (outgoing : α → List α) : Bool :=
+  adjacency.all fun (c, next) =>
+    next.all fun mid => (outgoing mid).all fun target => decide (target = c ∨ target ∈ next)
+
+private def outgoingAt [DecidableEq α] (adjacency : List (α × List α)) (c : α) : List α :=
+  ((adjacency.find? fun row => decide (row.1 = c)).map Prod.snd).getD []
+
+private def controlIndex [DecidableEq α] (adjacency : List (α × List α)) (c : α) : Nat :=
+  adjacency.findIdx fun row => decide (row.1 = c)
+
+private theorem findAtControlIndex [DecidableEq α] (adjacency : List (α × List α)) (c : α) :
+    adjacency[controlIndex adjacency c]? = adjacency.find? (fun row => decide (row.1 = c)) := by
+  induction adjacency with
+  | nil => rfl
+  | cons row rest ih =>
+    by_cases h : row.1 = c
+    · simp [controlIndex, List.findIdx_cons, List.find?_cons, h]
+    · simpa [controlIndex, List.findIdx_cons, List.find?_cons, h, List.getElem?_cons_succ] using ih
+
+private def indexedAdjacency [DecidableEq α] (adjacency : List (α × List α)) :
+    List (Nat × List Nat) :=
+  let index := controlIndex adjacency
+  adjacency.map fun (c, next) => (index c, next.map index)
+
+private def indexedAdjacencyClosed [DecidableEq α] (adjacency : List (α × List α)) : Bool :=
+  let indexed := indexedAdjacency adjacency
+  let rows := indexed.toArray
+  adjacencyClosed indexed (fun i => (rows[i]?.map Prod.snd).getD [])
+
+private theorem all_congr_mem {xs : List α} {p q : α → Bool}
+    (h : ∀ x ∈ xs, p x = q x) : xs.all p = xs.all q := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    rw [List.all_cons, List.all_cons, h x (by simp)]
+    rw [ih (fun y hy => h y (List.mem_cons_of_mem _ hy))]
+
+private theorem indexedAdjacencyClosed_eq [DecidableEq α] (adjacency : List (α × List α))
+    (closed : ∀ row ∈ adjacency, ∀ target ∈ row.2, ∃ entry ∈ adjacency, entry.1 = target) :
+    indexedAdjacencyClosed adjacency = adjacencyClosed adjacency (outgoingAt adjacency) := by
+  let index := controlIndex adjacency
+  have indexEq (a b : α) (ha : ∃ row ∈ adjacency, row.1 = a) :
+      index a = index b ↔ a = b := by
+    refine ⟨fun h => ?_, congrArg index⟩
+    have lt : index a < adjacency.length :=
+      List.findIdx_lt_length_of_exists (by simpa using ha)
+    have ea := List.findIdx_getElem (w := lt)
+    have lt' : index b < adjacency.length := h ▸ lt
+    have eb := List.findIdx_getElem (w := lt')
+    have ea' : adjacency[index a].1 = a := of_decide_eq_true ea
+    have eb' : adjacency[index b].1 = b := of_decide_eq_true eb
+    exact ea'.symm.trans ((congrArg Prod.fst (getElem_congr_idx (c := adjacency) h (w := lt))).trans eb')
+  have outgoing (mid : α) :
+      (((indexedAdjacency adjacency).toArray[index mid]?).map Prod.snd).getD [] =
+        (outgoingAt adjacency mid).map index := by
+    simp only [indexedAdjacency, List.getElem?_toArray, List.getElem?_map]
+    rw [show adjacency[index mid]? = _ from findAtControlIndex adjacency mid]
+    simp only [outgoingAt]
+    cases adjacency.find? (fun row => decide (row.1 = mid)) <;> rfl
+  rw [indexedAdjacencyClosed, adjacencyClosed, adjacencyClosed, indexedAdjacency, List.all_map]
+  apply all_congr_mem
+  intro row hrow
+  rcases row with ⟨c, next⟩
+  change (next.map index).all _ = next.all _
+  rw [List.all_map]
+  apply all_congr_mem
+  intro mid hmid
+  change ((((indexedAdjacency adjacency).toArray[index mid]?).map Prod.snd).getD []).all _ = _
+  rw [outgoing, List.all_map]
+  apply all_congr_mem
+  intro target htarget
+  change decide (index target = index c ∨ index target ∈ next.map index) = _
+  have mem : index target ∈ next.map index ↔ target ∈ next := by
+    simp only [List.mem_map]
+    constructor
+    · rintro ⟨x, hx, eq⟩
+      exact (indexEq x target (closed (c, next) hrow x hx)).mp eq ▸ hx
+    · exact fun h => ⟨target, h, rfl⟩
+  have same : index target = index c ↔ target = c :=
+    eq_comm.trans ((indexEq c target ⟨(c, next), hrow, rfl⟩).trans eq_comm)
+  apply Bool.eq_iff_iff.mpr
+  simpa only [decide_eq_true_eq] using or_congr same mem
+
+private theorem silentAdjacency_closed (e : Control (FieldDD.schema d n)) :
+    ∀ row ∈ silentAdjacency (collectControlEdges (silentControls e)),
+      ∀ target ∈ row.2, ∃ entry ∈ silentAdjacency (collectControlEdges (silentControls e)),
+        entry.1 = target := by
+  intro row hrow target ht
+  simp only [silentAdjacency, collectControlEdges, List.map_map, List.mem_map, Function.comp_apply] at hrow
+  obtain ⟨c, hc, rfl⟩ := hrow
+  obtain ⟨⟨op, next⟩, he, someEq⟩ := List.mem_filterMap.mp ht
+  have eq : next = target := by cases op <;> simp_all
+  subst next
+  unfold controlEdges at he
+  obtain ⟨⟨guard, edge⟩, hl, edgeEq⟩ := List.mem_map.mp he
+  change edge = (op, target) at edgeEq
+  subst edge
+  obtain ⟨member, active⟩ := List.mem_filter.mp hl
+  have hd : target ∈ derivative c atom op := by
+    rw [← derivativeLabels_correct, labelTest_eval]
+    exact ⟨guard, member, active⟩
+  have hc' := (mem_silentControls e c).mp hc
+  have ht' := (mem_silentControls e target).mpr (support_closed e hc' atom op hd)
+  simp only [silentAdjacency, collectControlEdges, List.map_map, List.mem_map, Function.comp_apply]
+  exact ⟨_, ⟨target, ht', rfl⟩, rfl⟩
+
+private def prefersSquaringFrom
+    (rows : RegionSearch.Cache (controlEdges (schema := FieldDD.schema d n))) : Bool :=
+  let adjacency := silentAdjacency rows
   if adjacency.any (fun (c, next) => decide (c ∈ next)) then
-    adjacency.all fun (c, next) =>
-      next.all fun mid => (outgoing mid).all fun target => decide (target = c ∨ target ∈ next)
+    adjacencyClosed adjacency (outgoingAt adjacency)
   else false
+
+private def prefersIndexedSquaring
+    (rows : RegionSearch.Cache (controlEdges (schema := FieldDD.schema d n))) : Bool :=
+  let adjacency := silentAdjacency rows
+  if adjacency.any (fun (c, next) => decide (c ∈ next)) then
+    indexedAdjacencyClosed adjacency
+  else false
+
+private theorem prefersIndexedSquaring_eq (e : Control (FieldDD.schema d n)) :
+    prefersIndexedSquaring (collectControlEdges (silentControls e)) =
+      prefersSquaringFrom (collectControlEdges (silentControls e)) := by
+  simp only [prefersIndexedSquaring, prefersSquaringFrom,
+    indexedAdjacencyClosed_eq _ (silentAdjacency_closed e)]
 
 /-- Prefer squaring when the silent graph has an explicit self-loop and Boolean squaring
 introduces no new control pairs. The identity edges are implicit in this
@@ -578,11 +701,12 @@ place once, before the closure receives any initial control sets. -/
         rfl⟩⟩
   let row := fun c => (RegionSearch.fetch graph c table).1.val
   have row_eq : row = graph := funext fun c => (RegionSearch.fetch graph c table).1.property
-  if h : prefersSquaringFrom edges then
+  if h : prefersIndexedSquaring edges then
     let closure := SilentSquare.power groupRelations (squaringRounds e)
       (baseMatrix controls row)
     ⟨fun cs memo => (⟨applyClosed controls closure cs, by
-      change prefersSilentSquaring e = true at h
+      have h : prefersSilentSquaring e = true :=
+        (prefersIndexedSquaring_eq e).symm.trans h
       unfold closure
       rw [row_eq]
       simp only [silentRelations, h, if_true]
@@ -592,7 +716,8 @@ place once, before the closure receives any initial control sets. -/
     ⟨fun cs memo =>
       let (xs,memo) := applyFrontierMemo controls fuel row cs memo
       (⟨xs.val, by
-        change ¬ prefersSilentSquaring e = true at h
+        have h : ¬ prefersSilentSquaring e = true := fun eq =>
+          h ((prefersIndexedSquaring_eq e).trans eq)
         rw [xs.property, row_eq, silentRelations, if_neg h]
         rfl⟩, memo)⟩
 

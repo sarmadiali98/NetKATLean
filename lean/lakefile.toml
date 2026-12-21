@@ -41,3 +41,51 @@ root = "DyNetKAT.BenchmarkNoFactoring"
 [[lean_exe]]
 name = "netkat-full-bench"
 root = "DyNetKAT.BenchmarkFull"
+
+[[lean_exe]]
+name = "netkat-field-program-bench"
+root = "DyNetKAT.BenchmarkFieldProgram"
+
+[[lean_exe]]
+name = "netkat-temporal-bench"
+root = "DyNetKAT.BenchmarkTemporal"
+
+[[lean_exe]]
+name = "stackat-bench"
+root = "DyNetKAT.BenchmarkStackat"
+
+[[lean_exe]]
+name = "stackat-heldout-bench"
+root = "DyNetKAT.BenchmarkStackatHeldOut"
+
+[[lean_exe]]
+name = "stackat-scoped-bench"
+root = "DyNetKAT.BenchmarkStackatScoped"
+
+[[lean_exe]]
+name = "dynet-prefix-bench"
+root = "DyNetKAT.BenchmarkPacketPrefix"
+
+[[lean_exe]]
+name = "temporal-native-bench"
+root = "DyNetKAT.BenchmarkTemporalNative"
+
+[[lean_exe]]
+name = "temporal-native-heldout-bench"
+root = "DyNetKAT.BenchmarkTemporalNativeHeldOut"
+
+[[lean_exe]]
+name = "temporal-multifield-bench"
+root = "DyNetKAT.BenchmarkTemporalMultiField"
+
+[[lean_exe]]
+name = "netkat-temporal-scaling-bench"
+root = "DyNetKAT.BenchmarkTemporalScaling"
+
+[[lean_exe]]
+name = "dynet-evaluation-bench"
+root = "DyNetKAT.BenchmarkDyNetEvaluation"
+
+[[lean_exe]]
+name = "phase-evaluation-bench"
+root = "DyNetKAT.BenchmarkPhaseEvaluation"

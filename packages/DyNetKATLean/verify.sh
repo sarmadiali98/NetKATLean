@@ -20,6 +20,7 @@ case "${1:-verify}" in
     verify)
         python3 audit-imports.py
         lake build
+        lake build +DyNetKATLean.PacketPrefixCheck
         test_all
         ;;
     consumer-test) lake build; python3 consumer-test.py ;;

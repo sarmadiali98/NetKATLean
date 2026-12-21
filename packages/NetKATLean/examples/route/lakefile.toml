@@ -1,0 +1,14 @@
+name = "RouteTutorial"
+version = "0.1.0"
+defaultTargets = ["Route", "route-demo"]
+
+[[require]]
+name = "NetKATLean"
+path = "../.."
+
+[[lean_lib]]
+name = "Route"
+
+[[lean_exe]]
+name = "route-demo"
+root = "Main"

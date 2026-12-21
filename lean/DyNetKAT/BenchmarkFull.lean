@@ -41,13 +41,22 @@ private def readNat (value : String) : IO Nat :=
 def main (args : List String) : IO Unit := do
   let [engine, path, count] := args |
     throw (IO.userError "usage: netkat-full-bench ENGINE INPUT COUNT")
-  unless engine == "reference" || engine == "symbolic" || engine == "regions" do
+  unless engine == "reference" || engine == "symbolic" || engine == "regions" || engine == "paths" do
     throw (IO.userError s!"Unknown engine: {engine}")
   let count ← readNat count
   let [fieldText, valueText, left, right] := (← IO.FS.readFile path).trim.splitOn "\n"
     | throw (IO.userError "Expected four input lines")
   let fields ← readNat fieldText
   let values ← readNat valueText
+  if engine == "paths" then
+    let p ← IO.ofExcept (parsePolicy fields values left)
+    let q ← IO.ofExcept (parsePolicy fields values right)
+    if (terminalSnapshotCheck p q).isSome then
+      IO.println "terminal"
+    else
+      let path := fun r => if prefersSilentSquaring (control r) then "matrix" else "frontier"
+      IO.println s!"{path p},{path q}"
+    return
   let stdout ← IO.getStdout
   let result ← IO.mkRef false
   for _ in [:count] do

@@ -994,22 +994,26 @@ def sumMid (a b : Fin n → D n k)
 
 -- Bucket each feasible intermediate/output pair once. The keys are output
 -- values and a bucket contains exactly the corresponding intermediates.
-def outputBuckets {α : Type} : List (Fin n × α) → Std.HashMap (Fin n) (List α)
-  | [] => {}
-  | (j,i) :: pairs =>
-    let m := outputBuckets pairs
-    m.insert j (i :: (m[j]?).getD [])
+def outputBuckets {α : Type} (pairs : List (Fin n × α)) : Std.HashMap (Fin n) (List α) :=
+  pairs.reverse.foldl (fun m (j, i) => m.insert j (i :: (m[j]?).getD [])) {}
+
+theorem outputBuckets_nil {α : Type} : outputBuckets (n := n) ([] : List (Fin n × α)) = {} := rfl
+
+theorem outputBuckets_cons {α : Type} (j : Fin n) (i : α) (pairs : List (Fin n × α)) :
+    outputBuckets ((j, i) :: pairs) =
+      (outputBuckets pairs).insert j (i :: ((outputBuckets pairs)[j]?).getD []) := by
+  simp [outputBuckets, List.reverse_cons, List.foldl_append]
 
 theorem mem_outputBuckets {α : Type} (pairs : List (Fin n × α)) (j : Fin n) (i : α) :
     i ∈ ((outputBuckets pairs)[j]?).getD [] ↔ (j,i) ∈ pairs := by
   induction pairs with
-  | nil => simp [outputBuckets]
+  | nil => simp [outputBuckets_nil]
   | cons pair pairs ih =>
     rcases pair with ⟨j',i'⟩
     by_cases h : j = j'
     · subst j'
-      simp [outputBuckets, ih]
-    · simp [outputBuckets, Std.HashMap.getElem?_insert, h, Ne.symm h, ih]
+      simp [outputBuckets_cons, ih]
+    · simp [outputBuckets_cons, Std.HashMap.getElem?_insert, h, Ne.symm h, ih]
 
 -- Join one sparse input row with the right operand's actual outgoing rows.
 def joinRow (left : Row n k) (right : Fin n → Row n k)

@@ -227,34 +227,45 @@ def fetch {Value : Type} (build : Key → Value) (key : Key) (cache : Cache buil
       let value : {v : Value // v = build key} := ⟨build key,rfl⟩
       (value,⟨key,value⟩ :: cache)
 
-private structure CompositionEntry (d n : Nat) where
+private structure DiagramMemoEntry (op : SPP.D n d → SPP.D n d → SPP.D n d) where
   tag : UInt64
   operands : SPP.D n d × SPP.D n d
-  result : {v : SPP.D n d // v = image operands.1 operands.2}
+  result : {v : SPP.D n d // v = op operands.1 operands.2}
 
-/-- A per-check direct-mapped memo. A fingerprint selects the slot, and only
+/-- A 16-slot direct-mapped memo. A fingerprint selects the slot, and only
 an exact equality proof permits reusing its result. -/
-abbrev CompositionMemo (d n : Nat) := Array (Option (CompositionEntry d n))
+abbrev DiagramMemo (op : SPP.D n d → SPP.D n d → SPP.D n d) :=
+  Array (Option (DiagramMemoEntry op))
 
-def emptyCompositionMemo : CompositionMemo d n := Array.replicate 16 none
+def emptyDiagramMemo (op : SPP.D n d → SPP.D n d → SPP.D n d) : DiagramMemo op :=
+  Array.replicate 16 none
 
-private def memoImage (a b : SPP.D n d) (memo : CompositionMemo d n) :
-    {v : SPP.D n d // v = image a b} × CompositionMemo d n :=
+@[inline] def memoDiagram (op : SPP.D n d → SPP.D n d → SPP.D n d)
+    (a b : SPP.D n d) (memo : DiagramMemo op) :
+    {v : SPP.D n d // v = op a b} × DiagramMemo op :=
   let key := (a,b)
   let tag := mixHash (SPP.fingerprint a) (SPP.fingerprint b)
   let slot := (tag % 16).toNat
   let miss := fun _ : Unit =>
-    let value : {v : SPP.D n d // v = image a b} := ⟨image a b, rfl⟩
+    let value : {v : SPP.D n d // v = op a b} := ⟨op a b, rfl⟩
     (value, memo.setIfInBounds slot (some ⟨tag,key,value⟩))
   match memo[slot]? with
   | some (some entry) =>
     if entry.tag == tag then
       if h : entry.operands = key then
-        let resultEq := congrArg (fun pair => image pair.1 pair.2) h
+        let resultEq := congrArg (fun pair => op pair.1 pair.2) h
         (⟨entry.result.val, entry.result.property.trans resultEq⟩, memo)
       else miss ()
     else miss ()
   | _ => miss ()
+
+abbrev CompositionMemo (d n : Nat) := DiagramMemo (image (d := d) (n := n))
+
+def emptyCompositionMemo : CompositionMemo d n := emptyDiagramMemo image
+
+private def memoImage (a b : SPP.D n d) (memo : CompositionMemo d n) :
+    {v : SPP.D n d // v = image a b} × CompositionMemo d n :=
+  memoDiagram image a b memo
 
 private def memoSuccessors (seed : SPP.D n d) :
     Store Key d n → CompositionMemo d n → Store Key d n × CompositionMemo d n
