@@ -12,6 +12,8 @@ Use [the README](../README.md) for entry points and
   DyNetKATLean package and historical evidence identifiers.
 - [ ] Review external URLs, anchors, command examples and stale claims manually.
   The link audit checks local paths only and does not validate anchors or URLs.
+  It permits two explicitly listed links to historical generated outputs
+  in `benchmarks/dup-free/WARMED.md`, which are absent from source archives.
 - [ ] Review the exact public distribution for rights and notices using the
   [release plan](ARTIFACT_RELEASE_PLAN.md). The Temporal patch context and
   project license remain unresolved.
