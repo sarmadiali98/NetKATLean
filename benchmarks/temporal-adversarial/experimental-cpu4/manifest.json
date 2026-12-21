@@ -1,0 +1,24 @@
+{
+  "revision": "829d1847c18d77f40501fe4d988eec6e7867c94d",
+  "cpu": 4,
+  "ledger_sha256": "b906a6b4d6c885a4d6754850e72545b9fe90390579b23281f5fd8d82abb60c91",
+  "experiment_sha256": "3ee23ad204a5e2b0e0bcdd8ba636230b3509f356b306c8f6756d649319628336",
+  "variants": {
+    "pruning-only": {
+      "binary_sha256": "2ad3a5622e7df198887db8599dae70603ef73a46661a6a24452e025bd0bbb343",
+      "patch_sha256": "cbc30a929651b4c6fa7c3757208fc30bee0ec6cc2742e2b10554967000839781",
+      "observations_sha256": "143faa7c581fe12d37a877731e2b93fc49664890c5f19cca9b98831dee5b8ea5",
+      "observations": 400,
+      "mismatches": 3,
+      "changed": 4
+    },
+    "pruning-and-rules": {
+      "binary_sha256": "610a0b8a31d12616177af3c3d8c0bab668d6d2db75530d8d1b746de772de510a",
+      "patch_sha256": "7387b31d29647143350668db1daa6dc022086683e79585c1f274162c37a7a3fd",
+      "observations_sha256": "e55815fd44b46f8a0c41090b7a9be4eb75c77ae575f3ec8fc2a5e688d68b41a1",
+      "observations": 400,
+      "mismatches": 0,
+      "changed": 7
+    }
+  }
+}

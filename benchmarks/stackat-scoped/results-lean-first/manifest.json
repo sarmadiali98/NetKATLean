@@ -1,0 +1,18 @@
+{
+  "cpu": 4,
+  "warmup": 8,
+  "samples": 7,
+  "native_first": false,
+  "native_sha256": "8b1b64e088b799d6bcca4191687e06c988c4c0afa295334c08b18bf873ee34be",
+  "lean_sha256": "28c4e7e805a33bcf49ebd5c4ba41b2f67cde83da1e2d8038a15f6b242972f950",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "sources_sha256": {
+    "benchmarks/stackat-scoped/cases.py": "68a1bb45b3bf582873c792ebc743b27359c883d7bce1a67e61e6a35670db8a1b",
+    "benchmarks/stackat-scoped/generate.py": "4c3d9d9dbe5e6a130fc45e93e4e3fe761a04f62d8931808f414027a8e1493dbc",
+    "benchmarks/stackat-scoped/run.py": "219b7fa88cae63e55ba13840712eb2a988f171e90e77f9469c70d24673283c40",
+    "lean/DyNetKAT/BenchmarkStackatScoped.lean": "2f1dfdf19172ff4a9683d1b54541cda4963a05479f43e405f6d47317a8664f27",
+    "benchmarks/stackat/native_timing.js": "fef7774e4f2c7687b8265041b472ed7324a0e329f9690131bef2eadcd8664cea",
+    "packages/NetKATLean/NetKATLean/StacKAT/Scoped.lean": "d65bfe0a8fb4f22316bb313d2ef48456cf3757e17b89f90f6e8de63ea4bf3538"
+  },
+  "protocol": "Sequential engines, checker-only timing. Native also computes witnesses. Finite field guards are rendered by the adapter. No timeout."
+}

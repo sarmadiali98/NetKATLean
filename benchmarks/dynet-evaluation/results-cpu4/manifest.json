@@ -1,0 +1,14 @@
+{
+  "cpu": 4,
+  "source_revision": "1c6bd422377853378c7516a7875009fcfb5ba881",
+  "backend": "netkat-idd",
+  "lean_sha256": "de6651a21af59a76fe197dbf05e27770c18bdf40dc1f9a14b4bcbdc87116f744",
+  "adapter_sha256": "5075f9e3533dff4064c89b7f7dc26621ce486ab56e9b530b9eb43c0b2c2d14a7",
+  "runner_sha256": "99e85610ce72c15a696b991c3b82628384fe272e4a52af758d6d83f5205f8a46",
+  "maude_sha256": "09653669e90aaf5e45e3bfde1550cc45f315f47e081276e4007312a33b3bb610",
+  "katbv_sha256": "b4cd87903b02a22d0b80f8d965c8d0204d4990141ef7fc1fbd50eb6c0f6142b0",
+  "queries": 30,
+  "matches": 30,
+  "mismatches": 0,
+  "nonverdicts": 0
+}

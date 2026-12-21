@@ -1,0 +1,142 @@
+[
+  {
+    "case": "repeated-write",
+    "mode": "default",
+    "initial": [
+      0,
+      0
+    ],
+    "input": "((((src<-10.0.0.1/32;dup);(last(src=10.0.0.1/32)));(src<-10.0.0.1/32;dup)));pt<-accept\n",
+    "rules": "===========\n[]  ==>  drop\n===========\n",
+    "expected": true,
+    "lean": true,
+    "native": false,
+    "automaton": false
+  },
+  {
+    "case": "repeated-write",
+    "mode": "no-opt",
+    "initial": [
+      0,
+      0
+    ],
+    "input": "((((src<-10.0.0.1/32;dup);(last(src=10.0.0.1/32)));(src<-10.0.0.1/32;dup)));pt<-accept\n",
+    "rules": "===========================================================\n[src=167772161/32,state=1]  ==>  {{state<-3,src<-167772161/32}}\n[src=167772161/32]          ==>  drop\n[state=1]                   ==>  {{state<-2,src<-167772161/32}}\n[]                          ==>  drop\n===========================================================\n",
+    "expected": true,
+    "lean": true,
+    "native": false,
+    "automaton": false
+  },
+  {
+    "case": "previous-after-star",
+    "mode": "default",
+    "initial": [
+      1,
+      1
+    ],
+    "input": "(((((src<-10.0.0.1/32;dup))*;(last(src=10.0.0.1/32)));(src<-10.0.0.1/32;dup)));pt<-accept\n",
+    "rules": "=========================\n[state=1]  ==>  {{src<-167772161/32}}\n[]         ==>  drop\n=========================\n",
+    "expected": true,
+    "lean": true,
+    "native": false,
+    "automaton": false
+  },
+  {
+    "case": "previous-after-star",
+    "mode": "no-opt",
+    "initial": [
+      1,
+      1
+    ],
+    "input": "(((((src<-10.0.0.1/32;dup))*;(last(src=10.0.0.1/32)));(src<-10.0.0.1/32;dup)));pt<-accept\n",
+    "rules": "===========================================================\n[src=167772161/32,state=1]  ==>  {{state<-3,src<-167772161/32}}\n[src=167772161/32,state=2]  ==>  {{state<-3,src<-167772161/32}}\n[src=167772161/32]          ==>  drop\n[state=1]                   ==>  {{state<-2,src<-167772161/32}}\n[state=2]                   ==>  {{src<-167772161/32}}\n[]                          ==>  drop\n===========================================================\n",
+    "expected": true,
+    "lean": true,
+    "native": false,
+    "automaton": false
+  },
+  {
+    "case": "negated-port",
+    "mode": "default",
+    "initial": [
+      0,
+      1
+    ],
+    "input": "((-(pt=1)));dup;pt<-accept\n",
+    "rules": "=========================\n[state=1]  ==>  {{state<-2}}\n[state=2]  ==>  {{pt<-accept}}\n[]         ==>  drop\n=========================\n",
+    "expected": false,
+    "lean": false,
+    "native": true,
+    "automaton": false
+  },
+  {
+    "case": "negated-port",
+    "mode": "no-opt",
+    "initial": [
+      0,
+      1
+    ],
+    "input": "((-(pt=1)));dup;pt<-accept\n",
+    "rules": "===================================\n[pt=1,state=2]  ==>  {{pt<-accept}}\n[pt=1]          ==>  drop\n[state=1]       ==>  {{state<-2}}\n[state=2]       ==>  {{pt<-accept}}\n[]              ==>  drop\n===================================\n",
+    "expected": false,
+    "lean": false,
+    "native": false,
+    "automaton": false
+  },
+  {
+    "case": "negated-source",
+    "mode": "default",
+    "initial": [
+      0,
+      1
+    ],
+    "input": "((-(src=10.0.0.1/32)));dup;pt<-accept\n",
+    "rules": "=========================\n[state=1]  ==>  {{state<-2}}\n[state=2]  ==>  {{pt<-accept}}\n[]         ==>  drop\n=========================\n",
+    "expected": false,
+    "lean": false,
+    "native": true,
+    "automaton": false
+  },
+  {
+    "case": "negated-source",
+    "mode": "no-opt",
+    "initial": [
+      0,
+      1
+    ],
+    "input": "((-(src=10.0.0.1/32)));dup;pt<-accept\n",
+    "rules": "===========================================================\n[src=167772161/32,state=2]  ==>  {{pt<-accept}}\n[src=167772161/32]          ==>  drop\n[state=1]                   ==>  {{state<-2}}\n[state=2]                   ==>  {{pt<-accept}}\n[]                          ==>  drop\n===========================================================\n",
+    "expected": false,
+    "lean": false,
+    "native": false,
+    "automaton": false
+  },
+  {
+    "case": "negated-conjunction",
+    "mode": "default",
+    "initial": [
+      1,
+      1
+    ],
+    "input": "((-((pt=1 and src=10.0.0.2/32))));dup;pt<-accept\n",
+    "rules": "=========================\n[state=1]  ==>  {{state<-2}}\n[state=2]  ==>  {{pt<-accept}}\n[]         ==>  drop\n=========================\n",
+    "expected": false,
+    "lean": false,
+    "native": true,
+    "automaton": false
+  },
+  {
+    "case": "negated-conjunction",
+    "mode": "no-opt",
+    "initial": [
+      1,
+      1
+    ],
+    "input": "((-((pt=1 and src=10.0.0.2/32))));dup;pt<-accept\n",
+    "rules": "=====================================================================\n[pt=1,src=167772162/32,state=2]  ==>  {{pt<-accept}}\n[pt=1,src=167772162/32]          ==>  drop\n[state=1]                        ==>  {{state<-2}}\n[state=2]                        ==>  {{pt<-accept}}\n[]                               ==>  drop\n=====================================================================\n",
+    "expected": false,
+    "lean": false,
+    "native": false,
+    "automaton": false
+  }
+]

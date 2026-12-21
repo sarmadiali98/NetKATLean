@@ -1,0 +1,22 @@
+--- a/packages/NetKATLean/NetKATLean/Core/SPP.lean
++++ b/packages/NetKATLean/NetKATLean/Core/SPP.lean
+@@ -250,10 +250,16 @@
+ 
+ abbrev M (n : Nat) := StateM (Arena n)
+ 
++private def immediate : D n k → Bool
++  | .leaf _ | .pass => true
++  | _ => false
++
+ def intern (a : D n k) : M n {b // b = a} := fun s =>
+-  match s.pool.get? ⟨k,a⟩ with
+-  | some b => (b,s)
+-  | none => (⟨a,rfl⟩,{s with pool := s.pool.insert ⟨k,a⟩ ⟨a,rfl⟩})
++  if immediate a then (⟨a,rfl⟩,s)
++  else
++    match s.pool.get? ⟨k,a⟩ with
++    | some b => (b,s)
++    | none => (⟨a,rfl⟩,{s with pool := s.pool.insert ⟨k,a⟩ ⟨a,rfl⟩})
+ 
+ -- Closure roots are interned by their ID table. Descendants use the
+ -- ordinary arena so a root does not go through two hash tables per round.

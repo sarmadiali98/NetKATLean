@@ -1,0 +1,22 @@
+--- a/packages/NetKATLean/NetKATLean/Core/SPP.lean
++++ b/packages/NetKATLean/NetKATLean/Core/SPP.lean
+@@ -2381,6 +2381,19 @@
+   | 0, _, a => pure a
+   | fuel+1, m, a => do
+     let pre ← backwardPreimage body a
++    if stable : sameInputSet d anchor a.val pre.val = true then
++      return ⟨a.val,by
++        rw [a.property]
++        have fixed : preSet q target m = preSet q target (m+1) := by
++          funext x
++          have eq := congrFun ((sameInputSet_iff anchor a.val pre.val).mp stable) x
++          have left := congrFun (congrFun a.property.symm x) anchor
++          have right := congrFun (congrFun pre.property x) anchor
++          have equal : preSet q target m x = (∃ z, Semantics q x z ∧ preSet q target m z) := by
++            simpa using left.trans (eq.trans right)
++          rw [preSet_step]
++          exact propext ⟨Or.inl, fun h => h.elim id (fun hp => equal.mpr hp)⟩
++        rw [← preSet_stable q target m fixed]⟩
+     let next ← plus d a.val pre.val
+     have hn : eval d next.val = fun x y => preSet q target (m+1) x ∧ y = anchor := by
+       rw [next.property, a.property, pre.property]

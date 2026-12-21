@@ -1,0 +1,31 @@
+--- a/packages/NetKATLean/NetKATLean/Core/SPP.lean
++++ b/packages/NetKATLean/NetKATLean/Core/SPP.lean
+@@ -745,10 +745,19 @@
+           congrFun (congrFun eq (Fin.cons i x)) (Fin.cons i y)
+   · rintro rfl; rfl
+ 
++/-- Reject unequal structural fingerprints before traversing diagram children.
++Equal fingerprints still require exact structural equality. -/
++def quickStructuralEq (a b : D n k) : Bool :=
++  fingerprint a == fingerprint b && decide (a = b)
++
++theorem quickStructuralEq_eq (a b : D n k) :
++    quickStructuralEq a b = decide (a = b) := by
++  by_cases h : a = b <;> simp [quickStructuralEq, h]
++
+ def same : (k : Nat) → D n k → D n k → Bool
+   | 0, .leaf a, .leaf b => a == b
+   | k+1, x, y =>
+-    if x = y then true
++    if quickStructuralEq x y then true
+     else if let some ⟨l,p⟩ := sharedPrefix x y then
+       if 0 < n then same l.val p.val.1 p.val.2 else true
+     else decide (∀ i j, same k (get j (view x i)) (get j (view y i)) = true)
+@@ -762,6 +771,7 @@
+     | zero => cases a; cases b; simp [same, funext_iff, eval]
+     | succ k =>
+       rw [same]
++      simp only [quickStructuralEq_eq, decide_eq_true_eq]
+       split
+       · rename_i h; rw [h]; simp
+       split

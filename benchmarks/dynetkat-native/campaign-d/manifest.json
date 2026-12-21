@@ -1,0 +1,4496 @@
+{
+  "baseline": "f61c8c07ac0ecbd951ded21a6eaf0749dcb7cb74",
+  "host": "six logical CPUs",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "cpu_model": "Intel(R) Core(TM) i5-8500 CPU @ 3.00GHz",
+  "kernel": "7.0.0-43-generic",
+  "os": "PRETTY_NAME=\"Ubuntu 26.04.1 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"26.04\"\nVERSION=\"26.04.1 LTS (Resolute Raccoon)\"\nVERSION_CODENAME=resolute\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=resolute\nLOGO=ubuntu-logo\n",
+  "ram": "MemTotal:       32176912 kB",
+  "governors": {
+    "/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor": "powersave",
+    "/sys/devices/system/cpu/cpu1/cpufreq/scaling_governor": "powersave",
+    "/sys/devices/system/cpu/cpu2/cpufreq/scaling_governor": "powersave",
+    "/sys/devices/system/cpu/cpu3/cpufreq/scaling_governor": "powersave",
+    "/sys/devices/system/cpu/cpu4/cpufreq/scaling_governor": "powersave",
+    "/sys/devices/system/cpu/cpu5/cpufreq/scaling_governor": "powersave"
+  },
+  "runtime": "3.14.7 2.5.5",
+  "reference_revision": "1c6bd422377853378c7516a7875009fcfb5ba881",
+  "backend_candidate": "5822459fbfae0f0e9e0622843ebe30208f8bf189",
+  "worker_policy": "One invocation at a time, one worker per DyNetiKAT pool, common affinity",
+  "raw_boundary": "External launch to exit, validated instrumented Lean batch",
+  "shared_boundary": "One preparation per tool per block; one checking interval per group",
+  "analysis": "Median with inclusive quartiles; median matched ratios",
+  "hashes": {
+    "/home/ali/.cache/dynetkat-bench/six-cpu-f61c8c0/campaign-D/main-modern/run-d.py": "269ae205abc51ffbb1cf25c4b70ba8fffec22c524c69459b837ba5b854264ab7",
+    "/home/linuxbrew/.linuxbrew/opt/python@3.14/bin/python3.14": "7cccdab206ab53247507ca31284ad65d81eb78283c04bf65d6f84fffa291d660",
+    "/home/ali/.cache/dynetkat-bench/six-cpu-f61c8c0/campaign-D/validation/run-bmkUOcFJ/controlled": "c020c14e3c3d8ecbfb6f7c2a0c04436c14960b1f0b60675101607beaead307a6",
+    "/home/ali/.cache/dynetkat-bench/six-cpu-f61c8c0/campaign-D/validation/reference.py": "5075f9e3533dff4064c89b7f7dc26621ce486ab56e9b530b9eb43c0b2c2d14a7",
+    "/home/ali/.cache/dynetkat-bench/six-cpu-f61c8c0/maude/usr/bin/maude": "09653669e90aaf5e45e3bfde1550cc45f315f47e081276e4007312a33b3bb610",
+    "/home/ali/.cache/dynetkat-bench/six-cpu-f61c8c0/bin/katbv": "b4cd87903b02a22d0b80f8d965c8d0204d4990141ef7fc1fbd50eb6c0f6142b0",
+    "/home/ali/.cache/dynetkat-bench/six-cpu-f61c8c0/campaign-C/manifest.json": "30e9e1c904811414848a31f5e3ef4e81df93014f8cf496eddb04c433a4b5be8d"
+  },
+  "inputs": [
+    {
+      "id": "C-six-cpu/6/reachability_1/10",
+      "pods": 6,
+      "group": "reachability_1",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_6_pods_reachability_1.json",
+      "input_sha256": "ef2c05350271b32f0f3be729b4e8ba5b795991107cda01161821be9a95c27ed3",
+      "workers": 4,
+      "expected": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "C-six-cpu/6/reachability_2/10",
+      "pods": 6,
+      "group": "reachability_2",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_6_pods_reachability_2.json",
+      "input_sha256": "2f48a5d008158bdbd93987569fddccc655880ead775fea254928f862f7c62cb8",
+      "workers": 4,
+      "expected": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "C-six-cpu/6/waypointing/10",
+      "pods": 6,
+      "group": "waypointing",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_6_pods_waypointing.json",
+      "input_sha256": "56ac4db317bb9686d1b5407c9b1e8e86665a793bffcc17f36c730d7889021e6d",
+      "workers": 1,
+      "expected": [
+        true
+      ]
+    },
+    {
+      "id": "C-six-cpu/6/all_properties/10",
+      "pods": 6,
+      "group": "all_properties",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_6_pods_all_properties.json",
+      "input_sha256": "ceba82e263fd51196c9b4e40103621680484a580c7d10621ae8ebbf6ed7f00ee",
+      "workers": 9,
+      "expected": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "C-six-cpu/8/reachability_1/10",
+      "pods": 8,
+      "group": "reachability_1",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_8_pods_reachability_1.json",
+      "input_sha256": "57e627a89117b90c2e3f2f4210fdf559affae95723a9716bebcd06f65826bcdc",
+      "workers": 4,
+      "expected": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "C-six-cpu/8/reachability_2/10",
+      "pods": 8,
+      "group": "reachability_2",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_8_pods_reachability_2.json",
+      "input_sha256": "9bc5500d772eade94281d34cb76a5ff4adafca7c090898b6f92dcc501e638267",
+      "workers": 4,
+      "expected": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "C-six-cpu/8/waypointing/10",
+      "pods": 8,
+      "group": "waypointing",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_8_pods_waypointing.json",
+      "input_sha256": "22172a8c37027c56f379834cc2543767b515a3f8fd8f6b8a4bd80dfdd54ed6f9",
+      "workers": 1,
+      "expected": [
+        true
+      ]
+    },
+    {
+      "id": "C-six-cpu/8/all_properties/10",
+      "pods": 8,
+      "group": "all_properties",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_8_pods_all_properties.json",
+      "input_sha256": "60be40f5e4367d85cee0f4e1e1de0f0d216bae317b919c6b53e3c6c5143d3ed4",
+      "workers": 9,
+      "expected": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "C-six-cpu/10/reachability_1/10",
+      "pods": 10,
+      "group": "reachability_1",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_10_pods_reachability_1.json",
+      "input_sha256": "2cac18dd0e9268d146d18bf79a51f8d1fbd4bb03b95651024c4339cec0a1c8a6",
+      "workers": 4,
+      "expected": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "C-six-cpu/10/reachability_2/10",
+      "pods": 10,
+      "group": "reachability_2",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_10_pods_reachability_2.json",
+      "input_sha256": "6ec8fb9ae6cc02e4b16b4489681d36d76214602e4176dc99f635f72c670ae16f",
+      "workers": 4,
+      "expected": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "C-six-cpu/10/waypointing/10",
+      "pods": 10,
+      "group": "waypointing",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_10_pods_waypointing.json",
+      "input_sha256": "8b5e4dfdd0dcdb8c877771b11a0683996dbb5274fa3aaa62d6673ecec4309055",
+      "workers": 1,
+      "expected": [
+        true
+      ]
+    },
+    {
+      "id": "C-six-cpu/10/all_properties/10",
+      "pods": 10,
+      "group": "all_properties",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_10_pods_all_properties.json",
+      "input_sha256": "6e4ec9e2fc409ef2a488c25f41dcc2db7fb0b8f471d57a9e37506227459d4143",
+      "workers": 9,
+      "expected": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "C-six-cpu/12/reachability_1/10",
+      "pods": 12,
+      "group": "reachability_1",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_12_pods_reachability_1.json",
+      "input_sha256": "a2f7d6665062c56cbdf5c354d1aca86c2fc261057d37df4a342e2be78a8d3017",
+      "workers": 4,
+      "expected": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "C-six-cpu/12/reachability_2/10",
+      "pods": 12,
+      "group": "reachability_2",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_12_pods_reachability_2.json",
+      "input_sha256": "2164341593cac7e98cafc0977377e7901aaf2aa74f8b9103be079709a7f15302",
+      "workers": 4,
+      "expected": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "C-six-cpu/12/waypointing/10",
+      "pods": 12,
+      "group": "waypointing",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_12_pods_waypointing.json",
+      "input_sha256": "8b81861536d1f065542d515443bdfb322d4b38a78aa61c429c7882f629eb6e00",
+      "workers": 1,
+      "expected": [
+        true
+      ]
+    },
+    {
+      "id": "C-six-cpu/12/all_properties/10",
+      "pods": 12,
+      "group": "all_properties",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_12_pods_all_properties.json",
+      "input_sha256": "e6dcae327bb0465e2917ae49a8158f7bc37c3df341458750538df08893480219",
+      "workers": 9,
+      "expected": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "C-six-cpu/14/reachability_1/10",
+      "pods": 14,
+      "group": "reachability_1",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_14_pods_reachability_1.json",
+      "input_sha256": "0986334d4e89dd9be89c7560cbbee3c3965fb40de3acd5f7cea49732e1d7d2b6",
+      "workers": 4,
+      "expected": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "C-six-cpu/14/reachability_2/10",
+      "pods": 14,
+      "group": "reachability_2",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_14_pods_reachability_2.json",
+      "input_sha256": "112b01d4812e649229a960100fbe32655a1cd250d263afae627438163bf86deb",
+      "workers": 4,
+      "expected": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "C-six-cpu/14/waypointing/10",
+      "pods": 14,
+      "group": "waypointing",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_14_pods_waypointing.json",
+      "input_sha256": "3d66dcd103d809c18138c3ec69ccaf6f804ac110b44501f37f9e7f130f25c8ad",
+      "workers": 1,
+      "expected": [
+        true
+      ]
+    },
+    {
+      "id": "C-six-cpu/14/all_properties/10",
+      "pods": 14,
+      "group": "all_properties",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_14_pods_all_properties.json",
+      "input_sha256": "3633d3f5ac8f5a4502dd9af5ec34d6a1f92801a41310ced7df716b0770065722",
+      "workers": 9,
+      "expected": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "id": "C-six-cpu/16/reachability_1/10",
+      "pods": 16,
+      "group": "reachability_1",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_16_pods_reachability_1.json",
+      "input_sha256": "d0022bd29b8dc03c01e38f289a8c2207000541410b32e79652a2f38d60b95361",
+      "workers": 4,
+      "expected": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "C-six-cpu/16/reachability_2/10",
+      "pods": 16,
+      "group": "reachability_2",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_16_pods_reachability_2.json",
+      "input_sha256": "3949a5265dfb5ca43fe9995fb2d21b80f581d9b03989df9c7603c3cbd9f04a0a",
+      "workers": 4,
+      "expected": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "id": "C-six-cpu/16/waypointing/10",
+      "pods": 16,
+      "group": "waypointing",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_16_pods_waypointing.json",
+      "input_sha256": "f6370b354790d50ad73e52c4aa99184db73e91ce0e7dcd1e8e3c1a2c6cf83645",
+      "workers": 1,
+      "expected": [
+        true
+      ]
+    },
+    {
+      "id": "C-six-cpu/16/all_properties/10",
+      "pods": 16,
+      "group": "all_properties",
+      "repetition": 10,
+      "input": "/home/ali/Desktop/DyNetKATLean/lean/.lake/v11-ubuntu-timing/native/generated/fattree_16_pods_all_properties.json",
+      "input_sha256": "929cf42c6f0e6cebf9445e54d8082e142921693c81adc69f0707df4cfc57a7d8",
+      "workers": 9,
+      "expected": [
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        true
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "id": "01-6-reachability_1",
+      "rep": 1,
+      "pods": 6,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "01-6-reachability_2",
+      "rep": 1,
+      "pods": 6,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "01-6-waypointing",
+      "rep": 1,
+      "pods": 6,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "01-6-all_properties",
+      "rep": 1,
+      "pods": 6,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "01-6-shared",
+      "rep": 1,
+      "pods": 6,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "01-8-reachability_1",
+      "rep": 1,
+      "pods": 8,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "01-8-reachability_2",
+      "rep": 1,
+      "pods": 8,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "01-8-waypointing",
+      "rep": 1,
+      "pods": 8,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "01-8-all_properties",
+      "rep": 1,
+      "pods": 8,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "01-8-shared",
+      "rep": 1,
+      "pods": 8,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "01-10-reachability_1",
+      "rep": 1,
+      "pods": 10,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "01-10-reachability_2",
+      "rep": 1,
+      "pods": 10,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "01-10-waypointing",
+      "rep": 1,
+      "pods": 10,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "01-10-all_properties",
+      "rep": 1,
+      "pods": 10,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "01-10-shared",
+      "rep": 1,
+      "pods": 10,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "01-12-reachability_1",
+      "rep": 1,
+      "pods": 12,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "01-12-reachability_2",
+      "rep": 1,
+      "pods": 12,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "01-12-waypointing",
+      "rep": 1,
+      "pods": 12,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "01-12-all_properties",
+      "rep": 1,
+      "pods": 12,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "01-12-shared",
+      "rep": 1,
+      "pods": 12,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "01-14-reachability_1",
+      "rep": 1,
+      "pods": 14,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "01-14-reachability_2",
+      "rep": 1,
+      "pods": 14,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "01-14-waypointing",
+      "rep": 1,
+      "pods": 14,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "01-14-all_properties",
+      "rep": 1,
+      "pods": 14,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "01-14-shared",
+      "rep": 1,
+      "pods": 14,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "01-16-reachability_1",
+      "rep": 1,
+      "pods": 16,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "01-16-reachability_2",
+      "rep": 1,
+      "pods": 16,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "01-16-waypointing",
+      "rep": 1,
+      "pods": 16,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "01-16-all_properties",
+      "rep": 1,
+      "pods": 16,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "01-16-shared",
+      "rep": 1,
+      "pods": 16,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "02-6-reachability_1",
+      "rep": 2,
+      "pods": 6,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "02-6-reachability_2",
+      "rep": 2,
+      "pods": 6,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "02-6-waypointing",
+      "rep": 2,
+      "pods": 6,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "02-6-all_properties",
+      "rep": 2,
+      "pods": 6,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "02-6-shared",
+      "rep": 2,
+      "pods": 6,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "02-8-reachability_1",
+      "rep": 2,
+      "pods": 8,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "02-8-reachability_2",
+      "rep": 2,
+      "pods": 8,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "02-8-waypointing",
+      "rep": 2,
+      "pods": 8,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "02-8-all_properties",
+      "rep": 2,
+      "pods": 8,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "02-8-shared",
+      "rep": 2,
+      "pods": 8,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "02-10-reachability_1",
+      "rep": 2,
+      "pods": 10,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "02-10-reachability_2",
+      "rep": 2,
+      "pods": 10,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "02-10-waypointing",
+      "rep": 2,
+      "pods": 10,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "02-10-all_properties",
+      "rep": 2,
+      "pods": 10,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "02-10-shared",
+      "rep": 2,
+      "pods": 10,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "02-12-reachability_1",
+      "rep": 2,
+      "pods": 12,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "02-12-reachability_2",
+      "rep": 2,
+      "pods": 12,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "02-12-waypointing",
+      "rep": 2,
+      "pods": 12,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "02-12-all_properties",
+      "rep": 2,
+      "pods": 12,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "02-12-shared",
+      "rep": 2,
+      "pods": 12,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "02-14-reachability_1",
+      "rep": 2,
+      "pods": 14,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "02-14-reachability_2",
+      "rep": 2,
+      "pods": 14,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "02-14-waypointing",
+      "rep": 2,
+      "pods": 14,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "02-14-all_properties",
+      "rep": 2,
+      "pods": 14,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "02-14-shared",
+      "rep": 2,
+      "pods": 14,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "02-16-reachability_1",
+      "rep": 2,
+      "pods": 16,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "02-16-reachability_2",
+      "rep": 2,
+      "pods": 16,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "02-16-waypointing",
+      "rep": 2,
+      "pods": 16,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "02-16-all_properties",
+      "rep": 2,
+      "pods": 16,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "02-16-shared",
+      "rep": 2,
+      "pods": 16,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "03-6-reachability_1",
+      "rep": 3,
+      "pods": 6,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "03-6-reachability_2",
+      "rep": 3,
+      "pods": 6,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "03-6-waypointing",
+      "rep": 3,
+      "pods": 6,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "03-6-all_properties",
+      "rep": 3,
+      "pods": 6,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "03-6-shared",
+      "rep": 3,
+      "pods": 6,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "03-8-reachability_1",
+      "rep": 3,
+      "pods": 8,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "03-8-reachability_2",
+      "rep": 3,
+      "pods": 8,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "03-8-waypointing",
+      "rep": 3,
+      "pods": 8,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "03-8-all_properties",
+      "rep": 3,
+      "pods": 8,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "03-8-shared",
+      "rep": 3,
+      "pods": 8,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "03-10-reachability_1",
+      "rep": 3,
+      "pods": 10,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "03-10-reachability_2",
+      "rep": 3,
+      "pods": 10,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "03-10-waypointing",
+      "rep": 3,
+      "pods": 10,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "03-10-all_properties",
+      "rep": 3,
+      "pods": 10,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "03-10-shared",
+      "rep": 3,
+      "pods": 10,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "03-12-reachability_1",
+      "rep": 3,
+      "pods": 12,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "03-12-reachability_2",
+      "rep": 3,
+      "pods": 12,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "03-12-waypointing",
+      "rep": 3,
+      "pods": 12,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "03-12-all_properties",
+      "rep": 3,
+      "pods": 12,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "03-12-shared",
+      "rep": 3,
+      "pods": 12,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "03-14-reachability_1",
+      "rep": 3,
+      "pods": 14,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "03-14-reachability_2",
+      "rep": 3,
+      "pods": 14,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "03-14-waypointing",
+      "rep": 3,
+      "pods": 14,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "03-14-all_properties",
+      "rep": 3,
+      "pods": 14,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "03-14-shared",
+      "rep": 3,
+      "pods": 14,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "03-16-reachability_1",
+      "rep": 3,
+      "pods": 16,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "03-16-reachability_2",
+      "rep": 3,
+      "pods": 16,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "03-16-waypointing",
+      "rep": 3,
+      "pods": 16,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "03-16-all_properties",
+      "rep": 3,
+      "pods": 16,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "03-16-shared",
+      "rep": 3,
+      "pods": 16,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "04-6-reachability_1",
+      "rep": 4,
+      "pods": 6,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "04-6-reachability_2",
+      "rep": 4,
+      "pods": 6,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "04-6-waypointing",
+      "rep": 4,
+      "pods": 6,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "04-6-all_properties",
+      "rep": 4,
+      "pods": 6,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "04-6-shared",
+      "rep": 4,
+      "pods": 6,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "04-8-reachability_1",
+      "rep": 4,
+      "pods": 8,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "04-8-reachability_2",
+      "rep": 4,
+      "pods": 8,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "04-8-waypointing",
+      "rep": 4,
+      "pods": 8,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "04-8-all_properties",
+      "rep": 4,
+      "pods": 8,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "04-8-shared",
+      "rep": 4,
+      "pods": 8,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "04-10-reachability_1",
+      "rep": 4,
+      "pods": 10,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "04-10-reachability_2",
+      "rep": 4,
+      "pods": 10,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "04-10-waypointing",
+      "rep": 4,
+      "pods": 10,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "04-10-all_properties",
+      "rep": 4,
+      "pods": 10,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "04-10-shared",
+      "rep": 4,
+      "pods": 10,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "04-12-reachability_1",
+      "rep": 4,
+      "pods": 12,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "04-12-reachability_2",
+      "rep": 4,
+      "pods": 12,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "04-12-waypointing",
+      "rep": 4,
+      "pods": 12,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "04-12-all_properties",
+      "rep": 4,
+      "pods": 12,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "04-12-shared",
+      "rep": 4,
+      "pods": 12,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "04-14-reachability_1",
+      "rep": 4,
+      "pods": 14,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "04-14-reachability_2",
+      "rep": 4,
+      "pods": 14,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "04-14-waypointing",
+      "rep": 4,
+      "pods": 14,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "04-14-all_properties",
+      "rep": 4,
+      "pods": 14,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "04-14-shared",
+      "rep": 4,
+      "pods": 14,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "04-16-reachability_1",
+      "rep": 4,
+      "pods": 16,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "04-16-reachability_2",
+      "rep": 4,
+      "pods": 16,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "04-16-waypointing",
+      "rep": 4,
+      "pods": 16,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "04-16-all_properties",
+      "rep": 4,
+      "pods": 16,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "04-16-shared",
+      "rep": 4,
+      "pods": 16,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "05-6-reachability_1",
+      "rep": 5,
+      "pods": 6,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "05-6-reachability_2",
+      "rep": 5,
+      "pods": 6,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "05-6-waypointing",
+      "rep": 5,
+      "pods": 6,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "05-6-all_properties",
+      "rep": 5,
+      "pods": 6,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "05-6-shared",
+      "rep": 5,
+      "pods": 6,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "05-8-reachability_1",
+      "rep": 5,
+      "pods": 8,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "05-8-reachability_2",
+      "rep": 5,
+      "pods": 8,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "05-8-waypointing",
+      "rep": 5,
+      "pods": 8,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "05-8-all_properties",
+      "rep": 5,
+      "pods": 8,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "05-8-shared",
+      "rep": 5,
+      "pods": 8,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "05-10-reachability_1",
+      "rep": 5,
+      "pods": 10,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "05-10-reachability_2",
+      "rep": 5,
+      "pods": 10,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "05-10-waypointing",
+      "rep": 5,
+      "pods": 10,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "05-10-all_properties",
+      "rep": 5,
+      "pods": 10,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "05-10-shared",
+      "rep": 5,
+      "pods": 10,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "05-12-reachability_1",
+      "rep": 5,
+      "pods": 12,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "05-12-reachability_2",
+      "rep": 5,
+      "pods": 12,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "05-12-waypointing",
+      "rep": 5,
+      "pods": 12,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "05-12-all_properties",
+      "rep": 5,
+      "pods": 12,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "05-12-shared",
+      "rep": 5,
+      "pods": 12,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "05-14-reachability_1",
+      "rep": 5,
+      "pods": 14,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "05-14-reachability_2",
+      "rep": 5,
+      "pods": 14,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "05-14-waypointing",
+      "rep": 5,
+      "pods": 14,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "05-14-all_properties",
+      "rep": 5,
+      "pods": 14,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "05-14-shared",
+      "rep": 5,
+      "pods": 14,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "05-16-reachability_1",
+      "rep": 5,
+      "pods": 16,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "05-16-reachability_2",
+      "rep": 5,
+      "pods": 16,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "05-16-waypointing",
+      "rep": 5,
+      "pods": 16,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "05-16-all_properties",
+      "rep": 5,
+      "pods": 16,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "05-16-shared",
+      "rep": 5,
+      "pods": 16,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "06-6-reachability_1",
+      "rep": 6,
+      "pods": 6,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "06-6-reachability_2",
+      "rep": 6,
+      "pods": 6,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "06-6-waypointing",
+      "rep": 6,
+      "pods": 6,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "06-6-all_properties",
+      "rep": 6,
+      "pods": 6,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "06-6-shared",
+      "rep": 6,
+      "pods": 6,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "06-8-reachability_1",
+      "rep": 6,
+      "pods": 8,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "06-8-reachability_2",
+      "rep": 6,
+      "pods": 8,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "06-8-waypointing",
+      "rep": 6,
+      "pods": 8,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "06-8-all_properties",
+      "rep": 6,
+      "pods": 8,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "06-8-shared",
+      "rep": 6,
+      "pods": 8,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "06-10-reachability_1",
+      "rep": 6,
+      "pods": 10,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "06-10-reachability_2",
+      "rep": 6,
+      "pods": 10,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "06-10-waypointing",
+      "rep": 6,
+      "pods": 10,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "06-10-all_properties",
+      "rep": 6,
+      "pods": 10,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "06-10-shared",
+      "rep": 6,
+      "pods": 10,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "06-12-reachability_1",
+      "rep": 6,
+      "pods": 12,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "06-12-reachability_2",
+      "rep": 6,
+      "pods": 12,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "06-12-waypointing",
+      "rep": 6,
+      "pods": 12,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "06-12-all_properties",
+      "rep": 6,
+      "pods": 12,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "06-12-shared",
+      "rep": 6,
+      "pods": 12,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "06-14-reachability_1",
+      "rep": 6,
+      "pods": 14,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "06-14-reachability_2",
+      "rep": 6,
+      "pods": 14,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "06-14-waypointing",
+      "rep": 6,
+      "pods": 14,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "06-14-all_properties",
+      "rep": 6,
+      "pods": 14,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "06-14-shared",
+      "rep": 6,
+      "pods": 14,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "06-16-reachability_1",
+      "rep": 6,
+      "pods": 16,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "06-16-reachability_2",
+      "rep": 6,
+      "pods": 16,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "06-16-waypointing",
+      "rep": 6,
+      "pods": 16,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "06-16-all_properties",
+      "rep": 6,
+      "pods": 16,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "06-16-shared",
+      "rep": 6,
+      "pods": 16,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "07-6-reachability_1",
+      "rep": 7,
+      "pods": 6,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "07-6-reachability_2",
+      "rep": 7,
+      "pods": 6,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "07-6-waypointing",
+      "rep": 7,
+      "pods": 6,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "07-6-all_properties",
+      "rep": 7,
+      "pods": 6,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "07-6-shared",
+      "rep": 7,
+      "pods": 6,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "07-8-reachability_1",
+      "rep": 7,
+      "pods": 8,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "07-8-reachability_2",
+      "rep": 7,
+      "pods": 8,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "07-8-waypointing",
+      "rep": 7,
+      "pods": 8,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "07-8-all_properties",
+      "rep": 7,
+      "pods": 8,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "07-8-shared",
+      "rep": 7,
+      "pods": 8,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "07-10-reachability_1",
+      "rep": 7,
+      "pods": 10,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "07-10-reachability_2",
+      "rep": 7,
+      "pods": 10,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "07-10-waypointing",
+      "rep": 7,
+      "pods": 10,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "07-10-all_properties",
+      "rep": 7,
+      "pods": 10,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "07-10-shared",
+      "rep": 7,
+      "pods": 10,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "07-12-reachability_1",
+      "rep": 7,
+      "pods": 12,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "07-12-reachability_2",
+      "rep": 7,
+      "pods": 12,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "07-12-waypointing",
+      "rep": 7,
+      "pods": 12,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "07-12-all_properties",
+      "rep": 7,
+      "pods": 12,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "07-12-shared",
+      "rep": 7,
+      "pods": 12,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "07-14-reachability_1",
+      "rep": 7,
+      "pods": 14,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "07-14-reachability_2",
+      "rep": 7,
+      "pods": 14,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "07-14-waypointing",
+      "rep": 7,
+      "pods": 14,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "07-14-all_properties",
+      "rep": 7,
+      "pods": 14,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "07-14-shared",
+      "rep": 7,
+      "pods": 14,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "07-16-reachability_1",
+      "rep": 7,
+      "pods": 16,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "07-16-reachability_2",
+      "rep": 7,
+      "pods": 16,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "07-16-waypointing",
+      "rep": 7,
+      "pods": 16,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "07-16-all_properties",
+      "rep": 7,
+      "pods": 16,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "07-16-shared",
+      "rep": 7,
+      "pods": 16,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "08-6-reachability_1",
+      "rep": 8,
+      "pods": 6,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "08-6-reachability_2",
+      "rep": 8,
+      "pods": 6,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "08-6-waypointing",
+      "rep": 8,
+      "pods": 6,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "08-6-all_properties",
+      "rep": 8,
+      "pods": 6,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "08-6-shared",
+      "rep": 8,
+      "pods": 6,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "08-8-reachability_1",
+      "rep": 8,
+      "pods": 8,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "08-8-reachability_2",
+      "rep": 8,
+      "pods": 8,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "08-8-waypointing",
+      "rep": 8,
+      "pods": 8,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "08-8-all_properties",
+      "rep": 8,
+      "pods": 8,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "08-8-shared",
+      "rep": 8,
+      "pods": 8,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "08-10-reachability_1",
+      "rep": 8,
+      "pods": 10,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "08-10-reachability_2",
+      "rep": 8,
+      "pods": 10,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "08-10-waypointing",
+      "rep": 8,
+      "pods": 10,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "08-10-all_properties",
+      "rep": 8,
+      "pods": 10,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "08-10-shared",
+      "rep": 8,
+      "pods": 10,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "08-12-reachability_1",
+      "rep": 8,
+      "pods": 12,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "08-12-reachability_2",
+      "rep": 8,
+      "pods": 12,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "08-12-waypointing",
+      "rep": 8,
+      "pods": 12,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "08-12-all_properties",
+      "rep": 8,
+      "pods": 12,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "08-12-shared",
+      "rep": 8,
+      "pods": 12,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "08-14-reachability_1",
+      "rep": 8,
+      "pods": 14,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "08-14-reachability_2",
+      "rep": 8,
+      "pods": 14,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "08-14-waypointing",
+      "rep": 8,
+      "pods": 14,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "08-14-all_properties",
+      "rep": 8,
+      "pods": 14,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "08-14-shared",
+      "rep": 8,
+      "pods": 14,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "08-16-reachability_1",
+      "rep": 8,
+      "pods": 16,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "08-16-reachability_2",
+      "rep": 8,
+      "pods": 16,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "08-16-waypointing",
+      "rep": 8,
+      "pods": 16,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "08-16-all_properties",
+      "rep": 8,
+      "pods": 16,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "08-16-shared",
+      "rep": 8,
+      "pods": 16,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "09-6-reachability_1",
+      "rep": 9,
+      "pods": 6,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "09-6-reachability_2",
+      "rep": 9,
+      "pods": 6,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "09-6-waypointing",
+      "rep": 9,
+      "pods": 6,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "09-6-all_properties",
+      "rep": 9,
+      "pods": 6,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "09-6-shared",
+      "rep": 9,
+      "pods": 6,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "09-8-reachability_1",
+      "rep": 9,
+      "pods": 8,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "09-8-reachability_2",
+      "rep": 9,
+      "pods": 8,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "09-8-waypointing",
+      "rep": 9,
+      "pods": 8,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "09-8-all_properties",
+      "rep": 9,
+      "pods": 8,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "09-8-shared",
+      "rep": 9,
+      "pods": 8,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "09-10-reachability_1",
+      "rep": 9,
+      "pods": 10,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "09-10-reachability_2",
+      "rep": 9,
+      "pods": 10,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "09-10-waypointing",
+      "rep": 9,
+      "pods": 10,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "09-10-all_properties",
+      "rep": 9,
+      "pods": 10,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "09-10-shared",
+      "rep": 9,
+      "pods": 10,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "09-12-reachability_1",
+      "rep": 9,
+      "pods": 12,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "09-12-reachability_2",
+      "rep": 9,
+      "pods": 12,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "09-12-waypointing",
+      "rep": 9,
+      "pods": 12,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "09-12-all_properties",
+      "rep": 9,
+      "pods": 12,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "09-12-shared",
+      "rep": 9,
+      "pods": 12,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "09-14-reachability_1",
+      "rep": 9,
+      "pods": 14,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "09-14-reachability_2",
+      "rep": 9,
+      "pods": 14,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "09-14-waypointing",
+      "rep": 9,
+      "pods": 14,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "09-14-all_properties",
+      "rep": 9,
+      "pods": 14,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "09-14-shared",
+      "rep": 9,
+      "pods": 14,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "09-16-reachability_1",
+      "rep": 9,
+      "pods": 16,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "09-16-reachability_2",
+      "rep": 9,
+      "pods": 16,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "09-16-waypointing",
+      "rep": 9,
+      "pods": 16,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "09-16-all_properties",
+      "rep": 9,
+      "pods": 16,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "09-16-shared",
+      "rep": 9,
+      "pods": 16,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "10-6-reachability_1",
+      "rep": 10,
+      "pods": 6,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "10-6-reachability_2",
+      "rep": 10,
+      "pods": 6,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "10-6-waypointing",
+      "rep": 10,
+      "pods": 6,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "10-6-all_properties",
+      "rep": 10,
+      "pods": 6,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "10-6-shared",
+      "rep": 10,
+      "pods": 6,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "10-8-reachability_1",
+      "rep": 10,
+      "pods": 8,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "10-8-reachability_2",
+      "rep": 10,
+      "pods": 8,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "10-8-waypointing",
+      "rep": 10,
+      "pods": 8,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "10-8-all_properties",
+      "rep": 10,
+      "pods": 8,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "10-8-shared",
+      "rep": 10,
+      "pods": 8,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "10-10-reachability_1",
+      "rep": 10,
+      "pods": 10,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "10-10-reachability_2",
+      "rep": 10,
+      "pods": 10,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "10-10-waypointing",
+      "rep": 10,
+      "pods": 10,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "10-10-all_properties",
+      "rep": 10,
+      "pods": 10,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "10-10-shared",
+      "rep": 10,
+      "pods": 10,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "10-12-reachability_1",
+      "rep": 10,
+      "pods": 12,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "10-12-reachability_2",
+      "rep": 10,
+      "pods": 12,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "10-12-waypointing",
+      "rep": 10,
+      "pods": 12,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "10-12-all_properties",
+      "rep": 10,
+      "pods": 12,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "10-12-shared",
+      "rep": 10,
+      "pods": 12,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "10-14-reachability_1",
+      "rep": 10,
+      "pods": 14,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "10-14-reachability_2",
+      "rep": 10,
+      "pods": 14,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "10-14-waypointing",
+      "rep": 10,
+      "pods": 14,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "10-14-all_properties",
+      "rep": 10,
+      "pods": 14,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "10-14-shared",
+      "rep": 10,
+      "pods": 14,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "10-16-reachability_1",
+      "rep": 10,
+      "pods": 16,
+      "block": "reachability_1",
+      "groups": [
+        "reachability_1"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "10-16-reachability_2",
+      "rep": 10,
+      "pods": 16,
+      "block": "reachability_2",
+      "groups": [
+        "reachability_2"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "10-16-waypointing",
+      "rep": 10,
+      "pods": 16,
+      "block": "waypointing",
+      "groups": [
+        "waypointing"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    },
+    {
+      "id": "10-16-all_properties",
+      "rep": 10,
+      "pods": 16,
+      "block": "all_properties",
+      "groups": [
+        "all_properties"
+      ],
+      "order": [
+        "lean",
+        "reference"
+      ]
+    },
+    {
+      "id": "10-16-shared",
+      "rep": 10,
+      "pods": 16,
+      "block": "shared",
+      "groups": [
+        "reachability_1",
+        "reachability_2",
+        "waypointing",
+        "all_properties"
+      ],
+      "order": [
+        "reference",
+        "lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "cpu": 4,
+  "seed": 2026122103,
+  "deep_programs": 48,
+  "deep_pairs": 192,
+  "unique_inputs": 739,
+  "holdout_draws": 1000,
+  "revision": "829d1847c18d77f40501fe4d988eec6e7867c94d",
+  "baseline_sha256": "a8fd579f4120d864dc346c024806a4da57dc9c59d3e2d5467a1971f4c7cdb339",
+  "candidate_sha256": "3ed1f71c8d6fa9a41bc99f780146fa2f953a2f2ff542d360f382b6474943d041",
+  "script_sha256": "f76de77795f0b6179f9b87f09f35a1d980a43e0389f59e111e8de66d6f2314a6",
+  "rules_sha256": "ce43cdbc1139b048163231b5fb93cbc0187d6becfe448a49e848e8a017de10f8",
+  "pairs_sha256": "b6be1023618209144af52cf194a5e809bcda2dd6f2d429c7e6b2919e090e0f48",
+  "stats": {
+    "holdout/baseline/default": [
+      1000,
+      0
+    ],
+    "holdout/candidate/default": [
+      1000,
+      0
+    ],
+    "holdout/baseline/no-opt": [
+      1000,
+      0
+    ],
+    "holdout/candidate/no-opt": [
+      1000,
+      0
+    ],
+    "deep/baseline/default": [
+      192,
+      0
+    ],
+    "deep/candidate/default": [
+      192,
+      0
+    ],
+    "deep/baseline/no-opt": [
+      192,
+      0
+    ],
+    "deep/candidate/no-opt": [
+      192,
+      0
+    ]
+  }
+}

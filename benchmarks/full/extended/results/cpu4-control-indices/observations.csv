@@ -1,0 +1,491 @@
+case,source,engine,sample,verdict,parse_ns,check_ns
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,reference,1,true,42733,650805081
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,symbolic,1,true,42749,694451676
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,katch,1,true,305822,1097693
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,regions,1,true,44576,14888843
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,baseline_regions,1,true,42878,14472498
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,symbolic,2,true,44004,685775292
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,katch,2,true,79929,3418976
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,regions,2,true,43397,13782679
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,baseline_regions,2,true,41920,14718410
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,reference,2,true,40920,462558023
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,katch,3,true,80581,2611911
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,regions,3,true,46756,15151684
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,baseline_regions,3,true,42801,14493357
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,reference,3,true,48848,465868711
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,symbolic,3,true,44199,684465949
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,regions,4,true,44863,13767770
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,baseline_regions,4,true,43524,14839866
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,reference,4,true,42237,481298113
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,symbolic,4,true,44478,670405869
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,katch,4,true,97040,2705231
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,baseline_regions,5,true,41777,29583111
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,reference,5,true,42498,539152812
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,symbolic,5,true,41807,677475809
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,katch,5,true,97431,2550589
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,regions,5,true,43027,15272448
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,reference,6,true,43068,488341886
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,symbolic,6,true,43319,678771612
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,katch,6,true,83597,1779451
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,regions,6,true,41682,14720332
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,baseline_regions,6,true,41287,14062323
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,symbolic,7,true,43957,666288064
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,katch,7,true,81432,3050621
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,regions,7,true,41731,14824713
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,baseline_regions,7,true,41405,14146600
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,reference,7,true,41834,461108044
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",reference,1,false,43889,341713030
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",symbolic,1,false,42621,262228603
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",katch,1,false,98338,135826
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",regions,1,false,44156,1043735
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",baseline_regions,1,false,43783,1061366
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",symbolic,2,false,43053,260329940
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",katch,2,false,3320392,130511
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",regions,2,false,44480,1073454
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",baseline_regions,2,false,43590,1086752
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",reference,2,false,42136,334323867
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",katch,3,false,140836,188039
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",regions,3,false,42816,1018048
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",baseline_regions,3,false,42521,1021618
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",reference,3,false,42301,330866923
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",symbolic,3,false,42400,254306379
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",regions,4,false,45766,1082631
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",baseline_regions,4,false,47694,1016324
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",reference,4,false,42433,330706012
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",symbolic,4,false,42585,253749324
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",katch,4,false,78540,117948
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",baseline_regions,5,false,43952,1133255
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",reference,5,false,43251,343369758
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",symbolic,5,false,43122,259985187
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",katch,5,false,85676,131191
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",regions,5,false,43797,1011845
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",reference,6,false,57353,339406458
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",symbolic,6,false,43213,258750057
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",katch,6,false,83276,182253
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",regions,6,false,42466,1013375
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",baseline_regions,6,false,42338,1021966
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",symbolic,7,false,42007,253636576
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",katch,7,false,1159255,202131
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",regions,7,false,42315,1011751
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",baseline_regions,7,false,47498,1018966
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",reference,7,false,43382,332448156
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,reference,1,true,41294,189109314
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,symbolic,1,true,42659,300055937
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,katch,1,true,375991,652887
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,regions,1,true,41598,9292311
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,baseline_regions,1,true,40913,9295022
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,symbolic,2,true,42047,308923347
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,katch,2,true,73752,3311960
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,regions,2,true,41648,3606869
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,baseline_regions,2,true,43806,3721668
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,reference,2,true,44261,196811330
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,katch,3,true,112839,1507500
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,regions,3,true,41538,3349694
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,baseline_regions,3,true,42720,3667306
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,reference,3,true,42931,194013272
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,symbolic,3,true,46396,301430394
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,regions,4,true,41731,3538778
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,baseline_regions,4,true,41484,3294753
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,reference,4,true,40390,188785719
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,symbolic,4,true,41322,300223740
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,katch,4,true,76771,463567
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,baseline_regions,5,true,40849,3243943
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,reference,5,true,40702,190018610
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,symbolic,5,true,41018,299102935
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,katch,5,true,73999,3468996
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,regions,5,true,40801,3221181
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,reference,6,true,41262,193240815
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,symbolic,6,true,42992,309648680
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,katch,6,true,76090,549829
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,regions,6,true,41950,3284041
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,baseline_regions,6,true,42913,3408782
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,symbolic,7,true,42190,307414400
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,katch,7,true,71703,3282600
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,regions,7,true,42831,3364101
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,baseline_regions,7,true,41449,3525365
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,reference,7,true,42505,193655223
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",reference,1,false,47270,198229559
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",symbolic,1,false,46939,166340191
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",katch,1,false,79090,154460
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",regions,1,false,47080,1036145
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",baseline_regions,1,false,47955,1130905
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",symbolic,2,false,49203,166606913
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",katch,2,false,77958,103798
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",regions,2,false,56086,1093047
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",baseline_regions,2,false,49164,1090529
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",reference,2,false,50324,197867844
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",katch,3,false,101752,139522
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",regions,3,false,50952,1138179
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",baseline_regions,3,false,46963,1057403
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",reference,3,false,47765,196643753
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",symbolic,3,false,49866,166839922
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",regions,4,false,47577,1071625
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",baseline_regions,4,false,47558,1048324
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",reference,4,false,47943,197965966
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",symbolic,4,false,47458,172626263
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",katch,4,false,80534,111060
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",baseline_regions,5,false,47881,1191366
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",reference,5,false,54356,203545803
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",symbolic,5,false,48987,170997605
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",katch,5,false,116026,162618
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",regions,5,false,47396,1049683
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",reference,6,false,48322,201450661
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",symbolic,6,false,48068,167832255
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",katch,6,false,76014,101802
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",regions,6,false,47719,1075872
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",baseline_regions,6,false,47606,1060783
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",symbolic,7,false,47610,167437859
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",katch,7,false,2638166,107292
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",regions,7,false,47477,1029243
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",baseline_regions,7,false,48929,1041831
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",reference,7,false,48684,197260151
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,reference,1,true,41838,376655292
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,symbolic,1,true,39587,444472852
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,katch,1,true,111818,3408071
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,regions,1,true,40243,9208877
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,baseline_regions,1,true,42752,8820407
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,symbolic,2,true,40463,454630743
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,katch,2,true,80833,2993755
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,regions,2,true,40780,9243395
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,baseline_regions,2,true,40853,9085743
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,reference,2,true,39499,389915276
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,katch,3,true,78078,3257813
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,regions,3,true,40458,17671676
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,baseline_regions,3,true,39748,8816006
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,reference,3,true,41336,377980576
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,symbolic,3,true,39873,443008383
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,regions,4,true,40720,8733973
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,baseline_regions,4,true,41077,9287569
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,reference,4,true,41404,375443827
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,symbolic,4,true,40902,447876171
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,katch,4,true,86118,2976776
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,baseline_regions,5,true,44354,9621866
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,reference,5,true,46048,391151907
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,symbolic,5,true,40298,456309962
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,katch,5,true,80522,553099
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,regions,5,true,40557,8962640
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,reference,6,true,50316,382152009
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,symbolic,6,true,39426,442283728
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,katch,6,true,97754,566672
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,regions,6,true,40593,8720859
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,baseline_regions,6,true,40284,8573021
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,symbolic,7,true,39380,442839778
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,katch,7,true,76001,3769644
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,regions,7,true,42130,8608449
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,baseline_regions,7,true,39518,9319496
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,reference,7,true,39993,379930938
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",reference,1,false,41290,311185688
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",symbolic,1,false,40994,312359719
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",katch,1,false,77818,4078441
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",regions,1,false,39863,2513728
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",baseline_regions,1,false,40881,2661025
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",symbolic,2,false,41136,302196888
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",katch,2,false,73845,264600
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",regions,2,false,39345,2484249
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",baseline_regions,2,false,40482,2428471
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",reference,2,false,41205,293383539
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",katch,3,false,78940,319165
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",regions,3,false,39196,2395436
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",baseline_regions,3,false,40177,2517703
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",reference,3,false,61150,295486088
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",symbolic,3,false,42354,301582351
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",regions,4,false,40679,2717381
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",baseline_regions,4,false,41335,2555113
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",reference,4,false,39704,293597874
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",symbolic,4,false,39925,304732460
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",katch,4,false,77540,314392
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",baseline_regions,5,false,39935,2722264
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",reference,5,false,39181,303391994
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",symbolic,5,false,40667,310387279
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",katch,5,false,74379,2818177
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",regions,5,false,39121,2394223
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",reference,6,false,39653,297931392
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",symbolic,6,false,41574,298998945
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",katch,6,false,78299,278418
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",regions,6,false,41744,2593219
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",baseline_regions,6,false,38777,2418126
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",symbolic,7,false,39942,305985488
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",katch,7,false,73813,237397
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",regions,7,false,39554,2559054
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",baseline_regions,7,false,39565,2425513
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",reference,7,false,39667,293933450
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,reference,1,true,33037,248550894
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,symbolic,1,true,33327,254267956
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,katch,1,true,85699,9684309
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,regions,1,true,33740,16051141
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,baseline_regions,1,true,36248,16620543
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,symbolic,2,true,32629,258032375
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,katch,2,true,66497,7853392
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,regions,2,true,32819,16747853
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,baseline_regions,2,true,33145,16787090
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,reference,2,true,33313,257538291
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,katch,3,true,65205,5168755
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,regions,3,true,33357,16833182
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,baseline_regions,3,true,34188,16746685
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,reference,3,true,33167,250688938
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,symbolic,3,true,33977,248615469
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,regions,4,true,31937,16130655
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,baseline_regions,4,true,32631,15508574
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,reference,4,true,39301,250090076
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,symbolic,4,true,34997,249425581
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,katch,4,true,828358,8684787
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,baseline_regions,5,true,33417,15680180
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,reference,5,true,33595,250626204
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,symbolic,5,true,32555,255577272
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,katch,5,true,62560,8112353
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,regions,5,true,34142,22030952
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,reference,6,true,33696,258666370
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,symbolic,6,true,32770,256293367
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,katch,6,true,62261,6616204
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,regions,6,true,33072,16500009
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,baseline_regions,6,true,32370,16153820
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,symbolic,7,true,36310,253696523
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,katch,7,true,68147,6707011
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,regions,7,true,32632,15712803
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,baseline_regions,7,true,32762,16494325
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,reference,7,true,33586,251804665
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",reference,1,false,31991,143851366
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",symbolic,1,false,31269,126831352
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",katch,1,false,82219,3203680
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",regions,1,false,31499,2862383
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",baseline_regions,1,false,33088,2851175
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",symbolic,2,false,31521,125881570
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",katch,2,false,59226,1302446
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",regions,2,false,30954,2827820
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",baseline_regions,2,false,31542,2770930
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",reference,2,false,32081,146370138
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",katch,3,false,59957,364903
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",regions,3,false,31534,2863322
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",baseline_regions,3,false,33501,2880770
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",reference,3,false,31081,142804212
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",symbolic,3,false,31941,129425362
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",regions,4,false,32383,2985482
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",baseline_regions,4,false,34116,2955530
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",reference,4,false,33296,149600131
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",symbolic,4,false,32002,133746072
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",katch,4,false,61356,2807057
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",baseline_regions,5,false,34356,2876988
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",reference,5,false,62755,147240637
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",symbolic,5,false,31722,130467536
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",katch,5,false,65135,2863144
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",regions,5,false,33070,3057200
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",reference,6,false,33000,146169767
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",symbolic,6,false,31271,127192677
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",katch,6,false,60035,437250
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",regions,6,false,31626,3709578
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",baseline_regions,6,false,32221,2786634
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",symbolic,7,false,31160,126735292
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",katch,7,false,59430,377739
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",regions,7,false,32356,2832887
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",baseline_regions,7,false,32698,3156552
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",reference,7,false,31484,143627162
+matrix-4-reorder,generated,reference,1,true,16881,3453596
+matrix-4-reorder,generated,symbolic,1,true,16764,4563417
+matrix-4-reorder,generated,katch,1,true,43945,309770
+matrix-4-reorder,generated,regions,1,true,18342,535003
+matrix-4-reorder,generated,baseline_regions,1,true,17981,646104
+matrix-4-reorder,generated,symbolic,2,true,21684,4615862
+matrix-4-reorder,generated,katch,2,true,42284,162242
+matrix-4-reorder,generated,regions,2,true,17353,529616
+matrix-4-reorder,generated,baseline_regions,2,true,16587,588126
+matrix-4-reorder,generated,reference,2,true,16347,3373746
+matrix-4-reorder,generated,katch,3,true,41911,2714681
+matrix-4-reorder,generated,regions,3,true,16513,531479
+matrix-4-reorder,generated,baseline_regions,3,true,17363,594467
+matrix-4-reorder,generated,reference,3,true,16438,3227516
+matrix-4-reorder,generated,symbolic,3,true,16954,4471630
+matrix-4-reorder,generated,regions,4,true,17360,556131
+matrix-4-reorder,generated,baseline_regions,4,true,16243,581833
+matrix-4-reorder,generated,reference,4,true,19361,3428858
+matrix-4-reorder,generated,symbolic,4,true,16733,4561098
+matrix-4-reorder,generated,katch,4,true,41326,195958
+matrix-4-reorder,generated,baseline_regions,5,true,17936,616099
+matrix-4-reorder,generated,reference,5,true,16994,3250645
+matrix-4-reorder,generated,symbolic,5,true,16876,4485691
+matrix-4-reorder,generated,katch,5,true,42286,165099
+matrix-4-reorder,generated,regions,5,true,17632,532663
+matrix-4-reorder,generated,reference,6,true,17836,3151048
+matrix-4-reorder,generated,symbolic,6,true,16658,4666170
+matrix-4-reorder,generated,katch,6,true,44670,175848
+matrix-4-reorder,generated,regions,6,true,19227,589474
+matrix-4-reorder,generated,baseline_regions,6,true,16557,578852
+matrix-4-reorder,generated,symbolic,7,true,22734,5693345
+matrix-4-reorder,generated,katch,7,true,71140,281066
+matrix-4-reorder,generated,regions,7,true,17001,547756
+matrix-4-reorder,generated,baseline_regions,7,true,17846,613971
+matrix-4-reorder,generated,reference,7,true,17701,3604964
+matrix-4-missing,generated,reference,1,false,21020,3922039
+matrix-4-missing,generated,symbolic,1,false,16160,3417907
+matrix-4-missing,generated,katch,1,false,352473,112052
+matrix-4-missing,generated,regions,1,false,17593,474281
+matrix-4-missing,generated,baseline_regions,1,false,17391,494641
+matrix-4-missing,generated,symbolic,2,false,22021,3711405
+matrix-4-missing,generated,katch,2,false,109095,105715
+matrix-4-missing,generated,regions,2,false,17807,501777
+matrix-4-missing,generated,baseline_regions,2,false,16829,476741
+matrix-4-missing,generated,reference,2,false,17085,4070741
+matrix-4-missing,generated,katch,3,false,42854,1910357
+matrix-4-missing,generated,regions,3,false,16667,435555
+matrix-4-missing,generated,baseline_regions,3,false,16686,518371
+matrix-4-missing,generated,reference,3,false,17829,3730341
+matrix-4-missing,generated,symbolic,3,false,16830,3332217
+matrix-4-missing,generated,regions,4,false,17487,487967
+matrix-4-missing,generated,baseline_regions,4,false,15766,477773
+matrix-4-missing,generated,reference,4,false,17060,3837069
+matrix-4-missing,generated,symbolic,4,false,15811,3498141
+matrix-4-missing,generated,katch,4,false,51944,165675
+matrix-4-missing,generated,baseline_regions,5,false,16172,471728
+matrix-4-missing,generated,reference,5,false,31289,4335390
+matrix-4-missing,generated,symbolic,5,false,16378,3340969
+matrix-4-missing,generated,katch,5,false,48313,98927
+matrix-4-missing,generated,regions,5,false,17735,440288
+matrix-4-missing,generated,reference,6,false,16460,3830643
+matrix-4-missing,generated,symbolic,6,false,15555,3432827
+matrix-4-missing,generated,katch,6,false,41658,95972
+matrix-4-missing,generated,regions,6,false,15561,429012
+matrix-4-missing,generated,baseline_regions,6,false,16564,490202
+matrix-4-missing,generated,symbolic,7,false,16209,3345560
+matrix-4-missing,generated,katch,7,false,39552,93404
+matrix-4-missing,generated,regions,7,false,15491,425691
+matrix-4-missing,generated,baseline_regions,7,false,17916,517483
+matrix-4-missing,generated,reference,7,false,21225,3661929
+matrix-8-reorder,generated,reference,1,true,27816,44853136
+matrix-8-reorder,generated,symbolic,1,true,27355,28225702
+matrix-8-reorder,generated,katch,1,true,689092,1016084
+matrix-8-reorder,generated,regions,1,true,27280,1389731
+matrix-8-reorder,generated,baseline_regions,1,true,39081,1859857
+matrix-8-reorder,generated,symbolic,2,true,27800,28635746
+matrix-8-reorder,generated,katch,2,true,65391,327934
+matrix-8-reorder,generated,regions,2,true,28248,1526816
+matrix-8-reorder,generated,baseline_regions,2,true,27305,1636286
+matrix-8-reorder,generated,reference,2,true,28369,43999511
+matrix-8-reorder,generated,katch,3,true,64065,297297
+matrix-8-reorder,generated,regions,3,true,28993,1418466
+matrix-8-reorder,generated,baseline_regions,3,true,33141,1751338
+matrix-8-reorder,generated,reference,3,true,31961,44933128
+matrix-8-reorder,generated,symbolic,3,true,27259,28677054
+matrix-8-reorder,generated,regions,4,true,33555,1377112
+matrix-8-reorder,generated,baseline_regions,4,true,28077,1638619
+matrix-8-reorder,generated,reference,4,true,28213,44463250
+matrix-8-reorder,generated,symbolic,4,true,27049,28787422
+matrix-8-reorder,generated,katch,4,true,62921,279117
+matrix-8-reorder,generated,baseline_regions,5,true,28722,1830216
+matrix-8-reorder,generated,reference,5,true,27573,43788479
+matrix-8-reorder,generated,symbolic,5,true,28113,28293327
+matrix-8-reorder,generated,katch,5,true,78098,277821
+matrix-8-reorder,generated,regions,5,true,27862,1422197
+matrix-8-reorder,generated,reference,6,true,27943,45325599
+matrix-8-reorder,generated,symbolic,6,true,28523,28600709
+matrix-8-reorder,generated,katch,6,true,64160,278346
+matrix-8-reorder,generated,regions,6,true,27269,1380215
+matrix-8-reorder,generated,baseline_regions,6,true,27292,1674727
+matrix-8-reorder,generated,symbolic,7,true,30812,28856881
+matrix-8-reorder,generated,katch,7,true,63661,322581
+matrix-8-reorder,generated,regions,7,true,65984,1613395
+matrix-8-reorder,generated,baseline_regions,7,true,29281,1686494
+matrix-8-reorder,generated,reference,7,true,31678,46381214
+matrix-8-missing,generated,reference,1,false,26510,52234764
+matrix-8-missing,generated,symbolic,1,false,27259,20928191
+matrix-8-missing,generated,katch,1,false,63970,293069
+matrix-8-missing,generated,regions,1,false,26791,1186332
+matrix-8-missing,generated,baseline_regions,1,false,27541,1396410
+matrix-8-missing,generated,symbolic,2,false,28767,20700937
+matrix-8-missing,generated,katch,2,false,62675,237781
+matrix-8-missing,generated,regions,2,false,29766,1258861
+matrix-8-missing,generated,baseline_regions,2,false,57580,1570646
+matrix-8-missing,generated,reference,2,false,27160,52427448
+matrix-8-missing,generated,katch,3,false,63906,247735
+matrix-8-missing,generated,regions,3,false,26631,1182908
+matrix-8-missing,generated,baseline_regions,3,false,29551,1553449
+matrix-8-missing,generated,reference,3,false,27012,52203259
+matrix-8-missing,generated,symbolic,3,false,29285,19783514
+matrix-8-missing,generated,regions,4,false,29099,1540954
+matrix-8-missing,generated,baseline_regions,4,false,27366,1448602
+matrix-8-missing,generated,reference,4,false,27751,51912017
+matrix-8-missing,generated,symbolic,4,false,27141,20393806
+matrix-8-missing,generated,katch,4,false,136826,294112
+matrix-8-missing,generated,baseline_regions,5,false,27066,1400037
+matrix-8-missing,generated,reference,5,false,27505,52743680
+matrix-8-missing,generated,symbolic,5,false,27817,19945989
+matrix-8-missing,generated,katch,5,false,65228,242880
+matrix-8-missing,generated,regions,5,false,30096,1197254
+matrix-8-missing,generated,reference,6,false,27733,50338478
+matrix-8-missing,generated,symbolic,6,false,27368,19941835
+matrix-8-missing,generated,katch,6,false,69412,261890
+matrix-8-missing,generated,regions,6,false,26619,1223858
+matrix-8-missing,generated,baseline_regions,6,false,27581,1400136
+matrix-8-missing,generated,symbolic,7,false,27872,20188504
+matrix-8-missing,generated,katch,7,false,69469,240751
+matrix-8-missing,generated,regions,7,false,27968,1175422
+matrix-8-missing,generated,baseline_regions,7,false,27029,1550015
+matrix-8-missing,generated,reference,7,false,27381,50400074
+matrix-16-reorder,generated,reference,1,true,52285,924633981
+matrix-16-reorder,generated,symbolic,1,true,49433,243178036
+matrix-16-reorder,generated,katch,1,true,136899,1610913
+matrix-16-reorder,generated,regions,1,true,52457,6795071
+matrix-16-reorder,generated,baseline_regions,1,true,50141,7972777
+matrix-16-reorder,generated,symbolic,2,true,52121,240511952
+matrix-16-reorder,generated,katch,2,true,158269,1091542
+matrix-16-reorder,generated,regions,2,true,49241,6216312
+matrix-16-reorder,generated,baseline_regions,2,true,52344,8296723
+matrix-16-reorder,generated,reference,2,true,51391,957394872
+matrix-16-reorder,generated,katch,3,true,184849,937686
+matrix-16-reorder,generated,regions,3,true,49562,6195292
+matrix-16-reorder,generated,baseline_regions,3,true,50598,8495675
+matrix-16-reorder,generated,reference,3,true,50675,935999091
+matrix-16-reorder,generated,symbolic,3,true,49287,233267213
+matrix-16-reorder,generated,regions,4,true,51504,6736879
+matrix-16-reorder,generated,baseline_regions,4,true,51468,8647548
+matrix-16-reorder,generated,reference,4,true,52983,951238048
+matrix-16-reorder,generated,symbolic,4,true,49864,235814266
+matrix-16-reorder,generated,katch,4,true,2599084,866441
+matrix-16-reorder,generated,baseline_regions,5,true,49664,8001256
+matrix-16-reorder,generated,reference,5,true,49526,928714258
+matrix-16-reorder,generated,symbolic,5,true,51097,233283020
+matrix-16-reorder,generated,katch,5,true,134094,870845
+matrix-16-reorder,generated,regions,5,true,53878,6320861
+matrix-16-reorder,generated,reference,6,true,50647,944393392
+matrix-16-reorder,generated,symbolic,6,true,49609,238119093
+matrix-16-reorder,generated,katch,6,true,119165,865922
+matrix-16-reorder,generated,regions,6,true,51363,6777060
+matrix-16-reorder,generated,baseline_regions,6,true,51041,8175926
+matrix-16-reorder,generated,symbolic,7,true,51395,232778918
+matrix-16-reorder,generated,katch,7,true,124447,969366
+matrix-16-reorder,generated,regions,7,true,49364,6897919
+matrix-16-reorder,generated,baseline_regions,7,true,55165,7967437
+matrix-16-reorder,generated,reference,7,true,50184,921297258
+matrix-16-missing,generated,reference,1,false,48934,1056025927
+matrix-16-missing,generated,symbolic,1,false,50023,172970760
+matrix-16-missing,generated,katch,1,false,123332,1239156
+matrix-16-missing,generated,regions,1,false,50884,6069591
+matrix-16-missing,generated,baseline_regions,1,false,104989,7831738
+matrix-16-missing,generated,symbolic,2,false,49009,175137447
+matrix-16-missing,generated,katch,2,false,118499,1200497
+matrix-16-missing,generated,regions,2,false,53951,6136349
+matrix-16-missing,generated,baseline_regions,2,false,51983,7353259
+matrix-16-missing,generated,reference,2,false,64959,1032786881
+matrix-16-missing,generated,katch,3,false,188488,1308156
+matrix-16-missing,generated,regions,3,false,49874,5605660
+matrix-16-missing,generated,baseline_regions,3,false,49967,7857757
+matrix-16-missing,generated,reference,3,false,49131,1073017126
+matrix-16-missing,generated,symbolic,3,false,52017,173712529
+matrix-16-missing,generated,regions,4,false,48779,6046840
+matrix-16-missing,generated,baseline_regions,4,false,49565,7827124
+matrix-16-missing,generated,reference,4,false,49217,1037269928
+matrix-16-missing,generated,symbolic,4,false,49896,170563150
+matrix-16-missing,generated,katch,4,false,118346,1216965
+matrix-16-missing,generated,baseline_regions,5,false,53503,7344226
+matrix-16-missing,generated,reference,5,false,48613,1041149722
+matrix-16-missing,generated,symbolic,5,false,51012,176062390
+matrix-16-missing,generated,katch,5,false,123521,1240201
+matrix-16-missing,generated,regions,5,false,51644,5733419
+matrix-16-missing,generated,reference,6,false,51834,1050795441
+matrix-16-missing,generated,symbolic,6,false,50019,169864917
+matrix-16-missing,generated,katch,6,false,113283,1158068
+matrix-16-missing,generated,regions,6,false,48996,5609046
+matrix-16-missing,generated,baseline_regions,6,false,49238,7248783
+matrix-16-missing,generated,symbolic,7,false,50377,169267168
+matrix-16-missing,generated,katch,7,false,118829,1156370
+matrix-16-missing,generated,regions,7,false,48580,5609181
+matrix-16-missing,generated,baseline_regions,7,false,51271,8316805
+matrix-16-missing,generated,reference,7,false,49209,1045902474

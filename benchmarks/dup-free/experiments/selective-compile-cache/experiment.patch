@@ -1,0 +1,21 @@
+--- a/packages/NetKATLean/NetKATLean/Core/SPP.lean
++++ b/packages/NetKATLean/NetKATLean/Core/SPP.lean
+@@ -1962,8 +1962,17 @@
+     else none
+   | p, q => fusedGuardedWrite p q
+ 
++-- Identity and drop have constant-size compilations and need no arena entry.
++private def trivialPolicy : Policy d n → Bool
++  | .drop | .id => true
++  | _ => false
++
++def compileWithSelectiveMemo (p : Policy d n) (run : Unit → M n (Cert (Semantics p))) :
++    M n (Cert (Semantics p)) :=
++  if trivialPolicy p then run () else memoCompile p run
++
+ def compile (p : Policy d n) : M n (Cert (Semantics p)) :=
+-  memoCompile p fun _ =>
++  compileWithSelectiveMemo p fun _ =>
+     match p with
+     | .drop => pure (empty n d)
+     | .id => ident n d

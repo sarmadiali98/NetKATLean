@@ -1,0 +1,14 @@
+diff --git a/src/automata.ml b/src/automata.ml
+index 6611923..6692294 100644
+--- a/src/automata.ml
++++ b/src/automata.ml
+@@ -459 +459 @@ module Create = struct
+-            if TInt.exists (fun (i,_) -> i = 0) us then
++            if final_loop && TInt.exists (fun (i,_) -> i = 0) us then
+diff --git a/src/fdd.ml b/src/fdd.ml
+index 7d51507..83fb4c6 100644
+--- a/src/fdd.ml
++++ b/src/fdd.ml
+@@ -538 +538 @@ let rules x =
+-	let rules_o1 = fall_through_elim (remove_without_state rules) in
++	let rules_o1 = fall_through_elim rules in

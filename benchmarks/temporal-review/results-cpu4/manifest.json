@@ -1,0 +1,23 @@
+{
+  "cpu": 4,
+  "revision": "829d1847c18d77f40501fe4d988eec6e7867c94d",
+  "input_sha256": "58130d9b326e7b1e507d596741e6d0cde7a5f32c1d7b55616edb93acf72d3a7c",
+  "runner_sha256": "56196583665b97dcd174abbedce6720535fe15bda8d56b95e48d023f97530406",
+  "tools": {
+    "upstream": {
+      "compiler": "9c1c3495e0c32f922830df8e8bcf8cc9c5410782f096c4caf8157954f1d9a89f",
+      "automaton_probe": "615df900ec969b7a7e8c82bbfa314b164d6f05688cce23791150c547f3213b89",
+      "rules_probe": "9ecf529a29e6ce4a17337c364651d2b530df76946d3cacf3099ae29d392c4084"
+    },
+    "two_changes": {
+      "compiler": "a8fd579f4120d864dc346c024806a4da57dc9c59d3e2d5467a1971f4c7cdb339",
+      "automaton_probe": "e92a6c5c2a1e7d169411d03e89ca69e841dc27207b766491d62e166f900f53bf",
+      "rules_probe": "a3a2212507e2e6acc45d1b6d554efc6e3298977cd585f3cae09f45e24d9477be"
+    },
+    "coverage": {
+      "compiler": "3ed1f71c8d6fa9a41bc99f780146fa2f953a2f2ff542d360f382b6474943d041",
+      "automaton_probe": "f99c593c9aa409c98778f8ffcff3efa1d827667adf2b0ff2bcae5d2ad497a2ba",
+      "rules_probe": "868cb73357887fa194bee3e3bdf8e04b80905ebe15549cc85539fe5bc5cf68e7"
+    }
+  }
+}

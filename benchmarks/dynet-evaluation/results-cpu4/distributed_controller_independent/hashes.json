@@ -1,0 +1,7 @@
+{
+  "reference.stderr": "a7aee4b6d355583183d24f3a1df4861d9da421cc6ac1234c5991fd2928d83888",
+  "lean.stderr": "731739bd083dd3511e03b51d532c27ac0c45b48d4884d76d81a06cbc8c0fe534",
+  "reference.stdout": "1898c3a3ff2340730a52519b7fc9d35c6a603ac1ddbcad4c16bfacd2ec02cc1a",
+  "lean.jsonl": "38442d5a035295db94e53cf34ebc6bf1e3e0c6fbff8ba8353ea6d5784daded05",
+  "distributed_controller_independent.json": "bddf46c004fa5924d868677d9f22dd38503fa2744a01aa2688204c411972349c"
+}

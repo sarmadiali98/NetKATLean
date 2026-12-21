@@ -1,0 +1,20 @@
+{
+  "CoverageTest.ml": "05b30b73ef9bc83a51b2537f2d9c1f6b5c825e12159571a8e99baa9460adabb1",
+  "README.md": "dbfc20dd306d7bca1f7c9e956b532b59be9b1bca983354200faf4cef9bb72264",
+  "audit.py": "c7c6eafc609339d786012dcef7d4b0d61dd77ac9b83e2af20d9c44e5c1e2e3ed",
+  "build.py": "ed0e08f7a82be36dec6b316ca1d41c110647785024c345a867bab249a0e9c6f1",
+  "campaign-cpu4/manifest.json": "897f5a5c6e13f6c5ba0009c915e1f3fe0e06d22c0d81689883eb77efa7b71c77",
+  "campaign-cpu4/pairs.jsonl.gz": "b6be1023618209144af52cf194a5e809bcda2dd6f2d429c7e6b2919e090e0f48",
+  "campaign-cpu4/rules.jsonl.gz": "ce43cdbc1139b048163231b5fb93cbc0187d6becfe448a49e848e8a017de10f8",
+  "campaign.py": "f76de77795f0b6179f9b87f09f35a1d980a43e0389f59e111e8de66d6f2314a6",
+  "coverage-experiment.patch": "e4039678631faed7221120356ff9103c5a0be597c99b3cf20c611deb1dc89085",
+  "input.tkat": "58130d9b326e7b1e507d596741e6d0cde7a5f32c1d7b55616edb93acf72d3a7c",
+  "reproduce.py": "56196583665b97dcd174abbedce6720535fe15bda8d56b95e48d023f97530406",
+  "results-cpu4/coverage-stages.txt": "92b666a6d6fd5f7c6e1d0fc805a2893896698f3e5fe9c077843682b711d688b8",
+  "results-cpu4/coverage-tests.txt": "bdb24706b7214a07c1e0d69818690f24ed9baf48ce9bf6da254c90b36d8fd931",
+  "results-cpu4/manifest.json": "8cc273aafa0db76715255a28fc6df6922266cc9e0e7118e969e3cbc5fec1a766",
+  "results-cpu4/observations.json": "440fcb6f9fb2c78917ead3166edf9bb39eb989462c2e70d1c485338d7ba572f9",
+  "results-cpu4/two_changes-stages.txt": "b85854f3f0410473dad7e623ae37a179e9d77e49110be438752d8406629a6da0",
+  "results-cpu4/upstream-stages.txt": "3de0d5855a784e5745b373a4bcc46d0596aabef3ef80030dcec39017c3ca6e6a",
+  "test_audit.py": "aff656edd845d47e82246416a7b30b4c88e1644d03400335db6730fb2466a993"
+}

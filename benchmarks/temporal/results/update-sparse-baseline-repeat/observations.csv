@@ -1,0 +1,16 @@
+case,sample,verdict,checker_ns
+current,0,true,7946921
+current,1,true,7948961
+current,2,true,8357123
+previous,0,true,137403315
+previous,1,true,136324637
+previous,2,true,136444753
+ever,0,true,669752192
+ever,1,true,681914835
+ever,2,true,659116589
+missing-waypoint,0,false,131688527
+missing-waypoint,1,false,131156913
+missing-waypoint,2,false,131429581
+previous-two-fields,0,true,829169971
+previous-two-fields,1,true,834579806
+previous-two-fields,2,true,829106154

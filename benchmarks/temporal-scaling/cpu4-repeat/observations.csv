@@ -1,0 +1,13 @@
+case,mode,width,nodes,compile_ns,check_ns,safe,peak_rss_kib
+one,baseline,8,1,9338,676265,false,88996
+one,shared,2,1,2729,194218,false,88916
+two,baseline,32,3,82540,16392405,false,88132
+two,shared,2,3,2636,221758,false,88484
+three,baseline,128,5,674593,976797101,false,90672
+three,shared,2,5,4222,255853,false,88184
+previous,baseline,128,5119,9500387,3729760523,false,94096
+previous,shared,4,159,71568,3233956,false,88956
+previous-miss,baseline,16,637,586395,27036093,true,87812
+previous-miss,shared,4,157,71712,1797715,true,88400
+loop,baseline,8,318,233549,23411106,false,90568
+loop,shared,2,78,20367,926942,false,88200

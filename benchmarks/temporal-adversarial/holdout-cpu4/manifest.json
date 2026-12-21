@@ -1,0 +1,13 @@
+{
+  "seed": 2026122101,
+  "cases": 1000,
+  "cpu": 4,
+  "revision": "829d1847c18d77f40501fe4d988eec6e7867c94d",
+  "patch_sha256": "7387b31d29647143350668db1daa6dc022086683e79585c1f274162c37a7a3fd",
+  "binary_sha256": "610a0b8a31d12616177af3c3d8c0bab668d6d2db75530d8d1b746de772de510a",
+  "script_sha256": "8b395bfc82e90f175601ba69e7017014f8c2dcb7e71b03e38d5b4a760a25e180",
+  "generator_sha256": "8cd1541e1fc6e6831a9c296e6a65a4afb11ac13177045424e5c49476d908d7da",
+  "observations_sha256": "2a968a0c6f17c1a6d5f377c8225f3242c4a45a712a140e5c1329de153119aad8",
+  "observations": 2000,
+  "mismatches": 0
+}

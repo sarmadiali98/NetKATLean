@@ -1,0 +1,61 @@
+--- a/packages/NetKATLean/NetKATLean/Full/RegionSearch.lean
++++ b/packages/NetKATLean/NetKATLean/Full/RegionSearch.lean
+@@ -114,13 +114,6 @@
+       fun he => (SPP.sparseEmpty_eq_true _).mp he _ _ h
+     exact ⟨_,List.mem_filterMap.mpr ⟨(key,t),hm,by simp [nonempty]⟩,h⟩
+ 
+-def novelty (seen xs : Store Key d n) : Store Key d n :=
+-  noveltyUsing (atKey seen) xs
+-
+-theorem decode_novelty (anchor : Pkt d n) (seen xs : Store Key d n) :
+-    decode anchor (novelty seen xs) = decode anchor xs \ decode anchor seen :=
+-  decode_noveltyUsing anchor seen xs _ (eval_atKey anchor seen)
+-
+ theorem decode_append (anchor : Pkt d n) (xs ys : Store Key d n) :
+     decode anchor (xs ++ ys) = decode anchor xs ∪ decode anchor ys := by
+   ext ⟨key,y⟩
+@@ -227,6 +220,34 @@
+       let value : {v : Value // v = build key} := ⟨build key,rfl⟩
+       (value,⟨key,value⟩ :: cache)
+ 
++private def noveltyCached (seen : Store Key d n) :
++    Store Key d n → Cache (atKey seen) → Store Key d n × Cache (atKey seen)
++  | [], cache => ([],cache)
++  | (key,t) :: rest, cache =>
++    let (value,cache) := fetch (atKey seen) key cache
++    let r := combine true t value.val
++    let (next,cache) := noveltyCached seen rest cache
++    (if SPP.sparseEmpty d r then next else (key,r) :: next, cache)
++
++private theorem noveltyCached_eq (seen xs : Store Key d n) (cache : Cache (atKey seen)) :
++    (noveltyCached seen xs cache).1 = noveltyUsing (atKey seen) xs := by
++  induction xs generalizing cache with
++  | nil => rfl
++  | cons entry rest ih =>
++    obtain ⟨key,t⟩ := entry
++    simp only [noveltyCached, (fetch (atKey seen) key cache).1.property]
++    rw [ih]
++    simp only [noveltyUsing, List.filterMap_cons]
++    split <;> rfl
++
++def novelty (seen xs : Store Key d n) : Store Key d n :=
++  (noveltyCached seen xs []).1
++
++theorem decode_novelty (anchor : Pkt d n) (seen xs : Store Key d n) :
++    decode anchor (novelty seen xs) = decode anchor xs \ decode anchor seen := by
++  rw [novelty, noveltyCached_eq]
++  exact decode_noveltyUsing anchor seen xs _ (eval_atKey anchor seen)
++
+ private structure DiagramMemoEntry (op : SPP.D n d → SPP.D n d → SPP.D n d) where
+   tag : UInt64
+   operands : SPP.D n d × SPP.D n d
+@@ -458,7 +479,8 @@
+       rw [if_pos ok] at spec
+       have nextEq : next = step (fun key => edges (build key)) frontier := Option.some.inj spec
+       simp only [checkCached, result, nextEq, explore, exploreGrouped, exploreGroupedWith, id_eq]
+-      let fresh := novelty (seen ++ frontier) (step (fun key => edges (build key)) frontier)
++      simp only [novelty, noveltyCached_eq]
++      let fresh := noveltyUsing (atKey (seen ++ frontier)) (step (fun key => edges (build key)) frontier)
+       change (seen.all good && (fresh.isEmpty ||
+         checkCached build prepare accept edges fuel (seen ++ frontier) fresh cache' state')) =
+         (if fresh.isEmpty then seen ++ frontier else

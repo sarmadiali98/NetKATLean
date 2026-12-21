@@ -1,0 +1,35 @@
+{
+  "archive_sha256": "4a98fbe1d463ebe9e1cdca9821fd2e45335968f0a9c3fbbde386d0041f3111e8",
+  "inputs": {
+    "distributed_controller_independent.json": "bddf46c004fa5924d868677d9f22dd38503fa2744a01aa2688204c411972349c",
+    "distributed_controller_synchronized.json": "8962b7efb85a36ad823a233428a255e99d0bccff1320308bca8f0d6854cd8b38",
+    "fattree_6_pods_all_properties.json": "ceba82e263fd51196c9b4e40103621680484a580c7d10621ae8ebbf6ed7f00ee",
+    "fattree_6_pods_reachability_1.json": "ef2c05350271b32f0f3be729b4e8ba5b795991107cda01161821be9a95c27ed3",
+    "fattree_6_pods_reachability_2.json": "2f48a5d008158bdbd93987569fddccc655880ead775fea254928f862f7c62cb8",
+    "fattree_6_pods_waypointing.json": "56ac4db317bb9686d1b5407c9b1e8e86665a793bffcc17f36c730d7889021e6d",
+    "stateful_firewall.json": "958f3cf6625249f460d3eb6d537ef675ef10b388003143f89914489ec40b0e9f"
+  },
+  "source_files": {
+    "LICENSE": "70c9fa8c1380f3faa7476f52569acb1caad0354f541e487ea681dcb2ee290c96",
+    "README.md": "d55c5f98759923a527a725c909876dc3437664b5607c7653c99a400bd6d40a30",
+    "benchmarks/distributed_controller.py": "85902d8a04184b3adbddcfde600276cef66de7aabd1c676585a239d724eb5d62",
+    "benchmarks/distributed_controller_independent.json": "bddf46c004fa5924d868677d9f22dd38503fa2744a01aa2688204c411972349c",
+    "benchmarks/distributed_controller_synchronized.json": "8962b7efb85a36ad823a233428a255e99d0bccff1320308bca8f0d6854cd8b38",
+    "benchmarks/fattree.py": "d7b6d8cf8f17470310e6eea4cdc2b2c9f770e6d884eb5155322111b1ca52a38d",
+    "benchmarks/stateful_firewall.json": "958f3cf6625249f460d3eb6d537ef675ef10b388003143f89914489ec40b0e9f",
+    "benchmarks/util.py": "34a8e0cd39e0c7f8298d514c83621c7217e16507f252d4420ef4d29608a20cf6",
+    "dnk.py": "47c2b64e6f60b15bd6a7aa512a01770ce06de15d470e73100c73f0959b22b43b",
+    "install.sh": "a076eb968fcdc7d510bab7176d8a4dc7fe26f1b6e6086769e3737a6fcef5486a",
+    "paper.pdf": "ff45fde9b93b934f1875beef2dd7de204a32e39b390e952104d7873191042945",
+    "run_fattree.sh": "34469958c0a369dcf1506287650277fd26ea686214e8eb48202df6ae35b074b8",
+    "run_test.sh": "a94b7decea7d1ba392632b735dfc046342db086b8195adf0f98a2eff06e56a2f",
+    "src/maude/dnk.maude": "26377650ce168970e8daae2d0dcde31627ddb21612412cd9cc740b079390cbb6",
+    "src/maude/preprocess.maude": "2170804b860b662c06041ed71b5e810f0b77ccf45c9bf0d89096ffda941e6202",
+    "src/python/dynetkat.py": "7f224f2d2113e6705c4e9d35f1c134a9419467e956d48c75c13de877ac95824d",
+    "src/python/maude_parser.py": "0e20792aadabdc7b4d1670f175b71451a95d868e63e74ef684bca70e90591a76",
+    "src/python/netkat_parser.py": "6f0d5577f0ccee34c3a47a011742a959d505f85fb86bf0a92886162fb2f017d4",
+    "src/python/preprocess.py": "e66ecd15450844c1754a5f1d41d3fe436f9504e5bee467d9902cc8a25e660b1a",
+    "src/python/util.py": "edb38ba9762d7abb8b856d4c2a2ee273c48bcc0a22dfc00b7f13909ce4aeea10"
+  },
+  "source_revision": "1c6bd422377853378c7516a7875009fcfb5ba881"
+}

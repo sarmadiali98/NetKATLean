@@ -1,0 +1,134 @@
+--- a/packages/NetKATLean/NetKATLean/Full/SilentSquare.lean
++++ b/packages/NetKATLean/NetKATLean/Full/SilentSquare.lean
+@@ -34,6 +34,78 @@
+     Matrix Key d n :=
+   matrix.map fun (key,r) => (key,nonempty (group (step (row matrix) r)))
+ 
++private abbrev ProductMemo (d n : Nat) := RegionSearch.CompositionMemo d n
++
++private def productsMemo (seed : SPP.D n d) :
++    Store Key d n → ProductMemo d n → Store Key d n × ProductMemo d n
++  | [], memo => ([], memo)
++  | (key,t) :: rest, memo =>
++    let (value, memo) := RegionSearch.memoDiagram RegionSearch.image seed t memo
++    let (next, memo) := productsMemo seed rest memo
++    ((key, value.val) :: next, memo)
++
++private theorem productsMemo_eq (seed : SPP.D n d) (xs : Store Key d n)
++    (memo : ProductMemo d n) :
++    (productsMemo seed xs memo).1 = xs.map (fun (key,t) => (key, RegionSearch.image seed t)) := by
++  induction xs generalizing memo with
++  | nil => rfl
++  | cons entry rest ih =>
++    obtain ⟨key,t⟩ := entry
++    change (key, (RegionSearch.memoDiagram RegionSearch.image seed t memo).1.val) ::
++      (productsMemo seed rest (RegionSearch.memoDiagram RegionSearch.image seed t memo).2).1 = _
++    rw [(RegionSearch.memoDiagram RegionSearch.image seed t memo).1.property, ih]
++    rfl
++
++private def stepMemo (transitions : Key → Store Key d n) :
++    Store Key d n → ProductMemo d n → Store Key d n × ProductMemo d n
++  | [], memo => ([], memo)
++  | (key,t) :: rest, memo =>
++    let (first, memo) := productsMemo t (transitions key) memo
++    let (next, memo) := stepMemo transitions rest memo
++    (first ++ next, memo)
++
++private theorem stepMemo_eq (transitions : Key → Store Key d n) (xs : Store Key d n)
++    (memo : ProductMemo d n) : (stepMemo transitions xs memo).1 = step transitions xs := by
++  induction xs generalizing memo with
++  | nil => rfl
++  | cons entry rest ih =>
++    obtain ⟨key,t⟩ := entry
++    change (productsMemo t (transitions key) memo).1 ++
++      (stepMemo transitions rest (productsMemo t (transitions key) memo).2).1 = _
++    rw [productsMemo_eq, ih]
++    rfl
++
++private def squareMemoRows (group : Store Key d n → Store Key d n)
++    (matrix : Matrix Key d n) :
++    Matrix Key d n → ProductMemo d n → Matrix Key d n × ProductMemo d n
++  | [], memo => ([], memo)
++  | (key,r) :: rest, memo =>
++    let (products, memo) := stepMemo (row matrix) r memo
++    let (next, memo) := squareMemoRows group matrix rest memo
++    ((key, nonempty (group products)) :: next, memo)
++
++private theorem squareMemoRows_eq (group : Store Key d n → Store Key d n)
++    (matrix rows : Matrix Key d n) (memo : ProductMemo d n) :
++    (squareMemoRows group matrix rows memo).1 =
++      rows.map (fun (key,r) => (key, nonempty (group (step (row matrix) r)))) := by
++  induction rows generalizing memo with
++  | nil => rfl
++  | cons entry rest ih =>
++    obtain ⟨key,r⟩ := entry
++    change (key, nonempty (group (stepMemo (row matrix) r memo).1)) ::
++      (squareMemoRows group matrix rest (stepMemo (row matrix) r memo).2).1 = _
++    rw [stepMemo_eq, ih]
++    rfl
++
++private def squareMemo (group : Store Key d n → Store Key d n)
++    (matrix : Matrix Key d n) (memo : ProductMemo d n) : Matrix Key d n × ProductMemo d n :=
++  squareMemoRows group matrix matrix memo
++
++private theorem squareMemo_eq (group : Store Key d n → Store Key d n)
++    (matrix : Matrix Key d n) (memo : ProductMemo d n) :
++    (squareMemo group matrix memo).1 = square group matrix :=
++  squareMemoRows_eq group matrix matrix memo
++
+ private theorem row_map (f : Store Key d n → Store Key d n) (empty : f [] = [])
+     (matrix : Matrix Key d n) (key : Key) :
+     row (matrix.map fun (k,r) => (k,f r)) key = f (row matrix key) := by
+@@ -71,6 +143,34 @@
+       let next := square group matrix
+       if next = matrix then matrix else power group fuel next
+ 
++private def powerMemo (group : Store Key d n → Store Key d n) :
++    Nat → Matrix Key d n → ProductMemo d n → Matrix Key d n
++  | 0, matrix, _ => matrix
++  | fuel+1, matrix, memo =>
++    let (next, memo) := squareMemo group matrix memo
++    if next = matrix then matrix else powerMemo group fuel next memo
++
++private theorem powerMemo_eq (group : Store Key d n → Store Key d n)
++    (fuel : Nat) (matrix : Matrix Key d n) (memo : ProductMemo d n) :
++    powerMemo group fuel matrix memo = power group fuel matrix := by
++  induction fuel generalizing matrix memo with
++  | zero => rfl
++  | succ fuel ih =>
++    simp only [powerMemo, power]
++    rw [squareMemo_eq]
++    split
++    · rfl
++    · exact ih _ _
++
++/-- Reuse exact products across rows and rounds of one matrix closure. -/
++def powerShared (group : Store Key d n → Store Key d n) (fuel : Nat)
++    (matrix : Matrix Key d n) : Matrix Key d n :=
++  powerMemo group fuel matrix RegionSearch.emptyCompositionMemo
++
++theorem powerShared_eq (group : Store Key d n → Store Key d n) (fuel : Nat)
++    (matrix : Matrix Key d n) : powerShared group fuel matrix = power group fuel matrix :=
++  powerMemo_eq group fuel matrix _
++
+ theorem apply_power (group : Store Key d n → Store Key d n) (empty : group [] = [])
+     (group_correct : ∀ x xs, decode x (group xs) = decode x xs)
+     (fuel : Nat) (matrix : Matrix Key d n) (s : Finset (Key × Pkt d n)) :
+--- a/packages/NetKATLean/NetKATLean/Full/Symbolic.lean
++++ b/packages/NetKATLean/NetKATLean/Full/Symbolic.lean
+@@ -702,13 +702,13 @@
+   let row := fun c => (RegionSearch.fetch graph c table).1.val
+   have row_eq : row = graph := funext fun c => (RegionSearch.fetch graph c table).1.property
+   if h : prefersIndexedSquaring edges then
+-    let closure := SilentSquare.power groupRelations (squaringRounds e)
++    let closure := SilentSquare.powerShared groupRelations (squaringRounds e)
+       (baseMatrix controls row)
+     ⟨fun cs memo => (⟨applyClosed controls closure cs, by
+       have h : prefersSilentSquaring e = true :=
+         (prefersIndexedSquaring_eq e).symm.trans h
+       unfold closure
+-      rw [row_eq]
++      rw [SilentSquare.powerShared_eq, row_eq]
+       simp only [silentRelations, h, if_true]
+       rfl⟩, memo)⟩
+   else

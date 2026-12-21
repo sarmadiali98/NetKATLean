@@ -1,0 +1,3 @@
+case,sample,verdict,checker_ns
+flip-previous,0,true,156698875
+flip-nested,0,true,737860218

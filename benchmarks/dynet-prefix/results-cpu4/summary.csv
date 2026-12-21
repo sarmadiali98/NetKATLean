@@ -1,0 +1,13 @@
+case,verdict,samples,lean_median_ns,katch_median_ns
+independent-writes,true,15,35183,528590
+dependent-writes,false,15,31824,179447
+guard-commutation,true,15,68055,387779
+guard-distribution,true,15,63897,286387
+cycle-unfold,true,15,105860,421315
+cycle-delete,false,15,66211,259608
+guarded-cycle,true,15,105540,333952
+parallel-fields,true,15,179722,494158
+same-final,true,15,61668,193684
+different-field,false,15,51984,99637
+empty-loop,true,15,29335,63661
+loop-guard,true,15,114986,176866

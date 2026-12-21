@@ -1,0 +1,26 @@
+--- a/packages/NetKATLean/NetKATLean/Core/SPP.lean
++++ b/packages/NetKATLean/NetKATLean/Core/SPP.lean
+@@ -2134,7 +2134,7 @@
+     else
+       let left := view a (x 0)
+       let right := view b (x 0)
+-      (keys left ++ keys right).all fun j =>
++      (keys left ++ (keys right).filter (fun j => !(keys left).contains j)).all fun j =>
+         sameOutputSet k (Fin.tail x) (get j left) (get j right)
+ 
+ private theorem sameOutputSet_iff (x : Pkt k n) (a b : D n k) :
+@@ -2158,7 +2158,13 @@
+           have equal := h (y 0) (List.mem_append_left _ (present ha))
+           exact (congrFun equal (Fin.tail y)).mp ha
+         · intro hb
+-          have equal := h (y 0) (List.mem_append_right _ (present hb))
++          have member : y 0 ∈ keys (view b (x 0)) := present hb
++          have included : y 0 ∈ keys (view a (x 0)) ++
++              (keys (view b (x 0))).filter (fun j => !(keys (view a (x 0))).contains j) := by
++            by_cases h : y 0 ∈ keys (view a (x 0))
++            · exact List.mem_append_left _ h
++            · exact List.mem_append_right _ (List.mem_filter.mpr ⟨member, by simpa using h⟩)
++          have equal := h (y 0) included
+           exact (congrFun equal (Fin.tail y)).mpr hb
+       · intro h j _
+         funext y

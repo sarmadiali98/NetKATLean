@@ -1,0 +1,68 @@
+{
+  "katch_commit": "1af6d337bd45d3d95a32efd89b32fbdd76ee7efa",
+  "jar_sha256": "4a72cf8cc93ac31f5cb91d6dc4d6315d9e3175007fd5a1395c0909834a25f68e",
+  "lean_executable_sha256": "1317ad72793448d6a7eebab466fae4b6d220151ca53be71a8effb098bbf54a9f",
+  "java": "openjdk version \"25.0.5.1\" 2026-11-17\nOpenJDK Runtime Environment (build 25.0.5.1+2-1-26.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 25.0.5.1+2-1-26.04.1-Ubuntu, mixed mode, sharing)",
+  "lean": "leanprover/lean4:v4.19.0",
+  "cpu": 4,
+  "host": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "cpu_model": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           39 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  6\nOn-line CPU(s) list:                     0-5\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) i5-8500 CPU @ 3.00GHz\nCPU family:                              6\nModel:                                   158\nThread(s) per core:                      1\nCore(s) per socket:                      6\nSocket(s):                               1\nStepping:                                10\nCPU(s) scaling MHz:                      95%\nCPU max MHz:                             4100.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                6000.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb pti ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp md_clear flush_l1d arch_capabilities\nL1d cache:                               192 KiB (6 instances)\nL1i cache:                               192 KiB (6 instances)\nL2 cache:                                1.5 MiB (6 instances)\nL3 cache:                                9 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-5\nVulnerability Gather data sampling:      Vulnerable\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             KVM: Mitigation: VMX unsupported\nVulnerability L1tf:                      Mitigation; PTE Inversion\nVulnerability Mds:                       Mitigation; Clear CPU buffers; SMT disabled\nVulnerability Meltdown:                  Mitigation; PTI\nVulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT disabled\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Mitigation; IBRS\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; IBRS; IBPB conditional; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Mitigation; Microcode\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Mitigation; TSX disabled\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace",
+  "engines": [
+    "reference",
+    "symbolic",
+    "katch",
+    "regions"
+  ],
+  "warmup_per_case_katch": 150,
+  "samples_per_engine_case": 7,
+  "workload": [
+    {
+      "case": "diamond-reorder",
+      "source": "independent topology",
+      "sha256": "4046d6c38d63a916fc28f4186879fb878088b795bd18f8bc1c6ecec66e63e396",
+      "expected": true
+    },
+    {
+      "case": "diamond-erase",
+      "source": "independent topology",
+      "sha256": "8e47ddbed13bea2a9147b785e47a844992d3a0b6175faa5d9d688ca1de8cf516",
+      "expected": false
+    },
+    {
+      "case": "ring-reorder",
+      "source": "independent topology",
+      "sha256": "be246d3f8d218e8e8f23d38c80f25f6144b1b29595a867b6837b0d32e1158193",
+      "expected": true
+    },
+    {
+      "case": "ring-erase",
+      "source": "independent topology",
+      "sha256": "c5341cbc04fe77e326c6e2675f2521b014b34fb63ae8d143152ad12f01642c9a",
+      "expected": false
+    },
+    {
+      "case": "fat-tree-reorder",
+      "source": "independent topology",
+      "sha256": "ee0962561fa8fa62217776fc66bbae639bd2cb1072a88fdf63e7e44d6262ad04",
+      "expected": true
+    },
+    {
+      "case": "fat-tree-erase",
+      "source": "independent topology",
+      "sha256": "8db76110a4ee7a282bdba432bceccf594ba15f84045af7b25f5fc50e25bb597a",
+      "expected": false
+    },
+    {
+      "case": "failover-reorder",
+      "source": "independent topology",
+      "sha256": "7914527d5a98c1326548ad6e340e0a9a902210656fb185b80135b201d760209b",
+      "expected": true
+    },
+    {
+      "case": "failover-erase",
+      "source": "independent topology",
+      "sha256": "5e479589df7996127a86399ec5c1439b4ee7f9ef8e4b4355eb2f8a2efca9ff1f",
+      "expected": false
+    }
+  ]
+}

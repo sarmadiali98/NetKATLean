@@ -1,0 +1,1 @@
+pt<-0;dup;(-(ever(src=10.0.0.2/32)) and last(-(pt=1)));pt<-accept

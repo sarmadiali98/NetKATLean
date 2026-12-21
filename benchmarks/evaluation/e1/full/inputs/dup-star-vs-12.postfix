@@ -1,0 +1,4 @@
+1
+2
+test:0:0 test:0:1 union dup star seq
+test:0:0 test:0:1 union one dup one dup one dup one dup one dup one dup one dup one dup one dup one dup one dup one dup one seq union seq union seq union seq union seq union seq union seq union seq union seq union seq union seq union seq union seq

@@ -1,0 +1,19 @@
+{
+  "cpu": 4,
+  "rounds": 3,
+  "checks_per_process": 3,
+  "binaries": {
+    "baseline": "66fdaf716eecf72197a19f885c054616c336e7c19761c2bf206bb1478c88f556",
+    "A": "abb1af25c1d3fdd307672e7638ce398de64833dbb5054846bb4a43a595843128",
+    "B": "726cd43a6c39700a538d140eccb701cf1d3c7f56d249e949aabeb0cc4472a7eb",
+    "C": "308e902bcc34c3b840f6f4f069f155e2496c1d2913e71be4e5b0f0b52e817edd",
+    "AB": "72faecc7b0235de0c529f1f4513c346824160a8c76388c13c12e9aff169c8af6",
+    "AC": "9a844fdb35ed0d526114058b6fd501a043fee87839ab1fccf364dd4ffbc38325"
+  },
+  "patches": {
+    "A": "fingerprint-equality",
+    "B": "uniform-row",
+    "C": "packet-set-keys"
+  },
+  "input_lock": "benchmarks/dup-free/results/spp-frozen-384/corpus.json"
+}

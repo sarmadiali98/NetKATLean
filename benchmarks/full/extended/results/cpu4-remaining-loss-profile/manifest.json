@@ -1,0 +1,30 @@
+{
+  "cpu": 4,
+  "samples_per_case": 320,
+  "sampled_checks": 2900,
+  "breakpoint_checks": 3,
+  "binary_sha256": "40ae74636623c726730c10aff92dd0714a8c82a92226d0eb39b50e7fcf7825c6",
+  "input_cases": [
+    {
+      "case": "fuzz100k-214",
+      "source": "nkpl/tests/fuzz100k.nkpl:214",
+      "sha256": "c6f0751ae789fc9fc7b94b94ffe63d6b95c18edc781691f373b812d6f3e0f9a3",
+      "expected": true
+    },
+    {
+      "case": "matrix-16-reorder",
+      "source": "generated",
+      "sha256": "9f5c113b3937f57415e0dec1755b0263a93210574786caad3134653b783d4ced",
+      "expected": true
+    },
+    {
+      "case": "matrix-16-missing",
+      "source": "generated",
+      "sha256": "b3a843f4ba131e2b4966f5692b5ed516458385d1218739e5141b78763cc99cb6",
+      "expected": false
+    }
+  ],
+  "source_manifest_sha256": "1dfdaaf123711f8e416843e2fca72b545299928b6ea1f8dda327ed727071c9b6",
+  "input_manifest_sha256": "4a670f438aa32939a9832012e9691ec53d7bfb88095719c52fc79521912bc1d0",
+  "gdb": "GNU gdb (Ubuntu 17.1-2ubuntu1) 17.1"
+}

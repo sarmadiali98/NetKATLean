@@ -1,0 +1,4 @@
+4
+4
+test:0:0 test:0:1 union test:0:2 test:0:3 union union test:1:0 test:1:1 union test:1:2 test:1:3 union union seq test:2:0 test:2:1 union test:2:2 test:2:3 union union test:3:0 test:3:1 union test:3:2 test:3:3 union union seq seq test:0:0 not:0:0 set:0:1 seq union test:1:0 not:1:0 set:1:1 seq union seq test:2:0 not:2:0 set:2:1 seq union test:3:0 not:3:0 set:3:1 seq union seq seq seq
+test:0:0 test:0:1 union test:0:2 test:0:3 union union test:1:0 test:1:1 union test:1:2 test:1:3 union union seq test:2:0 test:2:1 union test:2:2 test:2:3 union union test:3:0 test:3:1 union test:3:2 test:3:3 union union seq seq test:3:0 not:3:0 set:3:1 seq union test:2:0 not:2:0 set:2:1 seq union seq test:1:0 not:1:0 set:1:1 seq union test:0:0 not:0:0 set:0:1 seq union seq seq seq

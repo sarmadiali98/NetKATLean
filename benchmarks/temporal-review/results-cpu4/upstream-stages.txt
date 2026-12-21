@@ -1,0 +1,35 @@
+raw
+=====================================================
+rule: [pt=1,src=167772162/32]
+[pt=1,src=167772162/32]  ==>  drop
+rule: [pt=1,state=2]
+[pt=1,state=2]           ==>  {{pt<-accept}}
+rule: [pt=1]
+[pt=1]                   ==>  drop
+rule: [src=167772162/32]
+[src=167772162/32]       ==>  drop
+rule: [state=1]
+[state=1]                ==>  {{state<-2,pt<-0}}
+rule: [state=2]
+[state=2]                ==>  {{pt<-accept}}
+rule: []
+[]                       ==>  drop
+=====================================================
+optimized-1
+=========================
+rule: [state=1]
+[state=1]  ==>  {{state<-2,pt<-0}}
+rule: [state=2]
+[state=2]  ==>  {{pt<-accept}}
+rule: []
+[]         ==>  drop
+=========================
+optimized-2
+=========================
+rule: [state=1]
+[state=1]  ==>  {{state<-2,pt<-0}}
+rule: [state=2]
+[state=2]  ==>  {{pt<-accept}}
+rule: []
+[]         ==>  drop
+=========================

@@ -1,0 +1,4 @@
+1
+14
+test:0:1 test:0:13 set:0:12 seq test:0:12 set:0:9 seq union test:0:11 set:0:10 seq test:0:10 set:0:10 seq union union test:0:9 set:0:10 seq test:0:8 set:0:9 seq union test:0:7 set:0:12 seq test:0:6 set:0:7 seq union union union test:0:5 set:0:2 seq test:0:4 set:0:13 seq union test:0:3 set:0:12 seq test:0:2 set:0:11 seq union union test:0:1 set:0:12 seq test:0:0 set:0:12 seq union union union star seq test:0:10 seq
+zero

@@ -1,0 +1,23 @@
+diff --git a/src/automata.ml b/src/automata.ml
+index 6611923..6692294 100644
+--- a/src/automata.ml
++++ b/src/automata.ml
+@@ -459 +459 @@ module Create = struct
+-            if TInt.exists (fun (i,_) -> i = 0) us then
++            if final_loop && TInt.exists (fun (i,_) -> i = 0) us then
+diff --git a/src/fdd.ml b/src/fdd.ml
+index 7d51507..ddbe2f7 100644
+--- a/src/fdd.ml
++++ b/src/fdd.ml
+@@ -475,4 +475,4 @@ let overlaps_value fv1 fv2 =
+-let is_applicable_to fvs1 fvs2 = 
+-	List.for_all (fun fv -> 
+-		List.for_all (fun fv' -> 
+-			compare_field fv fv' <> 0 || subsumes_value fv' fv) fvs1) fvs2
++let is_applicable_to required observed =
++    List.for_all (fun fv ->
++        List.exists (fun fv' ->
++            compare_field fv fv' = 0 && subsumes_value fv fv') observed) required
+@@ -538 +538 @@ let rules x =
+-	let rules_o1 = fall_through_elim (remove_without_state rules) in
++	let rules_o1 = fall_through_elim rules in

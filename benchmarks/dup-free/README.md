@@ -126,7 +126,12 @@ python3 benchmarks/dup-free/guard_sensitivity.py /tmp/netkat-bench-results \
   /tmp/netkat-bench-guard-sensitivity
 ```
 
-Use an available CPU on the reproduction host. The plot script requires
+Use an available CPU on the reproduction host. On WSL or Linux VMs, the
+CPU frequency interface may be absent or unreadable. The runner records
+`unavailable` for the governor in that case and still pins both engines
+with `taskset`. No runner patch is needed. Record virtualization when
+reporting timings since guest affinity does not ensure a dedicated host core.
+The plot script requires
 Matplotlib. The harness records executable, source, and input hashes,
 toolchain versions, command lines, configuration, raw observations and
 per-process logs. Timeouts are recorded even if no verdict was emitted.

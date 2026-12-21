@@ -1,0 +1,306 @@
+[
+  {
+    "variant": "upstream",
+    "mode": "default",
+    "ingress": [
+      0,
+      1
+    ],
+    "source_accepts": false,
+    "automaton_accepts": false,
+    "rules_accepts": true,
+    "rules": "=========================\n[state=1]  ==>  {{state<-2,pt<-0}}\n[state=2]  ==>  {{pt<-accept}}\n[]         ==>  drop\n=========================\n",
+    "first_matches": [
+      {
+        "packet": {
+          "src": "167772161/32",
+          "pt": "1",
+          "state": "1"
+        },
+        "index": 0,
+        "predicate": {
+          "state": "1"
+        },
+        "actions": [
+          {
+            "state": "2",
+            "pt": "0"
+          }
+        ]
+      },
+      {
+        "packet": {
+          "src": "167772161/32",
+          "pt": "0",
+          "state": "2"
+        },
+        "index": 1,
+        "predicate": {
+          "state": "2"
+        },
+        "actions": [
+          {
+            "pt": "accept"
+          }
+        ]
+      }
+    ],
+    "compiler_exit": 0,
+    "compiler_stdout": "rule: [state=1]\nrule: [state=2]\nrule: []\n",
+    "compiler_stderr": "",
+    "probe_exit": 0,
+    "probe_stderr": "",
+    "stages_exit": 0,
+    "stages_stderr": ""
+  },
+  {
+    "variant": "upstream",
+    "mode": "no-opt",
+    "ingress": [
+      0,
+      1
+    ],
+    "source_accepts": false,
+    "automaton_accepts": false,
+    "rules_accepts": false,
+    "rules": "=====================================================================\n[pt=1,src=167772162/32,state=1]  ==>  {{state<-4,pt<-0}}\n[pt=1,src=167772162/32]          ==>  drop\n[pt=1,state=1]                   ==>  {{state<-2,pt<-0}}\n[pt=1,state=3]                   ==>  {{pt<-accept}}\n[pt=1]                           ==>  drop\n[src=167772162/32,state=1]       ==>  {{state<-5,pt<-0}}\n[src=167772162/32]               ==>  drop\n[state=1]                        ==>  {{state<-3,pt<-0}}\n[state=3]                        ==>  {{pt<-accept}}\n[]                               ==>  drop\n=====================================================================\n",
+    "first_matches": [
+      {
+        "packet": {
+          "src": "167772161/32",
+          "pt": "1",
+          "state": "1"
+        },
+        "index": 2,
+        "predicate": {
+          "pt": "1",
+          "state": "1"
+        },
+        "actions": [
+          {
+            "state": "2",
+            "pt": "0"
+          }
+        ]
+      },
+      {
+        "packet": {
+          "src": "167772161/32",
+          "pt": "0",
+          "state": "2"
+        },
+        "index": 9,
+        "predicate": {},
+        "actions": []
+      }
+    ],
+    "compiler_exit": 0,
+    "compiler_stdout": "rule: [pt=1,src=167772162/32,state=1]\nrule: [pt=1,src=167772162/32]\nrule: [pt=1,state=1]\nrule: [pt=1,state=3]\nrule: [pt=1]\nrule: [src=167772162/32,state=1]\nrule: [src=167772162/32]\nrule: [state=1]\nrule: [state=3]\nrule: []\n",
+    "compiler_stderr": "",
+    "probe_exit": 0,
+    "probe_stderr": "",
+    "stages_exit": 0,
+    "stages_stderr": ""
+  },
+  {
+    "variant": "two_changes",
+    "mode": "default",
+    "ingress": [
+      0,
+      1
+    ],
+    "source_accepts": false,
+    "automaton_accepts": false,
+    "rules_accepts": true,
+    "rules": "=====================================================\n[pt=1,src=167772162/32]  ==>  drop\n[pt=1,state=2]           ==>  {{pt<-accept}}\n[src=167772162/32]       ==>  drop\n[state=1]                ==>  {{state<-2,pt<-0}}\n[state=2]                ==>  {{pt<-accept}}\n[]                       ==>  drop\n=====================================================\n",
+    "first_matches": [
+      {
+        "packet": {
+          "src": "167772161/32",
+          "pt": "1",
+          "state": "1"
+        },
+        "index": 3,
+        "predicate": {
+          "state": "1"
+        },
+        "actions": [
+          {
+            "state": "2",
+            "pt": "0"
+          }
+        ]
+      },
+      {
+        "packet": {
+          "src": "167772161/32",
+          "pt": "0",
+          "state": "2"
+        },
+        "index": 4,
+        "predicate": {
+          "state": "2"
+        },
+        "actions": [
+          {
+            "pt": "accept"
+          }
+        ]
+      }
+    ],
+    "compiler_exit": 0,
+    "compiler_stdout": "rule: [pt=1,src=167772162/32]\nrule: [pt=1,state=2]\nrule: [src=167772162/32]\nrule: [state=1]\nrule: [state=2]\nrule: []\n",
+    "compiler_stderr": "",
+    "probe_exit": 0,
+    "probe_stderr": "",
+    "stages_exit": 0,
+    "stages_stderr": ""
+  },
+  {
+    "variant": "two_changes",
+    "mode": "no-opt",
+    "ingress": [
+      0,
+      1
+    ],
+    "source_accepts": false,
+    "automaton_accepts": false,
+    "rules_accepts": false,
+    "rules": "=====================================================================\n[pt=1,src=167772162/32,state=1]  ==>  {{state<-4,pt<-0}}\n[pt=1,src=167772162/32]          ==>  drop\n[pt=1,state=1]                   ==>  {{state<-2,pt<-0}}\n[pt=1,state=3]                   ==>  {{pt<-accept}}\n[pt=1]                           ==>  drop\n[src=167772162/32,state=1]       ==>  {{state<-5,pt<-0}}\n[src=167772162/32]               ==>  drop\n[state=1]                        ==>  {{state<-3,pt<-0}}\n[state=3]                        ==>  {{pt<-accept}}\n[]                               ==>  drop\n=====================================================================\n",
+    "first_matches": [
+      {
+        "packet": {
+          "src": "167772161/32",
+          "pt": "1",
+          "state": "1"
+        },
+        "index": 2,
+        "predicate": {
+          "pt": "1",
+          "state": "1"
+        },
+        "actions": [
+          {
+            "state": "2",
+            "pt": "0"
+          }
+        ]
+      },
+      {
+        "packet": {
+          "src": "167772161/32",
+          "pt": "0",
+          "state": "2"
+        },
+        "index": 9,
+        "predicate": {},
+        "actions": []
+      }
+    ],
+    "compiler_exit": 0,
+    "compiler_stdout": "rule: [pt=1,src=167772162/32,state=1]\nrule: [pt=1,src=167772162/32]\nrule: [pt=1,state=1]\nrule: [pt=1,state=3]\nrule: [pt=1]\nrule: [src=167772162/32,state=1]\nrule: [src=167772162/32]\nrule: [state=1]\nrule: [state=3]\nrule: []\n",
+    "compiler_stderr": "",
+    "probe_exit": 0,
+    "probe_stderr": "",
+    "stages_exit": 0,
+    "stages_stderr": ""
+  },
+  {
+    "variant": "coverage",
+    "mode": "default",
+    "ingress": [
+      0,
+      1
+    ],
+    "source_accepts": false,
+    "automaton_accepts": false,
+    "rules_accepts": false,
+    "rules": "=====================================================\n[pt=1,src=167772162/32]  ==>  drop\n[pt=1,state=2]           ==>  {{pt<-accept}}\n[pt=1]                   ==>  drop\n[src=167772162/32]       ==>  drop\n[state=1]                ==>  {{state<-2,pt<-0}}\n[state=2]                ==>  {{pt<-accept}}\n[]                       ==>  drop\n=====================================================\n",
+    "first_matches": [
+      {
+        "packet": {
+          "src": "167772161/32",
+          "pt": "1",
+          "state": "1"
+        },
+        "index": 2,
+        "predicate": {
+          "pt": "1"
+        },
+        "actions": []
+      },
+      {
+        "packet": {
+          "src": "167772161/32",
+          "pt": "0",
+          "state": "2"
+        },
+        "index": 5,
+        "predicate": {
+          "state": "2"
+        },
+        "actions": [
+          {
+            "pt": "accept"
+          }
+        ]
+      }
+    ],
+    "compiler_exit": 0,
+    "compiler_stdout": "rule: [pt=1,src=167772162/32]\nrule: [pt=1,state=2]\nrule: [pt=1]\nrule: [src=167772162/32]\nrule: [state=1]\nrule: [state=2]\nrule: []\n",
+    "compiler_stderr": "",
+    "probe_exit": 0,
+    "probe_stderr": "",
+    "stages_exit": 0,
+    "stages_stderr": ""
+  },
+  {
+    "variant": "coverage",
+    "mode": "no-opt",
+    "ingress": [
+      0,
+      1
+    ],
+    "source_accepts": false,
+    "automaton_accepts": false,
+    "rules_accepts": false,
+    "rules": "=====================================================================\n[pt=1,src=167772162/32,state=1]  ==>  {{state<-4,pt<-0}}\n[pt=1,src=167772162/32]          ==>  drop\n[pt=1,state=1]                   ==>  {{state<-2,pt<-0}}\n[pt=1,state=3]                   ==>  {{pt<-accept}}\n[pt=1]                           ==>  drop\n[src=167772162/32,state=1]       ==>  {{state<-5,pt<-0}}\n[src=167772162/32]               ==>  drop\n[state=1]                        ==>  {{state<-3,pt<-0}}\n[state=3]                        ==>  {{pt<-accept}}\n[]                               ==>  drop\n=====================================================================\n",
+    "first_matches": [
+      {
+        "packet": {
+          "src": "167772161/32",
+          "pt": "1",
+          "state": "1"
+        },
+        "index": 2,
+        "predicate": {
+          "pt": "1",
+          "state": "1"
+        },
+        "actions": [
+          {
+            "state": "2",
+            "pt": "0"
+          }
+        ]
+      },
+      {
+        "packet": {
+          "src": "167772161/32",
+          "pt": "0",
+          "state": "2"
+        },
+        "index": 9,
+        "predicate": {},
+        "actions": []
+      }
+    ],
+    "compiler_exit": 0,
+    "compiler_stdout": "rule: [pt=1,src=167772162/32,state=1]\nrule: [pt=1,src=167772162/32]\nrule: [pt=1,state=1]\nrule: [pt=1,state=3]\nrule: [pt=1]\nrule: [src=167772162/32,state=1]\nrule: [src=167772162/32]\nrule: [state=1]\nrule: [state=3]\nrule: []\n",
+    "compiler_stderr": "",
+    "probe_exit": 0,
+    "probe_stderr": "",
+    "stages_exit": 0,
+    "stages_stderr": ""
+  }
+]

@@ -1,0 +1,15 @@
+case,source,equivalent,reference_median_ns,symbolic_median_ns,katch_median_ns,regions_median_ns,baseline_regions_median_ns
+fuzz100k-144,nkpl/tests/fuzz100k.nkpl:144,True,484722291,682396518,1903611,4042886,3986751
+fuzz100k-144-erase-dup,"nkpl/tests/fuzz100k.nkpl:144, generated right operand",False,345126210,259735841,122254,1031625,1064566
+fuzz100k-199,nkpl/tests/fuzz100k.nkpl:199,True,197130952,305722049,713439,2542629,2578254
+fuzz100k-199-erase-dup,"nkpl/tests/fuzz100k.nkpl:199, generated right operand",False,205904475,169114612,110862,1076116,1160077
+fuzz100k-209,nkpl/tests/fuzz100k.nkpl:209,True,390284094,456697624,2952071,4751152,5062272
+fuzz100k-209-erase-dup,"nkpl/tests/fuzz100k.nkpl:209, generated right operand",False,308439874,306792191,262272,1967857,1950205
+fuzz100k-214,nkpl/tests/fuzz100k.nkpl:214,True,256399141,255784443,5639865,11423198,11338372
+fuzz100k-214-erase-dup,"nkpl/tests/fuzz100k.nkpl:214, generated right operand",False,147263212,130769270,563079,2702051,2783043
+matrix-4-reorder,generated,True,3410077,4659058,224487,554841,567813
+matrix-4-missing,generated,False,3878988,3248001,100638,442627,483386
+matrix-8-reorder,generated,True,46741914,29001181,297236,1490407,1426178
+matrix-8-missing,generated,False,52233041,20471497,241938,1238184,1275896
+matrix-16-reorder,generated,True,953120102,240122104,869624,6625314,6650672
+matrix-16-missing,generated,False,1074592325,171796682,1107198,6186930,6135281

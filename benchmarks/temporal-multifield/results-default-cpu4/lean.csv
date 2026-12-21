@@ -1,0 +1,13 @@
+case,accepted,checker_ns
+current-both,true,15839568
+current-miss,false,40461419
+previous-other-field,true,31389568
+previous-old-port,true,54346107
+previous-miss,false,58284437
+nested-history,true,764275148
+ever-cross-field,true,20611550466
+ever-never,false,20093644030
+same-write,true,30848740
+branch-correlation,false,276015129
+loop-cross-field,true,3019995609
+negative-history,true,723986246

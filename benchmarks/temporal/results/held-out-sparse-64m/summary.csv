@@ -1,0 +1,8 @@
+case,samples,median_ns
+flip-previous,3,153790262
+flip-nested,3,707848019
+flip-conjunction,3,75029475273
+flip-loop-ever,3,1096481501
+flip-loop-missing,3,427852726
+swap-previous,3,817517407
+swap-initial,3,140839713

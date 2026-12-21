@@ -1,0 +1,49 @@
+--- a/packages/NetKATLean/NetKATLean/Core/SPP.lean
++++ b/packages/NetKATLean/NetKATLean/Core/SPP.lean
+@@ -1984,20 +1984,24 @@
+         change _ = (y = Function.update x f v)
+         simp [funext_iff,Function.update_apply]⟩
+     | .union p q => do
+-      let terms := unionTerms p (unionTerms q [])
+-      let ds ← compileUnionTerms terms fun term member => do
+-        have smaller : sizeOf term < sizeOf (NetKAT.union p q) := by
+-          rcases unionTerms_size p (unionTerms q []) term member with h|h
+-          · simp only [NetKAT.union.sizeOf_spec]; omega
+-          · rcases unionTerms_size q [] term h with h|h
++      if sameTerm : p = q then
++        let a ← compile p
++        return ⟨a.val,by rw [a.property]; funext x y; simp [Semantics, ← sameTerm]⟩
++      else
++        let terms := unionTerms p (unionTerms q [])
++        let ds ← compileUnionTerms terms fun term member => do
++          have smaller : sizeOf term < sizeOf (NetKAT.union p q) := by
++            rcases unionTerms_size p (unionTerms q []) term member with h|h
+             · simp only [NetKAT.union.sizeOf_spec]; omega
+-            · simp at h
+-        compile term
+-      let t ← compileDiagramUnion ds.val
+-      return ⟨t.val,by
+-        rw [t.property,ds.property]
+-        funext x y; apply propext
+-        simp [terms,unionTerms_sem,Semantics]⟩
++            · rcases unionTerms_size q [] term h with h|h
++              · simp only [NetKAT.union.sizeOf_spec]; omega
++              · simp at h
++          compile term
++        let t ← compileDiagramUnion ds.val
++        return ⟨t.val,by
++          rw [t.property,ds.property]
++          funext x y; apply propext
++          simp [terms,unionTerms_sem,Semantics]⟩
+     | .seq p (.star q) => do seqStar p q (← compile p) (← compile q)
+     | .seq p q =>
+       match if n = 3 then fusedSmallSequence p q else none with
+@@ -2010,7 +2014,7 @@
+     | .star p => do star p (← compile p)
+ 
+ termination_by sizeOf p
+-decreasing_by all_goals first | exact smaller | (simp only [NetKAT.seq.sizeOf_spec,NetKAT.star.sizeOf_spec]; omega)
++decreasing_by all_goals first | exact smaller | (simp only [NetKAT.union.sizeOf_spec,NetKAT.seq.sizeOf_spec,NetKAT.star.sizeOf_spec]; omega)
+ 
+ -- An absent output key denotes rejection, so emptiness only needs to
+ -- visit the output keys actually stored in each input row.

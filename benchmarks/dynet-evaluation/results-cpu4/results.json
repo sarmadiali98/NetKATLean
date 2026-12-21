@@ -1,0 +1,302 @@
+[
+  {
+    "input": "stateful_firewall.json",
+    "packet": "int_to_ext",
+    "index": 0,
+    "lean": true,
+    "reference": true,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "stateful_firewall.json",
+    "packet": "int_to_ext",
+    "index": 1,
+    "lean": true,
+    "reference": true,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "stateful_firewall.json",
+    "packet": "ext_to_int",
+    "index": 0,
+    "lean": false,
+    "reference": false,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "stateful_firewall.json",
+    "packet": "ext_to_int",
+    "index": 1,
+    "lean": true,
+    "reference": true,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "distributed_controller_independent.json",
+    "packet": "H3_to_H2",
+    "index": 0,
+    "lean": false,
+    "reference": false,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "distributed_controller_independent.json",
+    "packet": "H3_to_H2",
+    "index": 1,
+    "lean": true,
+    "reference": true,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "distributed_controller_independent.json",
+    "packet": "H1_to_H4",
+    "index": 0,
+    "lean": false,
+    "reference": false,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "distributed_controller_independent.json",
+    "packet": "H1_to_H4",
+    "index": 1,
+    "lean": true,
+    "reference": true,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "distributed_controller_synchronized.json",
+    "packet": "H3_to_H2",
+    "index": 0,
+    "lean": false,
+    "reference": false,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "distributed_controller_synchronized.json",
+    "packet": "H3_to_H2",
+    "index": 1,
+    "lean": false,
+    "reference": false,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "distributed_controller_synchronized.json",
+    "packet": "H1_to_H4",
+    "index": 0,
+    "lean": false,
+    "reference": false,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "distributed_controller_synchronized.json",
+    "packet": "H1_to_H4",
+    "index": 1,
+    "lean": false,
+    "reference": false,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "fattree_6_pods_reachability_1.json",
+    "packet": "0",
+    "index": 0,
+    "lean": true,
+    "reference": true,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "fattree_6_pods_reachability_1.json",
+    "packet": "0",
+    "index": 1,
+    "lean": true,
+    "reference": true,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "fattree_6_pods_reachability_1.json",
+    "packet": "0",
+    "index": 2,
+    "lean": true,
+    "reference": true,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "fattree_6_pods_reachability_1.json",
+    "packet": "0",
+    "index": 3,
+    "lean": true,
+    "reference": true,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "fattree_6_pods_reachability_2.json",
+    "packet": "1",
+    "index": 0,
+    "lean": false,
+    "reference": false,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "fattree_6_pods_reachability_2.json",
+    "packet": "1",
+    "index": 1,
+    "lean": false,
+    "reference": false,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "fattree_6_pods_reachability_2.json",
+    "packet": "1",
+    "index": 2,
+    "lean": false,
+    "reference": false,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "fattree_6_pods_reachability_2.json",
+    "packet": "1",
+    "index": 3,
+    "lean": false,
+    "reference": false,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "fattree_6_pods_waypointing.json",
+    "packet": "2",
+    "index": 0,
+    "lean": true,
+    "reference": true,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "fattree_6_pods_all_properties.json",
+    "packet": "0",
+    "index": 0,
+    "lean": true,
+    "reference": true,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "fattree_6_pods_all_properties.json",
+    "packet": "0",
+    "index": 1,
+    "lean": true,
+    "reference": true,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "fattree_6_pods_all_properties.json",
+    "packet": "0",
+    "index": 2,
+    "lean": true,
+    "reference": true,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "fattree_6_pods_all_properties.json",
+    "packet": "0",
+    "index": 3,
+    "lean": true,
+    "reference": true,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "fattree_6_pods_all_properties.json",
+    "packet": "1",
+    "index": 0,
+    "lean": false,
+    "reference": false,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "fattree_6_pods_all_properties.json",
+    "packet": "1",
+    "index": 1,
+    "lean": false,
+    "reference": false,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "fattree_6_pods_all_properties.json",
+    "packet": "1",
+    "index": 2,
+    "lean": false,
+    "reference": false,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "fattree_6_pods_all_properties.json",
+    "packet": "1",
+    "index": 3,
+    "lean": false,
+    "reference": false,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  },
+  {
+    "input": "fattree_6_pods_all_properties.json",
+    "packet": "2",
+    "index": 0,
+    "lean": true,
+    "reference": true,
+    "reference_status": "observed",
+    "diagnostic": null,
+    "reference_exit": 0
+  }
+]

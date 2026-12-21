@@ -1,0 +1,65 @@
+{
+  "seed": 202612201,
+  "cases": 200,
+  "cpu": 4,
+  "native_revision": "829d1847c18d77f40501fe4d988eec6e7867c94d",
+  "native_sha256": "9c1c3495e0c32f922830df8e8bcf8cc9c5410782f096c4caf8157954f1d9a89f",
+  "probe_sha256": "615df900ec969b7a7e8c82bbfa314b164d6f05688cce23791150c547f3213b89",
+  "sources_sha256": {
+    "benchmarks/temporal-adversarial/collect.py": "8cd1541e1fc6e6831a9c296e6a65a4afb11ac13177045424e5c49476d908d7da",
+    "benchmarks/temporal-adversarial/NativeMultiProbe.ml": "749f23613e57c941f4c4e72a8068b45ba719316119b20b4a340e89ff75c6a9db",
+    "benchmarks/temporal-multifield/cases.py": "4b4fd7a49d6d8cebe84f740eef1b9fade4343cc0fdbdf1e39ad2d7c124a9a0bf",
+    "benchmarks/temporal-multifield/run.py": "03a9d7055668029384ae6e4f16de4f822905b06f10df1af0dfadaca972548e28"
+  },
+  "disagreements": [
+    {
+      "case": 87,
+      "mode": "default",
+      "expected": true,
+      "native": false,
+      "automaton": false
+    },
+    {
+      "case": 87,
+      "mode": "no-opt",
+      "expected": true,
+      "native": false,
+      "automaton": false
+    },
+    {
+      "case": 179,
+      "mode": "default",
+      "expected": false,
+      "native": true,
+      "automaton": false
+    },
+    {
+      "case": 186,
+      "mode": "default",
+      "expected": true,
+      "native": false,
+      "automaton": false
+    },
+    {
+      "case": 186,
+      "mode": "no-opt",
+      "expected": true,
+      "native": false,
+      "automaton": false
+    },
+    {
+      "case": 189,
+      "mode": "default",
+      "expected": false,
+      "native": true,
+      "automaton": false
+    },
+    {
+      "case": 193,
+      "mode": "default",
+      "expected": false,
+      "native": true,
+      "automaton": false
+    }
+  ]
+}

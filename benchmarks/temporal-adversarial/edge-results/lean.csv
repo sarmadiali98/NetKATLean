@@ -1,0 +1,5 @@
+repeated-write,true
+previous-after-star,true
+negated-port,false
+negated-source,false
+negated-conjunction,false

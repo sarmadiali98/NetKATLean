@@ -1,0 +1,14 @@
+identity-star	test:0:0 test:0:1 union test:0:2 union one star seq	test:0:0 test:0:1 union test:0:2 union one seq
+drop-star	test:0:0 test:0:1 union test:0:2 union zero star seq	test:0:0 test:0:1 union test:0:2 union one seq
+write-idempotent	test:0:0 test:0:1 union test:0:2 union set:0:0 set:0:0 seq seq	test:0:0 test:0:1 union test:0:2 union set:0:0 seq
+write-order	test:0:0 test:0:1 union test:0:2 union set:0:0 set:0:1 seq seq	test:0:0 test:0:1 union test:0:2 union set:0:1 seq
+test-write	test:0:0 test:0:1 union test:0:2 union test:0:0 set:0:1 seq seq	test:0:0 test:0:1 union test:0:2 union set:0:1 seq
+test-identity	test:0:0 test:0:1 union test:0:2 union test:0:0 test:0:0 seq seq	test:0:0 test:0:1 union test:0:2 union test:0:0 seq
+choice-order	test:0:0 test:0:1 union test:0:2 union set:0:0 set:0:1 union seq	test:0:0 test:0:1 union test:0:2 union set:0:1 set:0:0 union seq
+different-writes	test:0:0 test:0:1 union test:0:2 union set:0:0 seq	test:0:0 test:0:1 union test:0:2 union set:0:1 seq
+star-write	test:0:0 test:0:1 union test:0:2 union set:0:1 star seq	test:0:0 test:0:1 union test:0:2 union one set:0:1 union seq
+star-test	test:0:0 test:0:1 union test:0:2 union test:0:0 star seq	test:0:0 test:0:1 union test:0:2 union one seq
+alternating-write	test:0:0 test:0:1 union test:0:2 union set:0:0 set:0:1 union star seq	test:0:0 test:0:1 union test:0:2 union one set:0:0 set:0:1 union union seq
+guarded-star	test:0:0 test:0:1 union test:0:2 union test:0:0 set:0:1 star seq seq	test:0:0 test:0:1 union test:0:2 union test:0:0 test:0:0 set:0:1 seq union seq
+sequence-distribute	test:0:0 test:0:1 union test:0:2 union test:0:0 test:0:1 union set:0:1 seq seq	test:0:0 test:0:1 union test:0:2 union test:0:0 set:0:1 seq test:0:1 set:0:1 seq union seq
+star-difference	test:0:0 test:0:1 union test:0:2 union set:0:0 star seq	test:0:0 test:0:1 union test:0:2 union set:0:1 star seq

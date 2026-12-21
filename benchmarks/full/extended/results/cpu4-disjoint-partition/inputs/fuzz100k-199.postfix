@@ -1,0 +1,4 @@
+2
+7
+test:0:0 test:0:1 union test:0:2 union test:0:3 union test:0:4 union test:0:5 union test:0:6 union test:1:0 test:1:1 union test:1:2 union test:1:3 union test:1:4 union test:1:5 union test:1:6 union seq zero set:0:2 union one zero union seq dup test:1:5 seq union dup one union one one union seq test:1:3 set:1:3 seq seq union zero set:0:2 union one zero union seq dup test:1:5 seq union dup one union one one union seq test:1:3 set:1:3 seq seq union union seq
+test:0:0 test:0:1 union test:0:2 union test:0:3 union test:0:4 union test:0:5 union test:0:6 union test:1:0 test:1:1 union test:1:2 union test:1:3 union test:1:4 union test:1:5 union test:1:6 union seq zero set:0:2 union one zero union seq test:1:5 dup seq union dup one union one seq test:1:3 seq union seq

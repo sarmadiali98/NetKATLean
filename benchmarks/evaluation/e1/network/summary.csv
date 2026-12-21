@@ -1,0 +1,9 @@
+case,source,equivalent,reference_median_ns,symbolic_median_ns,katch_median_ns,regions_median_ns
+diamond-reorder,independent topology,True,5565977,11304557,646317,873296
+diamond-erase,independent topology,False,4994439,6274388,239981,514359
+ring-reorder,independent topology,True,5339455,9610202,1146694,817545
+ring-erase,independent topology,False,4902156,5371415,208745,457983
+fat-tree-reorder,independent topology,True,8399541,17489913,849309,1097225
+fat-tree-erase,independent topology,False,7428880,9495938,170516,644453
+failover-reorder,independent topology,True,6687752,13822216,2575978,972884
+failover-erase,independent topology,False,6005869,7521627,115428,603082

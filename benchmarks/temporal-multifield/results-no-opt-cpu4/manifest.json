@@ -1,0 +1,16 @@
+{
+  "native_revision": "829d1847c18d77f40501fe4d988eec6e7867c94d",
+  "native_sha256": "9c1c3495e0c32f922830df8e8bcf8cc9c5410782f096c4caf8157954f1d9a89f",
+  "lean_sha256": "f636226d5b7fb6256819d43c607afe054dcaf781acc835ebe03157f5ca12b106",
+  "cpu": 4,
+  "native_mode": "no-opt",
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "mismatches": [],
+  "sources_sha256": {
+    "benchmarks/temporal-multifield/cases.py": "4b4fd7a49d6d8cebe84f740eef1b9fade4343cc0fdbdf1e39ad2d7c124a9a0bf",
+    "benchmarks/temporal-multifield/generate.py": "6a37dd0b7f24c3e36a25e5ce5a5e95a063266ecfc3960a2468bbb21718d271f6",
+    "benchmarks/temporal-multifield/run.py": "03a9d7055668029384ae6e4f16de4f822905b06f10df1af0dfadaca972548e28",
+    "lean/DyNetKAT/BenchmarkTemporalMultiField.lean": "5542675ff319a9769a9b97b69ca38a8819ca60bee7ba6a791689bdb94ccd6e5e"
+  },
+  "protocol": "Single Lean check and native compilation per case. Native includes startup; Lean checker time excludes startup. Different tasks, no speedup claim."
+}

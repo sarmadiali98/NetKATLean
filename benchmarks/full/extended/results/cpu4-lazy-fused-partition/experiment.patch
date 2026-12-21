@@ -1,0 +1,151 @@
+--- a/packages/NetKATLean/NetKATLean/Core/SPPRegions.lean
++++ b/packages/NetKATLean/NetKATLean/Core/SPPRegions.lean
+@@ -51,6 +51,102 @@
+   rw [(regionCombine subtract k a b {}).1.property]
+   rfl
+ 
++private def consNonzero (j : Fin n) (t : D n k) (row : Row n k) : Row n k :=
++  if t = zero k then row else .cons j t row
++
++private theorem eval_consNonzero (i j : Fin n) (t : D n k) (row : Row n k)
++    (x y : Pkt k n) (absent : i = j → ¬eval k (get i row) x y) :
++    eval k (get i (consNonzero j t row)) x y ↔
++      (if i = j then eval k t x y else eval k (get i row) x y) := by
++  by_cases same : i = j <;> by_cases empty : t = zero k <;>
++    simp [consNonzero, get, same, empty, absent]
++  simpa only [same] using absent same
++
++private abbrev SplitRows (a b : Row n k) (js : List (Fin n)) :=
++  {rows : Row n k × Thunk (Row n k) // ∀ j x y,
++    (eval k (get j rows.1) x y ↔ j ∈ js ∧
++      regionOp false (eval k (get j a)) (eval k (get j b)) x y) ∧
++    (eval k (get j rows.2.get) x y ↔ j ∈ js ∧
++      regionOp true (eval k (get j a)) (eval k (get j b)) x y)}
++
++private def splitRows (a b : Row n k)
++    (child : ∀ j, M n (Cert (regionOp false (eval k (get j a)) (eval k (get j b))) ×
++      Thunk (Cert (regionOp true (eval k (get j a)) (eval k (get j b)))))) :
++    ∀ js : List (Fin n), js.Nodup → M n (SplitRows a b js)
++  | [], _ => pure ⟨(.nil, Thunk.pure .nil), by simp [get, Thunk.get, Thunk.pure]⟩
++  | i :: rest, unique => do
++    let (yes,no) ← child i
++    let tail ← splitRows a b child rest (List.nodup_cons.mp unique).2
++    return ⟨(consNonzero i yes.val tail.val.1, Thunk.mk (fun _ => consNonzero i no.get.val tail.val.2.get)), by
++      intro j x y
++      obtain ⟨yy, nn⟩ := tail.property j x y
++      have absent : j = i → j ∉ rest := fun eq => eq ▸ (List.nodup_cons.mp unique).1
++      change (eval k (get j (consNonzero i yes.val tail.val.1)) x y ↔ _) ∧
++        (eval k (get j (consNonzero i no.get.val tail.val.2.get)) x y ↔ _)
++      rw [eval_consNonzero _ _ _ _ _ _ (fun h ev => absent h (yy.mp ev).1),
++        eval_consNonzero _ _ _ _ _ _ (fun h ev => absent h (nn.mp ev).1)]
++      by_cases h : j = i
++      · subst j
++        simp [yes.property, no.get.property]
++      · simp [h, yy, nn]⟩
++
++private abbrev RegionSplit (a b : D n k) :=
++  Cert (regionOp false (eval k a) (eval k b)) × Thunk (Cert (regionOp true (eval k a) (eval k b)))
++
++/-- Share the operand traversal and defer assembly of the difference. -/
++def regionSplit : (k : Nat) → (a b : D n k) → M n (RegionSplit a b)
++  | 0, .leaf a, .leaf b => pure
++    (⟨.leaf (a && b), by funext x y; cases a <;> cases b <;> simp [eval, regionOp]⟩,
++     Thunk.mk (fun _ => ⟨.leaf (a && !b), by funext x y; cases a <;> cases b <;> simp [eval, regionOp]⟩))
++  | k+1, a, b => do
++    if h : a = b then
++      return (⟨a, by subst b; funext x y; simp [regionOp]⟩,
++        Thunk.mk (fun _ => ⟨zero _, by subst b; funext x y; simp [regionOp]⟩))
++    else if h : a = zero (k+1) then
++      return (⟨a, by rw [h]; funext x y; simp [regionOp]⟩,
++        Thunk.pure ⟨a, by rw [h]; funext x y; simp [regionOp]⟩)
++    else if h : b = zero (k+1) then
++      return (⟨b, by rw [h]; funext x y; simp [regionOp]⟩,
++        Thunk.pure ⟨a, by rw [h]; funext x y; simp [regionOp]⟩)
++    else
++      let key := fun i => (view a i, view b i)
++      let P := fun i (rows : Row n k × Thunk (Row n k)) => ∀ j x y,
++        (eval k (get j rows.1) x y ↔ regionOp false
++          (eval k (get j (key i).1)) (eval k (get j (key i).2)) x y) ∧
++        (eval k (get j rows.2.get) x y ↔ regionOp true
++          (eval k (get j (key i).1)) (eval k (get j (key i).2)) x y)
++      let rows ← table (P := P) key
++        (by intro i j rows eq h out x y; rw [eq]; exact h out x y)
++        (fun i => do
++          let row := key i
++          let js := (List.finRange n).filter (fun j => decide (j ∈ keys row.1))
++          let parts ← splitRows row.1 row.2
++            (fun j => regionSplit k (get j row.1) (get j row.2)) js
++            ((List.nodup_finRange n).filter _)
++          return ⟨parts.val, by
++            intro j x y
++            obtain ⟨yes,no⟩ := parts.property j x y
++            have support : eval k (get j row.1) x y → j ∈ js := by
++              intro h
++              simpa [js] using present h
++            exact ⟨yes.trans (and_iff_right_of_imp (fun h => support h.1)),
++              no.trans (and_iff_right_of_imp (fun h => support h.1))⟩⟩)
++      let yes ← make (fun i => (rows i).val.1)
++      return (⟨yes.val, by
++        funext x y; apply propext
++        exact (yes.property x y).trans ((rows (x 0)).property (y 0) (Fin.tail x) (Fin.tail y)).1⟩,
++        Thunk.mk fun _ =>
++          let no := (make (fun i => (rows i).val.2.get) true {}).1
++          ⟨no.val, by
++            funext x y; apply propext
++            exact (no.property x y).trans ((rows (x 0)).property (y 0) (Fin.tail x) (Fin.tail y)).2⟩)
++
++theorem regionSplit_correct (a b : D n k) (x y : Pkt k n) :
++    (eval k (regionSplit k a b {}).1.1.val x y ↔ eval k a x y ∧ eval k b x y) ∧
++    (eval k (regionSplit k a b {}).1.2.get.val x y ↔ eval k a x y ∧ ¬eval k b x y) := by
++  rw [(regionSplit k a b {}).1.1.property, (regionSplit k a b {}).1.2.get.property]
++  exact ⟨Iff.rfl, Iff.rfl⟩
++
+ theorem sparseEmpty_eq_true (a : D n k) :
+     sparseEmpty k a = true ↔ ∀ x y, ¬ eval k a x y := by
+   rw [sparseEmpty_iff]
+--- a/packages/NetKATLean/NetKATLean/Full/Regions.lean
++++ b/packages/NetKATLean/NetKATLean/Full/Regions.lean
+@@ -34,13 +34,14 @@
+     Obligations d n
+   | [], r, key => [(key,r)]
+   | (label,t) :: rest, r, key =>
+-    let matching := combine false r t
++    let parts := (SPP.regionSplit d r t {}).1
++    let matching := parts.1.val
+     if SPP.sparseEmpty d matching then
+       regions rest r key
+     else if matching = r then
+       regions rest r (tag key label)
+     else
+-      let other := combine true r t
++      let other := parts.2.get.val
+       let yes := regions rest matching (tag key label)
+       let no := if SPP.sparseEmpty d other then [] else regions rest other key
+       yes ++ no
+@@ -66,7 +67,7 @@
+     split
+     · rename_i empty
+       have disjoint := (SPP.sparseEmpty_eq_true _).mp empty x y
+-      rw [eval_combine] at disjoint
++      rw [(SPP.regionSplit_correct r t x y).1] at disjoint
+       rw [ih]
+       by_cases h : SPP.eval d t x y
+       · have no : ¬ SPP.eval d r x y := fun hr => disjoint ⟨hr, h⟩
+@@ -76,7 +77,7 @@
+       · rename_i same
+         have covered : SPP.eval d r x y → SPP.eval d t x y := by
+           intro hr
+-          exact ((eval_combine false r t x y).mp (same.symm ▸ hr)).2
++          exact ((SPP.regionSplit_correct r t x y).1.mp (same.symm ▸ hr)).2
+         rw [ih]
+         by_cases h : SPP.eval d t x y
+         · simp [chooseKey, h]
+@@ -91,7 +92,7 @@
+             have no := (SPP.sparseEmpty_eq_true _).mp h x y
+             simp [RegionSearch.mem_decode,no]
+           · exact ih r k
+-        rw [cut, eval_combine, eval_combine]
++        rw [cut, (SPP.regionSplit_correct r t x y).1, (SPP.regionSplit_correct r t x y).2]
+         by_cases h : SPP.eval d t x y <;> simp [chooseKey,h]
+ 
+ private theorem mem_chooseKey (x y : Pkt d n) (es : List (Label d n × Diagram d n))

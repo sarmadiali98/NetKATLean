@@ -1,0 +1,7 @@
+Packet: int_to_ext - property: #0: property satisfied.
+Packet: int_to_ext - property: #1: property satisfied.
+Packet: ext_to_int - property: #0: property satisfied.
+Packet: ext_to_int - property: #1: property satisfied.
+Total time: 0.38 seconds
+Preprocessing time: 0.20 seconds
+NetKAT time: 0.01 seconds

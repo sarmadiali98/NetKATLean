@@ -1,0 +1,42 @@
+[
+  {
+    "case": "diamond-reorder",
+    "sha256": "4046d6c38d63a916fc28f4186879fb878088b795bd18f8bc1c6ecec66e63e396",
+    "expected": true
+  },
+  {
+    "case": "diamond-erase",
+    "sha256": "8e47ddbed13bea2a9147b785e47a844992d3a0b6175faa5d9d688ca1de8cf516",
+    "expected": false
+  },
+  {
+    "case": "ring-reorder",
+    "sha256": "be246d3f8d218e8e8f23d38c80f25f6144b1b29595a867b6837b0d32e1158193",
+    "expected": true
+  },
+  {
+    "case": "ring-erase",
+    "sha256": "c5341cbc04fe77e326c6e2675f2521b014b34fb63ae8d143152ad12f01642c9a",
+    "expected": false
+  },
+  {
+    "case": "fat-tree-reorder",
+    "sha256": "ee0962561fa8fa62217776fc66bbae639bd2cb1072a88fdf63e7e44d6262ad04",
+    "expected": true
+  },
+  {
+    "case": "fat-tree-erase",
+    "sha256": "8db76110a4ee7a282bdba432bceccf594ba15f84045af7b25f5fc50e25bb597a",
+    "expected": false
+  },
+  {
+    "case": "failover-reorder",
+    "sha256": "7914527d5a98c1326548ad6e340e0a9a902210656fb185b80135b201d760209b",
+    "expected": true
+  },
+  {
+    "case": "failover-erase",
+    "sha256": "5e479589df7996127a86399ec5c1439b4ee7f9ef8e4b4355eb2f8a2efca9ff1f",
+    "expected": false
+  }
+]

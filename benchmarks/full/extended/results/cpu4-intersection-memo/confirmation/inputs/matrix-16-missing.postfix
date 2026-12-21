@@ -1,0 +1,4 @@
+1
+16
+test:0:0 test:0:1 union test:0:2 union test:0:3 union test:0:4 union test:0:5 union test:0:6 union test:0:7 union test:0:8 union test:0:9 union test:0:10 union test:0:11 union test:0:12 union test:0:13 union test:0:14 union test:0:15 union set:0:0 set:0:1 union set:0:2 union set:0:3 union set:0:4 union set:0:5 union set:0:6 union set:0:7 union set:0:8 union set:0:9 union set:0:10 union set:0:11 union set:0:12 union set:0:13 union set:0:14 union set:0:15 union dup union star seq
+test:0:0 test:0:1 union test:0:2 union test:0:3 union test:0:4 union test:0:5 union test:0:6 union test:0:7 union test:0:8 union test:0:9 union test:0:10 union test:0:11 union test:0:12 union test:0:13 union test:0:14 union test:0:15 union dup set:0:0 union set:0:1 union set:0:2 union set:0:3 union set:0:4 union set:0:5 union set:0:6 union set:0:7 union set:0:8 union set:0:9 union set:0:10 union set:0:11 union set:0:12 union set:0:13 union set:0:14 union star seq

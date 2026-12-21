@@ -1,0 +1,21 @@
+{
+  "cpu": 4,
+  "baseline_sha256": "cd3b58c46c6f2c074a6c62bbd715437f3af0b32968aa3227027cc8eac9f03d5b",
+  "memo_sha256": "40ae74636623c726730c10aff92dd0714a8c82a92226d0eb39b50e7fcf7825c6",
+  "case": {
+    "case": "fuzz100k-214",
+    "source": "nkpl/tests/fuzz100k.nkpl:214",
+    "sha256": "c6f0751ae789fc9fc7b94b94ffe63d6b95c18edc781691f373b812d6f3e0f9a3",
+    "expected": true
+  },
+  "stack_samples_per_build": 320,
+  "debugger": {
+    "baseline_sampled_checks": 750,
+    "memo_sampled_checks": 650,
+    "operand_checks_per_build": 1
+  },
+  "timing": {
+    "fresh_checks_per_build": 49,
+    "repeated_checks_per_build": 224
+  }
+}

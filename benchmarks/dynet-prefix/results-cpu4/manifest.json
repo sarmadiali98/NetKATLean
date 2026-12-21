@@ -1,0 +1,45 @@
+{
+  "cpu": 4,
+  "warmup": 64,
+  "samples": 15,
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "katch_revision": "c47e7419c5b78f48361faeeaadfbe56b430eb224",
+  "jar_sha256": "57b3cdfcddc39bd3e0966dfd6f7ebe209d7d118080253ec820283fd448ae67c1",
+  "lean_sha256": "83d45580997359cc5537cb3e3eb413fcd81b8b761bb9de93b8c226d30f3543de",
+  "inputs_sha256": "347561bd5c3c033cbdb6ad600e37930aeb1dca0b0cb74005e5a72ea7f9c30e72",
+  "commands": [
+    [
+      "taskset",
+      "-c",
+      "4",
+      "/home/ali/Desktop/DyNetKATLean/lean/.lake/build/bin/dynet-prefix-bench",
+      "/home/ali/Desktop/DyNetKATLean/benchmarks/dynet-prefix/results-cpu4/inputs.tsv",
+      "64",
+      "15"
+    ],
+    [
+      "taskset",
+      "-c",
+      "4",
+      "java",
+      "-Xms256m",
+      "-Xmx4g",
+      "-Xss10m",
+      "-XX:ActiveProcessorCount=1",
+      "-cp",
+      "/tmp/dynet-katch-cornell/target/scala-3.3.1/KATch-assembly-0.1.0-SNAPSHOT.jar",
+      "nkpl.DyNetPrefixKatch",
+      "/home/ali/Desktop/DyNetKATLean/benchmarks/dynet-prefix/results-cpu4/inputs.tsv",
+      "64",
+      "15"
+    ]
+  ],
+  "sources_sha256": {
+    "benchmarks/dynet-prefix/cases.py": "be61f5c2606cab200c0bc5e4167c25835a301889535a3e4884bd6ab3ca2d696f",
+    "benchmarks/dynet-prefix/run.py": "7574279334a5f60a6dc05e9df84f4ca8093ac7af959de935b63abbd6d39af5d9",
+    "benchmarks/dynet-prefix/DyNetPrefixKatch.scala": "c235f31c384b6e7681b427a43c73bd9f3216124d7ab6194029d55075e17b8d69",
+    "lean/DyNetKAT/BenchmarkPacketPrefix.lean": "53d9a29bb7ce0088176144e9ae2c9af0a311177cdf1c7fef73f66636343b87a3",
+    "packages/DyNetKATLean/DyNetKATLean/PacketPrefixCheck.lean": "4c30a3b2c8ab772e2ee95f15d4cfddc3c496b0be2f63ee932bcb539df212d00d"
+  },
+  "protocol": "Sequential engines, same CPU, persistent warmed KATch JVM. Guarded finite-schema prefixes only. No timeout. Parsing excluded. KATch caches cleared before each parse."
+}

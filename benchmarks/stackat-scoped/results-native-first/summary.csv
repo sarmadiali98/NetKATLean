@@ -1,0 +1,13 @@
+case,verdict,samples,lean_median_ns,native_median_ns
+restore-write,true,7,25754,17051083
+restore-test,true,7,29490,16061942
+blocked-test,true,7,15399,9087554
+input-test,true,7,22325,11267472
+nested-restore,true,7,35987,33832760
+nested-guard,true,7,48097,31432552
+nested-blocked,true,7,31183,14229721
+choice,true,7,26409,13533604
+sequence,true,7,26108,16362472
+star-save,true,7,27363,55099771
+star-guard,true,7,16562,13324419
+different,false,7,23684,10725777

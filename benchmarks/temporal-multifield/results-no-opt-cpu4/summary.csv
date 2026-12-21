@@ -1,0 +1,13 @@
+case,accepted,lean,native,lean_checker_ns,native_compile_ns
+current-both,true,true,true,16654099,9703768
+current-miss,false,false,false,37004459,9042759
+previous-other-field,true,true,true,29971727,16572238
+previous-old-port,true,true,true,29757506,6939894
+previous-miss,false,false,false,34887537,9987369
+nested-history,true,true,true,853857882,7484738
+ever-cross-field,true,true,true,19378830472,9720534
+ever-never,false,false,false,22007912646,6518098
+same-write,true,true,true,35799615,4639998
+branch-correlation,false,false,false,304974283,4526533
+loop-cross-field,true,true,true,3973089680,4138199
+negative-history,true,true,true,767854838,4886016

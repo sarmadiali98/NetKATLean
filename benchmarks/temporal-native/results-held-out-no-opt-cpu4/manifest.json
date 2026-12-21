@@ -1,0 +1,22 @@
+{
+  "native_revision": "829d1847c18d77f40501fe4d988eec6e7867c94d",
+  "native_sha256": "9c1c3495e0c32f922830df8e8bcf8cc9c5410782f096c4caf8157954f1d9a89f",
+  "probe_sha256": "0c78289f3c377c09ae4390bff009818260de52a75ed3447940d82176e6d0ffec",
+  "lean_sha256": "a95f73b32892ce253c210ba8eb758712d8f3d710b2fd0867ac1c84c0366de920",
+  "suite": "held-out",
+  "cpu": 4,
+  "native_mode": "no-opt",
+  "mismatches": [],
+  "platform": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "lean_wall_ns": 34877592434,
+  "sources_sha256": {
+    "benchmarks/temporal-native/cases.py": "db05a343f68b4f17263cdaffaf572c4a501ca2d77cf31098d93a3c4d0c7c90ad",
+    "benchmarks/temporal-native/run.py": "261fa0d8f0ab00cb47d11ec6a5c09a227d759d7f6ff01a06ceb6ad4b79c0057f",
+    "benchmarks/temporal-native/rules.py": "a40c85e876fd1240867da8be774c99549fc352f7416b8c46a995d698b409ed00",
+    "benchmarks/temporal-native/generate.py": "ae78b451054c034d778b4b4b660034aab63cbe96267a08296c344cc495ea96cc",
+    "benchmarks/temporal-native/build_probe.py": "8ef7aa0e54f9c28c175d16e26a723344256876fddbfc682d4b1b5e87edc96468",
+    "benchmarks/temporal-native/NativeAutomaton.ml": "af547b3c4ed605f16d5198d5009612241d383fa87ca392a6b1ccac1c94f499ce",
+    "lean/DyNetKAT/BenchmarkTemporalNativeHeldOut.lean": "d28352c619b9eac349589e6ea3a98ea61f1ccba32c8e5f9a7257aa9174013daa"
+  },
+  "protocol": "One compilation and one Lean check per case, sequential on the same CPU. Native time includes process startup and rule generation. Lean time is checker only. These timings measure different tasks and are not speedups. The restricted adapter simulates first-match port/state rules from initial state 1."
+}

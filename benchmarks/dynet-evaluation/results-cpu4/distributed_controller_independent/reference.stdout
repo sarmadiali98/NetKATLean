@@ -1,0 +1,7 @@
+Packet: H3_to_H2 - property: #0: property satisfied.
+Packet: H3_to_H2 - property: #1: property violated.
+Packet: H1_to_H4 - property: #0: property satisfied.
+Packet: H1_to_H4 - property: #1: property violated.
+Total time: 3.23 seconds
+Preprocessing time: 0.80 seconds
+NetKAT time: 0.03 seconds

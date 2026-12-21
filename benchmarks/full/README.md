@@ -1,5 +1,8 @@
 # Full NetKAT history benchmark
 
+A [separate extended corpus](extended/README.md) covers larger upstream
+KATch assertions, history-erasure mutations, and explicit matrix closure.
+
 [Fingerprint composition memo](SILENT-COMPOSITION-FINGERPRINT.md) · [Silent composition LRU experiment](SILENT-COMPOSITION-LRU.md) · [Composition operand reuse](KEYED-VISITED-COMPOSITION-REUSE.md) · [Successor composition profile](KEYED-VISITED-COMPOSITION-PROFILE.md) · [Keyed visited store](KEYED-VISITED.md) · [Silent frontier profile](SHARED-EDGES-FRONTIER-PROFILE.md) · [Shared control edges](SHARED-CONTROL-EDGES.md) · [Early mismatch follow-up profile](EARLY-MISMATCH-PROFILE.md) · [Early mismatch detection](EARLY-MISMATCH.md) · [Guarded ingress closure](GUARDED-INGRESS.md) · [Silent-chain profile and baseline replay](SILENT-CHAIN-PROFILE.md) · [Frontier setup](FRONTIER-SETUP.md) · [Adaptive closure](ADAPTIVE-CLOSURE.md) · [Silent squaring](SILENT-SQUARING.md) · [Frontier checker profile](REGION-PROFILE.md) · [Symbolic outer search](REGIONS.md) · [Earlier optimizations](OPTIMIZATIONS.md)
 
 The suite measures equivalence of packet histories with `Full.check`,

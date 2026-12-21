@@ -1,0 +1,98 @@
+[
+  {
+    "left": 1,
+    "right": 1,
+    "fields": 3,
+    "values": 33
+  },
+  {
+    "left": 1,
+    "right": 2,
+    "fields": 3,
+    "values": 33
+  },
+  {
+    "left": 2,
+    "right": 3,
+    "fields": 3,
+    "values": 33
+  },
+  {
+    "left": 3,
+    "right": 3,
+    "fields": 3,
+    "values": 33
+  },
+  {
+    "left": 1,
+    "right": 1,
+    "fields": 3,
+    "values": 33
+  },
+  {
+    "left": 1,
+    "right": 4,
+    "fields": 3,
+    "values": 33
+  },
+  {
+    "left": 4,
+    "right": 3,
+    "fields": 3,
+    "values": 33
+  },
+  {
+    "left": 3,
+    "right": 3,
+    "fields": 3,
+    "values": 33
+  },
+  {
+    "left": 1,
+    "right": 1,
+    "fields": 3,
+    "values": 33
+  },
+  {
+    "left": 1,
+    "right": 2,
+    "fields": 3,
+    "values": 33
+  },
+  {
+    "left": 2,
+    "right": 5,
+    "fields": 3,
+    "values": 33
+  },
+  {
+    "left": 5,
+    "right": 5,
+    "fields": 3,
+    "values": 33
+  },
+  {
+    "left": 1,
+    "right": 1,
+    "fields": 3,
+    "values": 33
+  },
+  {
+    "left": 1,
+    "right": 6,
+    "fields": 3,
+    "values": 33
+  },
+  {
+    "left": 6,
+    "right": 5,
+    "fields": 3,
+    "values": 33
+  },
+  {
+    "left": 5,
+    "right": 5,
+    "fields": 3,
+    "values": 33
+  }
+]

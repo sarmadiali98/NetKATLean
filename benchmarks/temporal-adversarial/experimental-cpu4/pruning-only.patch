@@ -1,0 +1,7 @@
+diff --git a/src/automata.ml b/src/automata.ml
+index 6611923..6692294 100644
+--- a/src/automata.ml
++++ b/src/automata.ml
+@@ -459 +459 @@ module Create = struct
+-            if TInt.exists (fun (i,_) -> i = 0) us then
++            if final_loop && TInt.exists (fun (i,_) -> i = 0) us then

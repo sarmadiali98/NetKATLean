@@ -1,0 +1,15 @@
+--- a/packages/NetKATLean/NetKATLean/Core/SPP.lean
++++ b/packages/NetKATLean/NetKATLean/Core/SPP.lean
+@@ -1984,10 +1984,10 @@
+         change _ = (y = Function.update x f v)
+         simp [funext_iff,Function.update_apply]⟩
+     | .union p q => do
+-      let terms := unionTerms p (unionTerms q [])
++      let terms := (unionTerms p (unionTerms q [])).dedup
+       let ds ← compileUnionTerms terms fun term member => do
+         have smaller : sizeOf term < sizeOf (NetKAT.union p q) := by
+-          rcases unionTerms_size p (unionTerms q []) term member with h|h
++          rcases unionTerms_size p (unionTerms q []) term (List.mem_dedup.mp member) with h|h
+           · simp only [NetKAT.union.sizeOf_spec]; omega
+           · rcases unionTerms_size q [] term h with h|h
+             · simp only [NetKAT.union.sizeOf_spec]; omega

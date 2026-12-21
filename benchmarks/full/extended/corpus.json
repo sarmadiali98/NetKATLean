@@ -1,0 +1,121 @@
+{
+  "upstream": [
+    {
+      "line": 144,
+      "sha256": "16028295d5d131a74824dd9b20930729763f37d81b1be4b4508bb399059fe160"
+    },
+    {
+      "line": 199,
+      "sha256": "614759d7a97d8e5c2c70c42f2cab9e5127a0070944c59a8b180ff2fa63334fe0"
+    },
+    {
+      "line": 209,
+      "sha256": "a3574126be8736c650097842bb4d279dd0ccbeacd72c835b552b80a0034dc889"
+    },
+    {
+      "line": 214,
+      "sha256": "e075a9065411eb5fd5592e25af0c4a7901b23c52e853dd7aa772011281e863b3"
+    }
+  ],
+  "katch_commit": "1af6d337bd45d3d95a32efd89b32fbdd76ee7efa",
+  "workload": [
+    {
+      "case": "fuzz100k-144",
+      "source": "nkpl/tests/fuzz100k.nkpl:144",
+      "sha256": "653c6e3ea54727b20158b4e907ecaa12c7471900d8cff9015fa6006d4485d609",
+      "expected": true,
+      "paths": "frontier,frontier"
+    },
+    {
+      "case": "fuzz100k-144-erase-dup",
+      "source": "nkpl/tests/fuzz100k.nkpl:144, generated right operand",
+      "sha256": "3dd816aa908194b460d37f8dd07a26a118f68607eb2392ad8740abc2fa991d75",
+      "expected": false,
+      "paths": "frontier,frontier"
+    },
+    {
+      "case": "fuzz100k-199",
+      "source": "nkpl/tests/fuzz100k.nkpl:199",
+      "sha256": "b70632da19bd27c8bfae81f61edc35b154f13c3dae2d41862b4533b8e54c4dec",
+      "expected": true,
+      "paths": "frontier,frontier"
+    },
+    {
+      "case": "fuzz100k-199-erase-dup",
+      "source": "nkpl/tests/fuzz100k.nkpl:199, generated right operand",
+      "sha256": "b3f73b92a54e79a06b78d4335ea080766ac38e3ab1942ff893db45439924c2f4",
+      "expected": false,
+      "paths": "frontier,frontier"
+    },
+    {
+      "case": "fuzz100k-209",
+      "source": "nkpl/tests/fuzz100k.nkpl:209",
+      "sha256": "eb569900b7a138b240c4f9ded64493adcca5c3e160e914611c757f6ab7a79928",
+      "expected": true,
+      "paths": "frontier,frontier"
+    },
+    {
+      "case": "fuzz100k-209-erase-dup",
+      "source": "nkpl/tests/fuzz100k.nkpl:209, generated right operand",
+      "sha256": "5201f6cd9593beeb3c67003c1651bcb6e672feebc11e126905223c16c91f8197",
+      "expected": false,
+      "paths": "frontier,frontier"
+    },
+    {
+      "case": "fuzz100k-214",
+      "source": "nkpl/tests/fuzz100k.nkpl:214",
+      "sha256": "c6f0751ae789fc9fc7b94b94ffe63d6b95c18edc781691f373b812d6f3e0f9a3",
+      "expected": true,
+      "paths": "frontier,frontier"
+    },
+    {
+      "case": "fuzz100k-214-erase-dup",
+      "source": "nkpl/tests/fuzz100k.nkpl:214, generated right operand",
+      "sha256": "2a33f28a94a18447621bf9ba76b7bee8cfc12f597610e6d033b5e82dd63c2796",
+      "expected": false,
+      "paths": "frontier,frontier"
+    },
+    {
+      "case": "matrix-4-reorder",
+      "source": "generated",
+      "sha256": "ddb81f8b48716ab5ccb15b0166ccf8cea385dfa3c4400ea46e2cf7f95807f734",
+      "expected": true,
+      "paths": "matrix,matrix"
+    },
+    {
+      "case": "matrix-4-missing",
+      "source": "generated",
+      "sha256": "798d59281ea94283fcc2a394b565ba7b4bbca3eab8c23ac9fea850676530f61d",
+      "expected": false,
+      "paths": "matrix,matrix"
+    },
+    {
+      "case": "matrix-8-reorder",
+      "source": "generated",
+      "sha256": "20cac96c57cd2b5cfb478f405729967d49f33503dbdce3cbac579c06c07c3463",
+      "expected": true,
+      "paths": "matrix,matrix"
+    },
+    {
+      "case": "matrix-8-missing",
+      "source": "generated",
+      "sha256": "fbc773e80dbfd3b6b8640ff7e532d0209e7b43ec3702d89172c630d3e3af2d70",
+      "expected": false,
+      "paths": "matrix,matrix"
+    },
+    {
+      "case": "matrix-16-reorder",
+      "source": "generated",
+      "sha256": "9f5c113b3937f57415e0dec1755b0263a93210574786caad3134653b783d4ced",
+      "expected": true,
+      "paths": "matrix,matrix"
+    },
+    {
+      "case": "matrix-16-missing",
+      "source": "generated",
+      "sha256": "b3a843f4ba131e2b4966f5692b5ed516458385d1218739e5141b78763cc99cb6",
+      "expected": false,
+      "paths": "matrix,matrix"
+    }
+  ]
+}

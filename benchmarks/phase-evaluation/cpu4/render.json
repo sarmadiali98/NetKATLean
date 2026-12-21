@@ -1,0 +1,50 @@
+[
+  {
+    "case": "restore-write",
+    "render_ns": 15229
+  },
+  {
+    "case": "restore-test",
+    "render_ns": 9762
+  },
+  {
+    "case": "blocked-test",
+    "render_ns": 6875
+  },
+  {
+    "case": "input-test",
+    "render_ns": 10101
+  },
+  {
+    "case": "nested-restore",
+    "render_ns": 8398
+  },
+  {
+    "case": "nested-guard",
+    "render_ns": 9740
+  },
+  {
+    "case": "nested-blocked",
+    "render_ns": 8469
+  },
+  {
+    "case": "choice",
+    "render_ns": 6777
+  },
+  {
+    "case": "sequence",
+    "render_ns": 5718
+  },
+  {
+    "case": "star-save",
+    "render_ns": 4901
+  },
+  {
+    "case": "star-guard",
+    "render_ns": 6095
+  },
+  {
+    "case": "different",
+    "render_ns": 5539
+  }
+]

@@ -1,0 +1,106 @@
+{
+  "katch_commit": "1af6d337bd45d3d95a32efd89b32fbdd76ee7efa",
+  "jar_sha256": "4a72cf8cc93ac31f5cb91d6dc4d6315d9e3175007fd5a1395c0909834a25f68e",
+  "lean_executable_sha256": "28339faac45a53be00fdca4fe26612e9ef4868dbe048bccd9eb6c890f199e76f",
+  "java": "openjdk version \"25.0.5.1\" 2026-11-17\nOpenJDK Runtime Environment (build 25.0.5.1+2-1-26.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 25.0.5.1+2-1-26.04.1-Ubuntu, mixed mode, sharing)",
+  "lean": "leanprover/lean4:v4.19.0",
+  "cpu": 4,
+  "host": "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+  "cpu_model": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           39 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  6\nOn-line CPU(s) list:                     0-5\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Core(TM) i5-8500 CPU @ 3.00GHz\nCPU family:                              6\nModel:                                   158\nThread(s) per core:                      1\nCore(s) per socket:                      6\nSocket(s):                               1\nStepping:                                10\nCPU(s) scaling MHz:                      97%\nCPU max MHz:                             4100.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                6000.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb pti ssbd ibrs ibpb stibp fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid mpx rdseed adx smap clflushopt intel_pt xsaveopt xsavec xgetbv1 xsaves dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp md_clear flush_l1d arch_capabilities\nL1d cache:                               192 KiB (6 instances)\nL1i cache:                               192 KiB (6 instances)\nL2 cache:                                1.5 MiB (6 instances)\nL3 cache:                                9 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-5\nVulnerability Gather data sampling:      Vulnerable\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             KVM: Mitigation: VMX unsupported\nVulnerability L1tf:                      Mitigation; PTE Inversion\nVulnerability Mds:                       Mitigation; Clear CPU buffers; SMT disabled\nVulnerability Meltdown:                  Mitigation; PTI\nVulnerability Mmio stale data:           Mitigation; Clear CPU buffers; SMT disabled\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Mitigation; IBRS\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; IBRS; IBPB conditional; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Mitigation; Microcode\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Mitigation; TSX disabled\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace",
+  "engines": [
+    "reference",
+    "symbolic",
+    "katch",
+    "regions",
+    "baseline_regions"
+  ],
+  "warmup_per_case_katch": 150,
+  "samples_per_engine_case": 7,
+  "workload": [
+    {
+      "case": "fuzz100k-144",
+      "source": "nkpl/tests/fuzz100k.nkpl:144",
+      "sha256": "653c6e3ea54727b20158b4e907ecaa12c7471900d8cff9015fa6006d4485d609",
+      "expected": true
+    },
+    {
+      "case": "fuzz100k-144-erase-dup",
+      "source": "nkpl/tests/fuzz100k.nkpl:144, generated right operand",
+      "sha256": "3dd816aa908194b460d37f8dd07a26a118f68607eb2392ad8740abc2fa991d75",
+      "expected": false
+    },
+    {
+      "case": "fuzz100k-199",
+      "source": "nkpl/tests/fuzz100k.nkpl:199",
+      "sha256": "b70632da19bd27c8bfae81f61edc35b154f13c3dae2d41862b4533b8e54c4dec",
+      "expected": true
+    },
+    {
+      "case": "fuzz100k-199-erase-dup",
+      "source": "nkpl/tests/fuzz100k.nkpl:199, generated right operand",
+      "sha256": "b3f73b92a54e79a06b78d4335ea080766ac38e3ab1942ff893db45439924c2f4",
+      "expected": false
+    },
+    {
+      "case": "fuzz100k-209",
+      "source": "nkpl/tests/fuzz100k.nkpl:209",
+      "sha256": "eb569900b7a138b240c4f9ded64493adcca5c3e160e914611c757f6ab7a79928",
+      "expected": true
+    },
+    {
+      "case": "fuzz100k-209-erase-dup",
+      "source": "nkpl/tests/fuzz100k.nkpl:209, generated right operand",
+      "sha256": "5201f6cd9593beeb3c67003c1651bcb6e672feebc11e126905223c16c91f8197",
+      "expected": false
+    },
+    {
+      "case": "fuzz100k-214",
+      "source": "nkpl/tests/fuzz100k.nkpl:214",
+      "sha256": "c6f0751ae789fc9fc7b94b94ffe63d6b95c18edc781691f373b812d6f3e0f9a3",
+      "expected": true
+    },
+    {
+      "case": "fuzz100k-214-erase-dup",
+      "source": "nkpl/tests/fuzz100k.nkpl:214, generated right operand",
+      "sha256": "2a33f28a94a18447621bf9ba76b7bee8cfc12f597610e6d033b5e82dd63c2796",
+      "expected": false
+    },
+    {
+      "case": "matrix-4-reorder",
+      "source": "generated",
+      "sha256": "ddb81f8b48716ab5ccb15b0166ccf8cea385dfa3c4400ea46e2cf7f95807f734",
+      "expected": true
+    },
+    {
+      "case": "matrix-4-missing",
+      "source": "generated",
+      "sha256": "798d59281ea94283fcc2a394b565ba7b4bbca3eab8c23ac9fea850676530f61d",
+      "expected": false
+    },
+    {
+      "case": "matrix-8-reorder",
+      "source": "generated",
+      "sha256": "20cac96c57cd2b5cfb478f405729967d49f33503dbdce3cbac579c06c07c3463",
+      "expected": true
+    },
+    {
+      "case": "matrix-8-missing",
+      "source": "generated",
+      "sha256": "fbc773e80dbfd3b6b8640ff7e532d0209e7b43ec3702d89172c630d3e3af2d70",
+      "expected": false
+    },
+    {
+      "case": "matrix-16-reorder",
+      "source": "generated",
+      "sha256": "9f5c113b3937f57415e0dec1755b0263a93210574786caad3134653b783d4ced",
+      "expected": true
+    },
+    {
+      "case": "matrix-16-missing",
+      "source": "generated",
+      "sha256": "b3a843f4ba131e2b4966f5692b5ed516458385d1218739e5141b78763cc99cb6",
+      "expected": false
+    }
+  ],
+  "baseline_executable_sha256": "40ae74636623c726730c10aff92dd0714a8c82a92226d0eb39b50e7fcf7825c6"
+}

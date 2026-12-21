@@ -1,0 +1,9 @@
+{
+  "cpu": 4,
+  "samples": 1,
+  "binary_sha256": "f80c97f99279aefb091de5ca955b3c0805dcbcb6f728d796320a1145e7595ffc",
+  "source_sha256": "6ff1641cd42ce7b7cc86afac69924bf273f743391ef8fbfa0aa63dec5d2e8dbb",
+  "runner_sha256": "c4cc0f64ab87401740a9033541cc459ff1144fdf56d0424245aad2906e182682",
+  "observations_sha256": "165e50520a7b4548593e1ac6f93a01d2c554bea04656b75c524f0bf7eadf2531",
+  "limitations": "Peak RSS covers the whole process including syntax counting and checking. No reachable-state counts."
+}

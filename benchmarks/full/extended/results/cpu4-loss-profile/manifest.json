@@ -1,0 +1,72 @@
+{
+  "cpu": 4,
+  "debugger": "GDB",
+  "gdb_version": "GNU gdb (Ubuntu 17.1-2ubuntu1) 17.1",
+  "lean_executable_sha256": "1315827f7796ef408078d87d0edcb8d20f41984215dc475fa83d8cecab3b51c0",
+  "baseline_manifest_sha256": "4a670f438aa32939a9832012e9691ec53d7bfb88095719c52fc79521912bc1d0",
+  "cases": [
+    {
+      "case": "matrix-16-reorder",
+      "source": "generated",
+      "sha256": "9f5c113b3937f57415e0dec1755b0263a93210574786caad3134653b783d4ced",
+      "expected": true,
+      "sampled_checks": 1100,
+      "stack_samples": 320,
+      "breakpoint_checks": 1
+    },
+    {
+      "case": "matrix-16-missing",
+      "source": "generated",
+      "sha256": "b3a843f4ba131e2b4966f5692b5ed516458385d1218739e5141b78763cc99cb6",
+      "expected": false,
+      "sampled_checks": 1200,
+      "stack_samples": 320,
+      "breakpoint_checks": 1
+    },
+    {
+      "case": "fuzz100k-214",
+      "source": "nkpl/tests/fuzz100k.nkpl:214",
+      "sha256": "c6f0751ae789fc9fc7b94b94ffe63d6b95c18edc781691f373b812d6f3e0f9a3",
+      "expected": true,
+      "sampled_checks": 600,
+      "stack_samples": 320,
+      "breakpoint_checks": 1
+    },
+    {
+      "case": "fuzz100k-144",
+      "source": "nkpl/tests/fuzz100k.nkpl:144",
+      "sha256": "653c6e3ea54727b20158b4e907ecaa12c7471900d8cff9015fa6006d4485d609",
+      "expected": true,
+      "sampled_checks": 650,
+      "stack_samples": 320,
+      "breakpoint_checks": 1
+    },
+    {
+      "case": "fuzz100k-209",
+      "source": "nkpl/tests/fuzz100k.nkpl:209",
+      "sha256": "eb569900b7a138b240c4f9ded64493adcca5c3e160e914611c757f6ab7a79928",
+      "expected": true,
+      "sampled_checks": 1100,
+      "stack_samples": 320,
+      "breakpoint_checks": 1
+    },
+    {
+      "case": "fuzz100k-199-erase-dup",
+      "source": "nkpl/tests/fuzz100k.nkpl:199, generated right operand",
+      "sha256": "b3f73b92a54e79a06b78d4335ea080766ac38e3ab1942ff893db45439924c2f4",
+      "expected": false,
+      "sampled_checks": 9000,
+      "stack_samples": 320,
+      "breakpoint_checks": 1
+    },
+    {
+      "case": "fuzz100k-144-erase-dup",
+      "source": "nkpl/tests/fuzz100k.nkpl:144, generated right operand",
+      "sha256": "3dd816aa908194b460d37f8dd07a26a118f68607eb2392ad8740abc2fa991d75",
+      "expected": false,
+      "sampled_checks": 9000,
+      "stack_samples": 320,
+      "breakpoint_checks": 1
+    }
+  ]
+}

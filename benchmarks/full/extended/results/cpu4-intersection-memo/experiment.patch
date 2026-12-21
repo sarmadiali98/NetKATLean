@@ -1,0 +1,122 @@
+--- a/packages/NetKATLean/NetKATLean/Full/RegionSearch.lean
++++ b/packages/NetKATLean/NetKATLean/Full/RegionSearch.lean
+@@ -227,34 +227,45 @@
+       let value : {v : Value // v = build key} := ⟨build key,rfl⟩
+       (value,⟨key,value⟩ :: cache)
+ 
+-private structure CompositionEntry (d n : Nat) where
++private structure DiagramMemoEntry (op : SPP.D n d → SPP.D n d → SPP.D n d) where
+   tag : UInt64
+   operands : SPP.D n d × SPP.D n d
+-  result : {v : SPP.D n d // v = image operands.1 operands.2}
+-
+-/-- A per-check direct-mapped memo. A fingerprint selects the slot, and only
++  result : {v : SPP.D n d // v = op operands.1 operands.2}
++
++/-- A 16-slot direct-mapped memo. A fingerprint selects the slot, and only
+ an exact equality proof permits reusing its result. -/
+-abbrev CompositionMemo (d n : Nat) := Array (Option (CompositionEntry d n))
+-
+-def emptyCompositionMemo : CompositionMemo d n := Array.replicate 16 none
+-
+-private def memoImage (a b : SPP.D n d) (memo : CompositionMemo d n) :
+-    {v : SPP.D n d // v = image a b} × CompositionMemo d n :=
++abbrev DiagramMemo (op : SPP.D n d → SPP.D n d → SPP.D n d) :=
++  Array (Option (DiagramMemoEntry op))
++
++def emptyDiagramMemo (op : SPP.D n d → SPP.D n d → SPP.D n d) : DiagramMemo op :=
++  Array.replicate 16 none
++
++@[inline] def memoDiagram (op : SPP.D n d → SPP.D n d → SPP.D n d)
++    (a b : SPP.D n d) (memo : DiagramMemo op) :
++    {v : SPP.D n d // v = op a b} × DiagramMemo op :=
+   let key := (a,b)
+   let tag := mixHash (SPP.fingerprint a) (SPP.fingerprint b)
+   let slot := (tag % 16).toNat
+   let miss := fun _ : Unit =>
+-    let value : {v : SPP.D n d // v = image a b} := ⟨image a b, rfl⟩
++    let value : {v : SPP.D n d // v = op a b} := ⟨op a b, rfl⟩
+     (value, memo.setIfInBounds slot (some ⟨tag,key,value⟩))
+   match memo[slot]? with
+   | some (some entry) =>
+     if entry.tag == tag then
+       if h : entry.operands = key then
+-        let resultEq := congrArg (fun pair => image pair.1 pair.2) h
++        let resultEq := congrArg (fun pair => op pair.1 pair.2) h
+         (⟨entry.result.val, entry.result.property.trans resultEq⟩, memo)
+       else miss ()
+     else miss ()
+   | _ => miss ()
++
++abbrev CompositionMemo (d n : Nat) := DiagramMemo (image (d := d) (n := n))
++
++def emptyCompositionMemo : CompositionMemo d n := emptyDiagramMemo image
++
++private def memoImage (a b : SPP.D n d) (memo : CompositionMemo d n) :
++    {v : SPP.D n d // v = image a b} × CompositionMemo d n :=
++  memoDiagram image a b memo
+ 
+ private def memoSuccessors (seed : SPP.D n d) :
+     Store Key d n → CompositionMemo d n → Store Key d n × CompositionMemo d n
+--- a/packages/NetKATLean/NetKATLean/Full/Regions.lean
++++ b/packages/NetKATLean/NetKATLean/Full/Regions.lean
+@@ -44,6 +44,39 @@
+       let yes := regions rest matching (tag key label)
+       let no := if SPP.sparseEmpty d other then [] else regions rest other key
+       yes ++ no
++
++private abbrev IntersectionMemo (d n : Nat) :=
++  RegionSearch.DiagramMemo (combine (d := d) (n := n) false)
++
++private def regionsMemo : List (Label d n × Diagram d n) → Diagram d n → Key d n →
++    IntersectionMemo d n → Obligations d n × IntersectionMemo d n
++  | [], r, key, memo => ([(key,r)], memo)
++  | (label,t) :: rest, r, key, memo =>
++    let (matching,memo) := RegionSearch.memoDiagram (combine false) r t memo
++    if SPP.sparseEmpty d matching.val then
++      regionsMemo rest r key memo
++    else if matching.val = r then
++      regionsMemo rest r (tag key label) memo
++    else
++      let other := combine true r t
++      let (yes,memo) := regionsMemo rest matching.val (tag key label) memo
++      let (no,memo) :=
++        if SPP.sparseEmpty d other then ([],memo) else regionsMemo rest other key memo
++      (yes ++ no, memo)
++
++private theorem regionsMemo_eq (es : List (Label d n × Diagram d n))
++    (r : Diagram d n) (key : Key d n) (memo : IntersectionMemo d n) :
++    (regionsMemo es r key memo).1 = regions es r key := by
++  induction es generalizing r key memo with
++  | nil => rfl
++  | cons entry rest ih =>
++    obtain ⟨label,t⟩ := entry
++    simp only [regionsMemo, regions, (RegionSearch.memoDiagram (combine false) r t memo).1.property]
++    split
++    · exact ih _ _ _
++    · split
++      · exact ih _ _ _
++      · split <;> simp_all only [if_true, if_false, ih]
+ 
+ private noncomputable def chooseKey (x y : Pkt d n) :
+     List (Label d n × Diagram d n) → Key d n → Key d n
+@@ -157,8 +190,8 @@
+     exact ⟨t,List.mem_flatMap.mpr ⟨(r,t),ht,List.mem_filterMap.mpr ⟨(.dup,c),ho,rfl⟩⟩,ev⟩
+ 
+ private def partitionTransitions (left right : RelStore d n) : Obligations d n :=
+-  regions ((left.map fun (c,t) => (Sum.inl c,t)) ++
+-    (right.map fun (c,t) => (Sum.inr c,t))) whole (∅,∅)
++  (regionsMemo ((left.map fun (c,t) => (Sum.inl c,t)) ++
++    (right.map fun (c,t) => (Sum.inr c,t))) whole (∅,∅) (RegionSearch.emptyDiagramMemo (combine false))).1
+ 
+ private def transitions (p q : Ctrl d n) (key : Key d n) : Obligations d n :=
+   partitionTransitions (dupRelations (silentRelations p key.1))
+@@ -205,7 +238,7 @@
+     (hp : key.1 ⊆ support p) (hq : key.2 ⊆ support q) (x y : Pkt d n) :
+     (k,y) ∈ RegionSearch.decode x (transitions p q key) ↔ k = nextKey p q key x y := by
+   unfold transitions partitionTransitions
+-  rw [mem_regions]
++  rw [regionsMemo_eq, mem_regions]
+   simp only [eval_whole, true_and]
+   let es : List (Label d n × Diagram d n) :=
+     ((dupRelations (silentRelations p key.1)).map fun (c,t) => (Sum.inl c,t)) ++

@@ -1,0 +1,4 @@
+3
+2
+set:0:0 set:0:1 union set:1:0 set:1:1 union seq set:2:0 set:2:1 union seq set:0:0 set:0:1 union set:1:0 set:1:1 union seq set:2:0 set:2:1 union seq seq
+set:0:0 set:0:1 union set:1:0 set:1:1 union seq set:2:0 set:2:1 union seq

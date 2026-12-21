@@ -20,6 +20,15 @@ KATCH_REV = "c47e7419c5b78f48361faeeaadfbe56b430eb224"
 ZERO, ONE = ("zero",), ("one",)
 
 
+def read_cpu_governor(cpu: int) -> str:
+    """Read optional Linux CPU metadata without affecting benchmark execution."""
+    path = pathlib.Path(f"/sys/devices/system/cpu/cpu{cpu}/cpufreq/scaling_governor")
+    try:
+        return path.read_text(encoding="ascii").strip() or "unavailable"
+    except (OSError, UnicodeError):
+        return "unavailable"
+
+
 def combine(op, terms, empty):
     terms = list(terms)
     if not terms:
@@ -291,8 +300,7 @@ def main():
         lean_binary_sha256=digest(binary), git_revision=capture(["git", "rev-parse", "HEAD"]),
         lean_version=subprocess.check_output(["lake", "--version"], cwd=ROOT / "lean", text=True).strip(),
         java_version=capture(["java", "-version"]), python_version=sys.version,
-        platform=platform.platform(), lscpu=capture(["lscpu"]), governor=pathlib.Path(
-            f"/sys/devices/system/cpu/cpu{args.cpu}/cpufreq/scaling_governor").read_text().strip(),
+        platform=platform.platform(), lscpu=capture(["lscpu"]), governor=read_cpu_governor(args.cpu),
         commands=commands, seed=20261207, warm_gate_check_ns=300_000_000,
         sources={str(p.relative_to(ROOT)): digest(p) for p in
                  (pathlib.Path(__file__).resolve(), ROOT / "benchmarks/dup-free/KatchBenchmark.scala",

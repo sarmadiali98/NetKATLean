@@ -1,0 +1,24 @@
+--- a/packages/NetKATLean/NetKATLean/Core/SPP.lean
++++ b/packages/NetKATLean/NetKATLean/Core/SPP.lean
+@@ -2170,6 +2170,21 @@
+   | 0, _, a => pure a
+   | fuel+1, m, a => do
+     let image ← forwardImage a b
++    if stable : sameOutputSet d anchor a.val image.val = true then
++      have fixed : reachSet p q m = reachSet p q (m+1) := by
++        have eq := (sameOutputSet_iff anchor a.val image.val).mp stable
++        have ae := congrFun a.property anchor
++        have ie := congrFun image.property anchor
++        rw [ae, ie] at eq
++        funext y
++        apply propext
++        rw [reachSet_step]
++        have h := congrFun eq y
++        exact ⟨Or.inl, fun h' => h'.elim id (fun hy => h.mpr hy)⟩
++      return ⟨a.val,by
++        rw [a.property]
++        exact congrArg (fun s : Pkt d n → Prop => fun _ y => s y)
++          (reachSet_stable p q m fixed (fuel+1))⟩
+     let next ← plus d a.val image.val
+     have hn : eval d next.val = fun _ y => reachSet p q (m+1) y := by
+       rw [next.property, a.property, image.property]

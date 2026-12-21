@@ -1,0 +1,43 @@
+--- a/packages/NetKATLean/NetKATLean/Core/SPP.lean
++++ b/packages/NetKATLean/NetKATLean/Core/SPP.lean
+@@ -1149,6 +1149,24 @@
+   let t ← finishNode useArena (.node tag (fun i => if i = low then left else right))
+   return ⟨t.val,by rw [t.property]; intros; rfl⟩
+ 
++private theorem zeroProduct (a b : D n k) (h : a = zero k ∨ b = zero k) :
++    op true (eval k a) (eval k b) = (fun _ _ => False) := by
++  rcases h with h | h <;> subst_vars <;> funext x y <;> simp [op]
++
++private def sumProducts (a b c d : D n k)
++    (prod : (x y : D n k) → M n (Cert (op true (eval k x) (eval k y)))) :
++    M n (Cert (op false (op true (eval k a) (eval k b)) (op true (eval k c) (eval k d)))) := do
++  if h : a = zero k ∨ b = zero k then
++    let r ← prod c d
++    return ⟨r.val,by rw [r.property, zeroProduct a b h]; funext x y; simp [op]⟩
++  if h : c = zero k ∨ d = zero k then
++    let l ← prod a b
++    return ⟨l.val,by rw [l.property, zeroProduct c d h]; funext x y; simp [op]⟩
++  let l ← prod a b
++  let r ← prod c d
++  let t ← plus k l.val r.val
++  return ⟨t.val,by rw [t.property,l.property,r.property]⟩
++
+ def binaryProduct (hn : n = 2) (a b : D n (k+1))
+     (prod : (x y : D n k) → M n (Cert (op true (eval k x) (eval k y)))) (useArena : Bool := true) :
+     M n (Cert (op true (eval (k+1) a) (eval (k+1) b))) := do
+@@ -1164,13 +1182,8 @@
+   let col : ∀ i j : Fin n, M n (Cert (op false
+       (op true (eval k (get low (f i))) (eval k (get j (g low))))
+       (op true (eval k (get high (f i))) (eval k (get j (g high)))))) := fun i j => do
+-    let l ← prod (get low (f i)) (get j (g low))
+-    let r ← prod (get high (f i)) (get j (g high))
+-    let t ← plus k l.val r.val
+-    pure (⟨t.val,by rw [t.property,l.property,r.property]⟩ :
+-      Cert (op false
+-        (op true (eval k (get low (f i))) (eval k (get j (g low))))
+-        (op true (eval k (get high (f i))) (eval k (get j (g high))))))
++    sumProducts (get low (f i)) (get j (g low))
++      (get high (f i)) (get j (g high)) prod
+   let mk : ∀ i : Fin n, M n {row : Row n k // ∀ j x y, eval k (get j row) x y ↔
+       (∃ z, eval k (get low (f i)) x z ∧ eval k (get j (g low)) z y) ∨
+       (∃ z, eval k (get high (f i)) x z ∧ eval k (get j (g high)) z y)} := fun i => do

@@ -1,0 +1,4 @@
+case,checker_samples,partition_samples,combine_samples,sparse_samples,partitions,intersections,subtractions,repeat_intersections_within_partition,repeat_nonself_intersections_within_partition,repeat_subtractions_within_partition
+fuzz100k-144,317,243,235,233,4,63,3,54,38,0
+fuzz100k-209,314,194,188,176,5,32,5,18,12,0
+fuzz100k-214,316,122,116,110,5,71,12,37,37,0

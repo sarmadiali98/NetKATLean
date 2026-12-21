@@ -3,6 +3,7 @@
 
 import argparse
 import csv
+from collections.abc import Callable, Iterable
 import hashlib
 import json
 import os
@@ -98,6 +99,11 @@ def domain_guard(fields, values):
     return seq(*(union(*(test(v, f) for v in range(values))) for f in range(fields)))
 
 
+
+def input_text(fields: int, values: int, p: str, q: str) -> str:
+    guard = domain_guard(fields, values)
+    return f"{fields}\n{values}\n{seq(guard, p)}\n{seq(guard, q)}\n"
+
 def parse_rows(lines, count, expected):
     rows = []
     for line in lines:
@@ -119,14 +125,18 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def main():
+def main(
+    corpus: Callable[[Path], Iterable[tuple[str, str, int, int, str, str, bool]]] | None = None,
+    *,
+    default_regions: bool = False,
+) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("katch", type=Path, help="Built KATch checkout at the pinned revision")
     parser.add_argument("out", type=Path)
     parser.add_argument("--cpu", type=int, default=min(os.sched_getaffinity(0)))
     parser.add_argument("--warmup", type=int, default=150)
     parser.add_argument("--samples", type=int, default=7)
-    parser.add_argument("--regions", action="store_true", help="Also time the symbolic outer search")
+    parser.add_argument("--regions", action="store_true", default=default_regions, help="Also time the symbolic outer search")
     parser.add_argument("--baseline-regions", type=Path, help="Earlier native executable for a paired comparison")
     args = parser.parse_args()
     engines = (*ENGINES, "regions") if args.regions else ENGINES
@@ -151,10 +161,9 @@ def main():
     task = ["taskset", "-c", str(args.cpu)]
     java = [*task, "java", "-cp", f"{out}:{jar}", "FullKatch"]
     workload = []
-    for name, source, fields, values, p, q, expected in cases():
+    for name, source, fields, values, p, q, expected in (cases() if corpus is None else corpus(katch)):
         path = inputs / f"{name}.postfix"
-        guard = domain_guard(fields, values)
-        path.write_text(f"{fields}\n{values}\n{seq(guard, p)}\n{seq(guard, q)}\n")
+        path.write_text(input_text(fields, values, p, q))
         workload.append((name, source, path, expected))
     manifest = {
         "katch_commit": revision, "jar_sha256": digest(jar),

@@ -1,0 +1,4 @@
+1
+4
+test:0:0 test:0:1 union test:0:2 union test:0:3 union set:0:0 set:0:1 union set:0:2 union set:0:3 union dup union star seq
+test:0:0 test:0:1 union test:0:2 union test:0:3 union dup set:0:0 union set:0:1 union set:0:2 union star seq

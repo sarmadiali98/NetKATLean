@@ -1,0 +1,11 @@
+identity-star,true
+drop-star,true
+write-idempotent,true
+write-order,true
+test-write,false
+test-identity,true
+choice-order,true
+different-writes,false
+push-pop-zero,true
+push-pop-one,true
+push-pop-mismatch,true

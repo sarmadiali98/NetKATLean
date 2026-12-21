@@ -1,0 +1,16 @@
+--- a/packages/NetKATLean/NetKATLean/Core/SPP.lean
++++ b/packages/NetKATLean/NetKATLean/Core/SPP.lean
+@@ -429,6 +429,13 @@
+     | _ => hashRow h row) 0
+   if hn : 3 < n then
+     let first := g ⟨0,by omega⟩
++    if uniform : ∀ i, g i = first then
++      let t ← finishNode useArena
++        (D.sparseNode h first false (zero k) [] (hashLookup (buildHashIndex [])) (fun _ _ => .nil))
++      return ⟨t.val,by
++        rw [t.property]; intro x y
++        simp only [eval, view, List.not_mem_nil, dite_false, defaultRow_const]
++        rw [← eg, uniform]⟩
+     let (candidate, writes) := defaultPattern ⟨0,by omega⟩ first
+     let (diag, fallback) := match candidate with
+       | some t =>

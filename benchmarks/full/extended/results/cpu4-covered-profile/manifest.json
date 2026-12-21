@@ -1,0 +1,34 @@
+{
+  "cpu": 4,
+  "lean_executable_sha256": "cd3b58c46c6f2c074a6c62bbd715437f3af0b32968aa3227027cc8eac9f03d5b",
+  "baseline_manifest_sha256": "8740e48681c6029ddba57defca3eb3c8be99231ed406dd099b6b2b008561277c",
+  "cases": [
+    {
+      "case": "fuzz100k-144",
+      "source": "nkpl/tests/fuzz100k.nkpl:144",
+      "sha256": "653c6e3ea54727b20158b4e907ecaa12c7471900d8cff9015fa6006d4485d609",
+      "expected": true,
+      "sampled_checks": 1050,
+      "stack_samples": 320,
+      "operand_checks": 1
+    },
+    {
+      "case": "fuzz100k-209",
+      "source": "nkpl/tests/fuzz100k.nkpl:209",
+      "sha256": "eb569900b7a138b240c4f9ded64493adcca5c3e160e914611c757f6ab7a79928",
+      "expected": true,
+      "sampled_checks": 1450,
+      "stack_samples": 320,
+      "operand_checks": 1
+    },
+    {
+      "case": "fuzz100k-214",
+      "source": "nkpl/tests/fuzz100k.nkpl:214",
+      "sha256": "c6f0751ae789fc9fc7b94b94ffe63d6b95c18edc781691f373b812d6f3e0f9a3",
+      "expected": true,
+      "sampled_checks": 750,
+      "stack_samples": 320,
+      "operand_checks": 1
+    }
+  ]
+}
